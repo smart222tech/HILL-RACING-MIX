@@ -104,7 +104,7 @@ func _ready() -> void:
 	_distance = _label(Vector2.ZERO, Vector2(56, 8), Vector2(240, 76), 54, UiKit.MARKER)
 	_best = _label(Vector2.ZERO, Vector2(270, 22), Vector2(190, 50), 30, UiKit.HAND)
 	_place(_fuel, Vector2(0.5, 0.0), Vector2(-FUEL_WIDTH * 0.5 + 40.0, 30.0), Vector2(FUEL_WIDTH, 34.0))
-	_label(Vector2(0.5, 0.0), Vector2(-FUEL_WIDTH * 0.5 - 40.0, 20.0), Vector2(70, 50), 36, UiKit.HAND).text = "fuel"
+	_label(Vector2(0.5, 0.0), Vector2(-FUEL_WIDTH * 0.5 - 40.0, 20.0), Vector2(70, 50), 36, UiKit.HAND).text = LocaleManager.text("fuel")
 	_coins = _label(Vector2(1.0, 0.0), Vector2(-300, 8), Vector2(150, 76), 48, UiKit.MARKER)
 	_place(UiKit.coin_icon(40.0), Vector2(1.0, 0.0), Vector2(-354, 26), Vector2(40, 40))
 	_air = UiKit.label("", 30, Paper.current.red, UiKit.MARKER)
@@ -114,8 +114,8 @@ func _ready() -> void:
 	_air.offset_bottom = 150.0
 	_air.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(_air)
-	_pedals[false] = _add_pedal("BRAKE", Paper.current.text(), Paper.current.tone(Ink.BARE), Ink.RED, Vector2(0.0, 1.0), Vector2(48, -184), Vector2(210, 148))
-	_pedals[true] = _add_pedal("GAS", Ink.WRITING, Ink.YELLOW, Ink.ORANGE, Vector2(1.0, 1.0), Vector2(-198, -246), Vector2(150, 210))
+	_pedals[false] = _add_pedal(LocaleManager.text("BRAKE"), Paper.current.text(), Paper.current.tone(Ink.BARE), Ink.RED, Vector2(0.0, 1.0), Vector2(48, -184), Vector2(210, 148))
+	_pedals[true] = _add_pedal(LocaleManager.text("GAS"), Ink.WRITING, Ink.YELLOW, Ink.ORANGE, Vector2(1.0, 1.0), Vector2(-198, -246), Vector2(150, 210))
 	_pause = _add_pause_button()
 
 
@@ -134,7 +134,7 @@ func pause_rect() -> Rect2:
 
 func set_stats(distance_m: float, best_m: float, coins: int, fuel: float) -> void:
 	_distance.text = UiKit.format_int(int(distance_m)) + " m"
-	_best.text = "best %s m" % UiKit.format_int(int(best_m))
+	_best.text = LocaleManager.text("best %s m") % UiKit.format_int(int(best_m))
 	_coins.text = UiKit.format_int(coins)
 	_fuel.level = clampf(fuel, 0.0, 1.0)
 
@@ -142,7 +142,7 @@ func set_stats(distance_m: float, best_m: float, coins: int, fuel: float) -> voi
 func set_air_progress(height_cm: int, points: int, active: bool) -> void:
 	_air.visible = active
 	if active:
-		_air.text = "AIR %d cm   •   +%d PTS" % [height_cm, points]
+		_air.text = LocaleManager.text("AIR %d cm   •   +%d PTS") % [height_cm, points]
 
 
 func set_pedals(gas: bool, brake: bool) -> void:
