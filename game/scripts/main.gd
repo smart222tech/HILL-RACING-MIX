@@ -309,6 +309,13 @@ func _is_gas_side(point: Vector2) -> bool:
 
 func _on_chunk_created(chunk: Node2D, index: int) -> void:
 	var x0 := index * Terrain.CHUNK_WIDTH
+	# A visible, collidable launch ramp appears regularly, with deterministic spacing.
+	if index > 0 and posmod(index, 3) == 1:
+		var ramp := TrackObstacle.new()
+		var ramp_x := x0 + 1900.0
+		ramp.position = Vector2(ramp_x, _terrain.height_at(ramp_x))
+		ramp.configure(165.0, 92.0)
+		chunk.add_child(ramp)
 	if x0 + COINS_AT >= START_X + COIN_FREE_START:
 		for k in COINS_PER_ARC:
 			var x := x0 + COINS_AT + k * COIN_SPACING
