@@ -44,6 +44,9 @@ var music_on: bool:
 var sfx_on: bool:
 	get:
 		return _sfx_on
+var language: String:
+	get:
+		return _language
 ## The pen lines are redrawn a few times a second. Off means they stand still.
 var wobble_on: bool:
 	get:
@@ -72,6 +75,7 @@ var _total_coins := 0
 var _music_on := false
 var _sfx_on := true
 var _wobble_on := true
+var _language := "en"
 
 
 func _ready() -> void:
@@ -235,6 +239,14 @@ func set_sfx(enabled: bool) -> void:
 	save_game()
 
 
+func set_language(language_id: String) -> void:
+	if not ["en", "de", "ru"].has(language_id) or language_id == _language:
+		return
+	_language = language_id
+	settings_changed.emit()
+	save_game()
+
+
 func set_wobble(enabled: bool) -> void:
 	if enabled == _wobble_on:
 		return
@@ -265,6 +277,7 @@ func save_game() -> bool:
 	file.set_value("settings", "music", _music_on)
 	file.set_value("settings", "sfx", _sfx_on)
 	file.set_value("settings", "wobble", _wobble_on)
+	file.set_value("settings", "language", _language)
 	var temp_path := save_path + ".tmp"
 	var error := file.save(temp_path)
 	if error == OK:
@@ -281,6 +294,7 @@ func load_game() -> void:
 	_music_on = false
 	_sfx_on = true
 	_wobble_on = true
+	_language = "en"
 	if not FileAccess.file_exists(save_path):
 		_announce()
 		return
@@ -363,6 +377,8 @@ func _read_progress(file: ConfigFile) -> void:
 	_music_on = version >= MUSIC_WIRED_VERSION and _to_bool(file.get_value("settings", "music", false), false)
 	_sfx_on = _to_bool(file.get_value("settings", "sfx", true), true)
 	_wobble_on = _to_bool(file.get_value("settings", "wobble", true), true)
+	var saved_language := str(file.get_value("settings", "language", "en"))
+	_language = saved_language if ["en", "de", "ru"].has(saved_language) else "en"
 
 
 func _read_upgrades(file: ConfigFile) -> void:
