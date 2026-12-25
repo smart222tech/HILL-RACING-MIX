@@ -8,8 +8,6 @@ static func make(vehicle_id: String) -> VehicleSpec:
 		return WildRideSpec.new(vehicle_id)
 	if vehicle_id in ["fox", "rocket", "scooter", "skate", "bed", "runner", "tractor", "snowmobile", "tank", "cart"]:
 		return NovelRideSpec.new(vehicle_id)
-	if false:
-		return WildRideSpec.new(vehicle_id)
 	match vehicle_id:
 		"buggy":
 			return BuggySpec.new()
