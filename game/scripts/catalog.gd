@@ -58,6 +58,10 @@ const STAGES := {
 		"name": "Meadow", "price": 0, "gravity": 820.0, "friction": 1.0,
 		"blurb": "Rolling hills. Gentle to start, steep later.",
 	},
+	"canyon": {
+		"name": "Canyon", "price": 3500, "gravity": 820.0, "friction": 0.82,
+		"blurb": "Red-rock canyons, sharp ridges and long launch ramps.",
+	},
 	"desert": {
 		"name": "Desert", "price": 1500, "gravity": 820.0, "friction": 0.85,
 		"blurb": "Long dunes and big jumps. Fuel is scarce.",
@@ -71,7 +75,7 @@ const STAGES := {
 		"blurb": "Low gravity. Enormous air time, easy to over-rotate.",
 	},
 }
-const STAGE_ORDER: Array[String] = ["meadow", "desert", "arctic", "moon"]
+const STAGE_ORDER: Array[String] = ["meadow", "desert", "canyon", "arctic", "moon"]
 
 
 static func upgrade_cost(vehicle_id: String, level: int) -> int:
