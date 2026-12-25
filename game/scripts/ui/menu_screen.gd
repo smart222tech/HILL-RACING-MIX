@@ -38,12 +38,12 @@ func go(screen_id: String) -> void:
 
 func _build_header(title: String, subtitle: String) -> HBoxContainer:
 	var row := UiKit.hbox(32)
-	var back := UiButton.create("Back", UiButton.Kind.LINK, 40)
+	var back := UiButton.create(LocaleManager.text("Back"), UiButton.Kind.LINK, 40)
 	back.name = "Back"
 	back.glyph = "back"
 	back.pressed.connect(go.bind("main"))
 	row.add_child(back)
-	row.add_child(UiKit.label(title, 60, Paper.current.text(), UiKit.MARKER))
+	row.add_child(UiKit.label(LocaleManager.text(title), 60, Paper.current.text(), UiKit.MARKER))
 	var note := UiKit.label(subtitle, 28)
 	note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
