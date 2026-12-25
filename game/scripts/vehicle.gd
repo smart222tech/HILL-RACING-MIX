@@ -56,6 +56,8 @@ var _max_spin := 60.0
 var _levels := {}
 var _tyre_bonus := 0.0
 var _rigs: Array[VehicleWheel] = []
+var _joints: Array[GrooveJoint2D] = []
+var _exhaust: CPUParticles2D
 var _mounts: Array[Vector2] = []
 var _rests: Array[float] = []
 var _strut_links: Array[StrutLink] = []
@@ -126,6 +128,8 @@ func _ready() -> void:
 		_dust.append(dust)
 	chassis = _make_chassis()
 	add_child(chassis)
+	_exhaust = _make_exhaust()
+	chassis.add_child(_exhaust)
 	for i in _spec.wheel_xs.size():
 		_add_wheel(i)
 
@@ -135,6 +139,8 @@ func _physics_process(_delta: float) -> void:
 		_calm_down()
 	if is_bot:
 		_drive_bot()
+	if _exhaust != null:
+		_exhaust.emitting = gas and chassis.linear_velocity.x > 40.0
 	var axis := chassis.global_transform.y
 	var applied := 0.0
 	var spin := 0.0
@@ -253,6 +259,7 @@ func _add_wheel(i: int) -> void:
 	add_child(joint)
 	joint.node_a = joint.get_path_to(chassis)
 	joint.node_b = joint.get_path_to(wheel)
+	_joints.append(joint)
 
 
 ## Chassis weight carried by wheel `i` at rest, from where the centre of mass sits between
@@ -386,12 +393,17 @@ func _eject_dummy() -> void:
 	var art := Node2D.new()
 	body.add_child(art)
 	VehicleArt.draw_dummy(art, true)
+	var helmet_points := PackedVector2Array([VehicleArt.HEAD_OFFSET + Vector2(-11,-28), VehicleArt.HEAD_OFFSET + Vector2(-10,-36), VehicleArt.HEAD_OFFSET + Vector2(-5,-41), VehicleArt.HEAD_OFFSET + Vector2(6,-41), VehicleArt.HEAD_OFFSET + Vector2(12,-34), VehicleArt.HEAD_OFFSET + Vector2(13,-26), VehicleArt.HEAD_OFFSET + Vector2(8,-24), VehicleArt.HEAD_OFFSET + Vector2(-9,-24)])
+	Shapes.poly(art, helmet_points, Color("f5a623"))
+	Shapes.line(art, PackedVector2Array([VehicleArt.HEAD_OFFSET + Vector2(-10,-27), VehicleArt.HEAD_OFFSET + Vector2(13,-26)]), VehicleArt.INK, 3.0)
 	body.position = to_local(chassis.to_global(_spec.dummy_pos))
 	body.rotation = chassis.global_rotation
 	body.linear_velocity = chassis.linear_velocity * 0.8 + EJECT_VELOCITY
 	body.angular_velocity = EJECT_SPIN
 	add_child(body)
 	ejected_rider = body
+	_spawn_helmet()
+	_detach_wheel(1)
 	body.contact_monitor = true
 	body.max_contacts_reported = 4
 	body.body_entered.connect(_on_rider_contact)
@@ -401,3 +413,58 @@ func _eject_dummy() -> void:
 
 func _on_rider_contact(_body: Node) -> void:
 	rider_landed = true
+
+
+func _make_exhaust() -> CPUParticles2D:
+	var smoke := CPUParticles2D.new()
+	smoke.position = Vector2(-105.0, -8.0)
+	smoke.amount = 22
+	smoke.lifetime = 0.85
+	smoke.local_coords = true
+	smoke.emitting = false
+	smoke.direction = Vector2(-1.0, -0.18)
+	smoke.spread = 24.0
+	smoke.gravity = Vector2(-18.0, -22.0)
+	smoke.initial_velocity_min = 35.0
+	smoke.initial_velocity_max = 95.0
+	smoke.scale_amount_min = 0.55
+	smoke.scale_amount_max = 1.35
+	smoke.color = Color(0.62, 0.66, 0.7, 0.55)
+	smoke.color_ramp = Shapes.gradient([0.0, 1.0], [Color(0.58,0.62,0.67,0.55), Color(0.58,0.62,0.67,0.0)])
+	smoke.texture = Shapes.glow_texture(24, Color.WHITE)
+	return smoke
+
+
+func _detach_wheel(index: int) -> void:
+	if _rigs.is_empty() or index >= _rigs.size():
+		return
+	var wheel := _rigs[index]
+	var joint := _joints[index]
+	if is_instance_valid(joint):
+		joint.queue_free()
+	var world := wheel.global_transform
+	remove_child(wheel)
+	get_parent().add_child(wheel)
+	wheel.global_transform = world
+	wheel.linear_velocity = chassis.linear_velocity + Vector2(randf_range(-120.0, 120.0), -220.0)
+	wheel.angular_velocity += randf_range(-12.0, 12.0)
+
+
+func _spawn_helmet() -> void:
+	var helmet := RigidBody2D.new()
+	helmet.mass = 0.35
+	helmet.collision_layer = 4
+	helmet.collision_mask = 1
+	var shape := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 11.0
+	shape.shape = circle
+	helmet.add_child(shape)
+	var points := PackedVector2Array([Vector2(-11,-1),Vector2(-10,-10),Vector2(-5,-16),Vector2(6,-16),Vector2(12,-9),Vector2(13,-1),Vector2(8,1),Vector2(-9,1)])
+	Shapes.poly(helmet, points, Color("f5a623"))
+	Shapes.line(helmet, PackedVector2Array([Vector2(-10,0),Vector2(13,0)]), VehicleArt.INK, 3.0)
+	helmet.global_position = chassis.to_global(_spec.dummy_pos + VehicleArt.HEAD_OFFSET + Vector2(0,-8))
+	helmet.global_rotation = chassis.global_rotation
+	get_parent().add_child(helmet)
+	helmet.linear_velocity = chassis.linear_velocity + Vector2(180.0,-310.0)
+	helmet.angular_velocity = 7.0
