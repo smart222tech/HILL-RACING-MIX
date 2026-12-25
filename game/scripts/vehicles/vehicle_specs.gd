@@ -4,7 +4,7 @@ extends RefCounted
 
 
 static func make(vehicle_id: String) -> VehicleSpec:
-	if vehicle_id in ["horse", "cow", "goat", "ostrich", "triceratops", "raptor", "rocket_board", "rocket", "junk_cart", "bathtub", "shopping_cart", "unicycle", "moon_buggy", "hover_sled", "spring_car", "drill_car"]:
+	if vehicle_id in ["horse", "ostrich"]:
 		return WildRideSpec.new(vehicle_id)
 	match vehicle_id:
 		"pickup":
