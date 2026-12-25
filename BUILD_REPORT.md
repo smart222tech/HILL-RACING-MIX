@@ -1,27 +1,20 @@
 # Build Report
 
-Date: 2026-12-25  
+Date: 2026-12-26  
 Project: Hill Racing Mix  
 Publisher: PVUL  
-Branch: `feature/animal-racing`  
-Commit: `a411844ccbacfdaa72842daa5ffa9136392a06e0`
+Branch: `feature/animal-racing`
 
 ## Cycle contents
-Persistent EN / DE / RU preference; localized menu and run UI; bespoke off-road buggy; exhaust smoke; terrain-coloured dirt spray and skid marks; crash helmet and detached wheel; physical launch ramps; new Canyon stage; coloured Meadow environment.
+Removed the oversized generated ramps. Expanded the vehicle garage from 7 to 17 entries with ten new ride concepts and individual visual silhouettes / physics tuning. Preserved the existing two-wheel suspension solver and crash timing.
 
 ## Automated verification
-- Godot 4.7.2 project import: PASS.
-- Automated game tests: PASS.
-- Audio check: PASS.
-- Android debug export: PASS.
-- APK artifact upload: PASS.
+- GitHub Actions test workflow: pending.
+- Godot import and Android debug export: pending.
+- Physical-device test: not performed.
 
 ## APK artifact
-- Workflow run: `51844414755`.
-- Artifact: `hill-racing-mix-debug-apk`.
-- Size: 28,797,752 bytes (about 27.5 MiB).
-- SHA-256: `4eeb287c58d09749532374b50742640d7731b5e9b93a0df55d32cde98ffffaea`.
-- Download from the Actions run page; artifact retention ends 2027-01-24.
+A new APK link and checksum will be added after the Android workflow completes successfully. The previous APK is not the build for this cycle.
 
-## Next
-Review the game on a physical Android device, adjust ramp spacing and camera framing based on play feedback, expand crash breakaway parts and complete remaining translation strings.
+## Deferred safely
+A full rider-character shop (male/female models, clothing, purchases and matching crash ejection) is deferred. The current rider is created inside the vehicle spec and the ejection path builds a separate hard-coded dummy; changing only the garage UI would not correctly change the in-run and crash characters. The runner is currently a stylized running rider on the existing stable suspension base, not a new biped physics system.
