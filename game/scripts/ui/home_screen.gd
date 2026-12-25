@@ -11,7 +11,7 @@ func _ready() -> void:
 	var page := UiKit.vbox(0)
 	add_child(page)
 	page.add_child(_build_top_row())
-	page.add_child(BlockTitle.new(LocaleManager.text("HILL GAME")))
+	page.add_child(BlockTitle.new(LocaleManager.text("PVUL RIDGE RUSH")))
 	var row := UiKit.hbox(0)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(row)
