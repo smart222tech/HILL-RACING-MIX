@@ -4,25 +4,26 @@ Project: Hill Racing Mix
 Publisher: PVUL  
 Branch: `feature/animal-racing`
 
-## Implemented
+## Implemented in this cycle
+- Removed the regularly spawned physical launch ramps from `main.gd`; the generated track is clear of those artificial blockers.
+- Kept the existing terrain, pickups and original vehicle suspension solver.
+- Expanded the garage catalog from 7 to 17 rides.
+- Added ten new ride identities and silhouettes: fox, rocket buggy, kick scooter, skateboard, big-wheel bed, runner, tractor, snowmobile, mini tank and shopping cart.
+- Added per-ride mass, inertia, wheel radius, wheelbase, suspension and drive tuning.
+- Added automated tests for catalog coverage and each ride's supported two-wheel collision setup.
+
+## Previous cycle retained
 - Persistent EN / DE / RU language preference in `user://save.cfg`.
 - Localized main menu, settings, garage, stage selection, HUD, pause and results UI.
-- Bespoke BuggySpec with its own chassis geometry, wheel layout, suspension and drive parameters.
-- New Canyon stage and coloured Meadow/Canyon palettes.
-- Collidable launch ramps at regular intervals.
-- Exhaust smoke, terrain-coloured dirt spray and persistent skid marks.
-- Crash ejection with helmet projectile and detached physics-driven front wheel.
-- Save regression test for language persistence.
+- Bespoke buggy, exhaust smoke, terrain-coloured dirt spray and skid marks.
+- Delayed crash sequence with helmet projectile and detached physics-driven front wheel.
 
-## Verification
-- Godot 4.7.2 import completed successfully.
-- Automated project test suite passed on commit `a411844`.
-- Audio check passed.
-- Android debug export completed successfully.
-- APK artifact `hill-racing-mix-debug-apk` uploaded from run `51844414755` (28,797,752 bytes).
+## Verification status
+- Code changes committed to `feature/animal-racing`.
+- Automated checks and Android export are pending the GitHub Actions run for this cycle.
+- No physical-device testing has been claimed.
 
-## Known limitations
-- Translation coverage for some descriptive text and minor labels still needs a final review.
-- Crash debris currently focuses on the helmet and one detached wheel; doors and glass are not yet separate rigid bodies.
-- More obstacle variants and richer stage-specific particles remain on the roadmap.
-- Physical-device playtesting is still required for final feel/performance validation.
+## Known limitations / safe deferrals
+- The runner currently uses the existing two-wheel suspension as a stable rolling base; it is a visual running character, not a fully articulated biped physics simulation.
+- The separate rider wardrobe/character shop is not included in this APK cycle. It requires a dedicated saved selection model and replacing the hard-coded crash dummy in both seated and ejected states; implementing it as a quick UI-only toggle would show the wrong character after a crash.
+- New rides share the proven two-wheel solver. A true one-wheel skateboard, tracked tank, ski-track snowmobile or leg-driven physics would require separate movement solvers and is intentionally not simulated by faking the current suspension.
