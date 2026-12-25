@@ -58,17 +58,17 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
 
       - name: Import Godot project
-        run: godot --headless --editor --path game --import
+        run: "$GODOT" --headless --editor --path game --import
 
       - name: Run project tests and audio check
         run: |
-          godot --headless --path game --fixed-fps 60 -s res://tests/run_all.gd
-          godot --headless --path game -s res://scripts/audio/audio_test.gd
+          "$GODOT" --headless --path game --fixed-fps 60 -s res://tests/run_all.gd
+          "$GODOT" --headless --path game -s res://scripts/audio/audio_test.gd
 
       - name: Export Android APK
         run: |
           mkdir -p build
-          godot --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/hill-test1-debug.apk"
+          "$GODOT" --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/hill-test1-debug.apk"
           test -s build/hill-test1-debug.apk
 
       - name: Upload APK
