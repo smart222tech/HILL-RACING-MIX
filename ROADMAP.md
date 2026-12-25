@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Completed in current cycle
-- [x] Rebrand the game as PVUL Ridge Rush and add creator / MIT-base credits.
+- [x] Set the game title to Ridge Rush and add creator / MIT-base credits.
 - [x] Rework the former Runner into a stable Wheelman design on the existing two-wheel solver.
 - [x] Give Fox Runner visible running legs while preserving stable hidden wheel contacts.
 - [x] Add five additional absurd rides, bringing the garage to 22 vehicles.
