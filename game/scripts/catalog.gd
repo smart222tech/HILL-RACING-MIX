@@ -55,7 +55,7 @@ const VEHICLES := {
 	"scooter": {"name": "Kick Scooter", "price": 950, "upgrade_base": 145, "blurb": "A nimble scooter with a standing rider.", "stats": {"speed": 3, "grip": 2, "stability": 2}},
 	"skate": {"name": "Skateboard", "price": 700, "upgrade_base": 130, "blurb": "Small wheels, big jumps. Keep your balance.", "stats": {"speed": 4, "grip": 2, "stability": 1}},
 	"bed": {"name": "Big Wheel Bed", "price": 1800, "upgrade_base": 190, "blurb": "A comfy bed on oversized wheels.", "stats": {"speed": 2, "grip": 3, "stability": 4}},
-	"runner": {"name": "Runner", "price": 500, "upgrade_base": 120, "blurb": "No engine. Just legs and determination.", "stats": {"speed": 3, "grip": 3, "stability": 2}},
+	"runner": {"name": "Wheelman", "price": 500, "upgrade_base": 120, "blurb": "A human-powered wheel rider with a wide, stable wheelbase.", "stats": {"speed": 3, "grip": 3, "stability": 2}},
 	"tractor": {"name": "Tractor", "price": 2600, "upgrade_base": 250, "blurb": "Slow, heavy and stubborn on steep hills.", "stats": {"speed": 2, "grip": 5, "stability": 4}},
 	"snowmobile": {"name": "Snowmobile", "price": 2300, "upgrade_base": 230, "blurb": "A fast winter ride with extra grip.", "stats": {"speed": 4, "grip": 4, "stability": 3}},
 	"tank": {"name": "Mini Tank", "price": 5200, "upgrade_base": 390, "blurb": "Heavy armour and a very steady ride.", "stats": {"speed": 2, "grip": 5, "stability": 5}},
