@@ -11,7 +11,7 @@ func _ready() -> void:
 	var page := UiKit.vbox(0)
 	add_child(page)
 	page.add_child(_build_top_row())
-	page.add_child(BlockTitle.new(LocaleManager.text("PVUL RIDGE RUSH")))
+	page.add_child(BlockTitle.new(LocaleManager.text("RIDGE RUSH")))
 	var row := UiKit.hbox(0)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(row)
@@ -22,7 +22,7 @@ func _ready() -> void:
 	var creator := UiKit.label(LocaleManager.text("Created by Pavel • PVUL"), 18)
 	creator.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	credits.add_child(creator)
-	var origin := UiKit.label(LocaleManager.text("PVUL edition by Pavel • MIT base: saifcs50-cs50"), 14)
+	var origin := UiKit.label(LocaleManager.text("Original MIT base: saifcs50-cs50"), 14)
 	origin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	credits.add_child(origin)
 	page.add_child(credits)
