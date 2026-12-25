@@ -1,4 +1,4 @@
-# Hill Game
+# PVUL Ridge Rush
 
 [![test](https://github.com/saifcs50-cs50/hill-game/actions/workflows/test.yml/badge.svg)](https://github.com/saifcs50-cs50/hill-game/actions/workflows/test.yml)
 
@@ -157,6 +157,8 @@ build.sh, env.sh             import, test and Android export
 ```
 
 ## Credits and licence
+
+This is the PVUL edition by Pavel, derived from the MIT-licensed Hill Game by saifcs50-cs50. The original MIT copyright notice is retained in `LICENSE` and bundled in `game/credits.txt`. PVUL-authored modifications are credited to Pavel / PVUL.
 
 The code, shaders, drawings, sound and icon were made for this repository. The only third-party files are the three
 fonts in `game/fonts/`, each next to its licence: Permanent Marker by Font Diner (Apache 2.0), Patrick Hand by Patrick
