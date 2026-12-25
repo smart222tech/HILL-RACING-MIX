@@ -158,6 +158,8 @@ build.sh, env.sh             import, test and Android export
 
 ## Credits and licence
 
+This is the PVUL edition by Pavel, derived from the MIT-licensed Hill Game project by saifcs50-cs50. The original MIT copyright notice is retained in `LICENSE` and bundled in `game/credits.txt`. PVUL-authored modifications and new assets are credited to Pavel / PVUL.
+
 This is the PVUL edition by Pavel, derived from the MIT-licensed Hill Game by saifcs50-cs50. The original MIT copyright notice is retained in `LICENSE` and bundled in `game/credits.txt`. PVUL-authored modifications are credited to Pavel / PVUL.
 
 The code, shaders, drawings, sound and icon were made for this repository. The only third-party files are the three
@@ -170,4 +172,4 @@ Released under the [MIT licence](LICENSE).
 
 ## PVUL gameplay cycle
 
-The `feature/animal-racing` branch now includes persistent EN / DE / RU language selection, a bespoke off-road buggy, terrain-coloured dirt spray and skid marks, exhaust smoke, physics-driven crash debris, the Canyon stage, and a 17-ride garage. The oversized generated track ramps have been removed after play feedback. Character wardrobe selection remains a planned follow-up. The original vehicle physics and delayed crash-results sequence remain in place. See `BUILD_REPORT.md` for the latest verified Android build.
+The `feature/animal-racing` branch now includes persistent EN / DE / RU language selection, a bespoke off-road buggy, terrain-coloured dirt spray and skid marks, exhaust smoke, physics-driven crash debris, the Canyon stage, and a 22-ride garage. The app is branded PVUL Ridge Rush. The oversized generated track ramps have been removed after play feedback. Character wardrobe selection remains a planned follow-up. The original vehicle physics and delayed crash-results sequence remain in place. See `BUILD_REPORT.md` for the latest verified Android build.
