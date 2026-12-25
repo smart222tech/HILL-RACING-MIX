@@ -446,6 +446,11 @@ func _detach_wheel(index: int) -> void:
 	remove_child(wheel)
 	get_parent().add_child(wheel)
 	wheel.global_transform = world
+	_rigs.remove_at(index)
+	_joints.remove_at(index)
+	_mounts.remove_at(index)
+	_rests.remove_at(index)
+	wheels.erase(wheel)
 	wheel.linear_velocity = chassis.linear_velocity + Vector2(randf_range(-120.0, 120.0), -220.0)
 	wheel.angular_velocity += randf_range(-12.0, 12.0)
 
