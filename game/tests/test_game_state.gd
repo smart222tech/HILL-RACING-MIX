@@ -90,13 +90,16 @@ func _test_save_survives_a_reload() -> void:
 	state.add_coins(42)
 	state.set_music(true)
 	state.set_sfx(false)
+	state.set_language("ru")
 	state.load_game()
 	check.call(state.coins == 42 and state.selected_vehicle == "pickup", "coins and choice come back")
 	check.call(state.owns_vehicle("pickup") and state.upgrade_level("pickup", "tyres") == 1, "purchases come back")
 	check.call(state.best_for("meadow", "pickup") == 88.5 and state.runs_played == 1, "records come back")
 	check.call(state.music_on and not state.sfx_on, "settings come back")
+	check.call(state.language == "ru", "the selected language survives a reload")
 	state.set_music(false)
 	state.set_sfx(true)
+	state.set_language("en")
 
 
 func _test_reset_keeps_the_settings() -> void:
