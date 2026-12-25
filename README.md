@@ -164,3 +164,8 @@ Wagesreiter (SIL OFL 1.1) and Archivo Black by the Archivo Black Project Authors
 the Godot Engine (MIT licence), which is not bundled.
 
 Released under the [MIT licence](LICENSE).
+
+
+## PVUL gameplay cycle
+
+The `feature/animal-racing` branch now includes persistent EN / DE / RU language selection, a bespoke off-road buggy, terrain-coloured dirt spray and skid marks, exhaust smoke, physics-driven crash debris, launch ramps, and the Canyon stage. The original vehicle physics and delayed crash-results sequence remain in place. See `BUILD_REPORT.md` for the latest verified Android build.

@@ -3,18 +3,25 @@
 Date: 2026-12-25  
 Project: Hill Racing Mix  
 Publisher: PVUL  
-Branch: `feature/animal-racing`
+Branch: `feature/animal-racing`  
+Commit: `a411844ccbacfdaa72842daa5ffa9136392a06e0`
 
 ## Cycle contents
-Persistent EN / DE / RU preference; localized menu and run UI; bespoke off-road buggy; exhaust smoke; crash helmet and detached wheel; physical launch ramps; new Canyon stage; coloured Meadow environment.
+Persistent EN / DE / RU preference; localized menu and run UI; bespoke off-road buggy; exhaust smoke; terrain-coloured dirt spray and skid marks; crash helmet and detached wheel; physical launch ramps; new Canyon stage; coloured Meadow environment.
 
-## CI results
-- Godot 4.7.2 test workflow passed on intermediate commit `e75a622`.
-- Commit `3f93411` failed because LocaleManager contained duplicate `Canyon` keys. This was corrected in `77aa78d`.
-- Current test and Android export runs for `77aa78d` are queued. Final status remains pending until they finish.
+## Automated verification
+- Godot 4.7.2 project import: PASS.
+- Automated game tests: PASS.
+- Audio check: PASS.
+- Android debug export: PASS.
+- APK artifact upload: PASS.
 
-## APK
-Not yet released from this cycle. Do not distribute an earlier artifact as the current build.
+## APK artifact
+- Workflow run: `51844414755`.
+- Artifact: `hill-racing-mix-debug-apk`.
+- Size: 28,797,752 bytes (about 27.5 MiB).
+- SHA-256: `4eeb287c58d09749532374b50742640d7731b5e9b93a0df55d32cde98ffffaea`.
+- Download from the Actions run page; artifact retention ends 2027-01-24.
 
-## Next actions
-Check the latest CI runs, resolve any parser/test/export failures, verify the generated APK artifact, then update this report with the exact successful commit and artifact.
+## Next
+Review the game on a physical Android device, adjust ramp spacing and camera framing based on play feedback, expand crash breakaway parts and complete remaining translation strings.

@@ -5,20 +5,24 @@ Publisher: PVUL
 Branch: `feature/animal-racing`
 
 ## Implemented
-- Persistent language setting in `user://save.cfg`.
-- Runtime translations for core menu and run UI.
-- Custom BuggySpec with its own chassis geometry, wheel positions and suspension/drive parameters.
-- Canyon stage data and coloured Meadow/Canyon palettes.
-- Launch ramp obstacle with collision and visual geometry.
-- Exhaust smoke, wheel dust, ejected helmet and detached front wheel.
-- Save regression test for selected language.
+- Persistent EN / DE / RU language preference in `user://save.cfg`.
+- Localized main menu, settings, garage, stage selection, HUD, pause and results UI.
+- Bespoke BuggySpec with its own chassis geometry, wheel layout, suspension and drive parameters.
+- New Canyon stage and coloured Meadow/Canyon palettes.
+- Collidable launch ramps at regular intervals.
+- Exhaust smoke, terrain-coloured dirt spray and persistent skid marks.
+- Crash ejection with helmet projectile and detached physics-driven front wheel.
+- Save regression test for language persistence.
 
 ## Verification
-- CI test passed on commit `e75a622` before the final duplicate-key correction.
-- A later test run caught duplicate `Canyon` dictionary keys in LocaleManager; fixed in commit `77aa78d`.
-- CI test and Android export for `77aa78d` are queued. APK is not considered ready until both current checks pass and the artifact is verified.
+- Godot 4.7.2 import completed successfully.
+- Automated project test suite passed on commit `a411844`.
+- Audio check passed.
+- Android debug export completed successfully.
+- APK artifact `hill-racing-mix-debug-apk` uploaded from run `51844414755` (28,797,752 bytes).
 
 ## Known limitations
-- Translation coverage for some descriptive text and minor labels remains incomplete.
+- Translation coverage for some descriptive text and minor labels still needs a final review.
 - Crash debris currently focuses on the helmet and one detached wheel; doors and glass are not yet separate rigid bodies.
-- Persistent skid marks are still planned.
+- More obstacle variants and richer stage-specific particles remain on the roadmap.
+- Physical-device playtesting is still required for final feel/performance validation.
