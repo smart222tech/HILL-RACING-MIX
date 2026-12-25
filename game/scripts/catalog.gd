@@ -60,8 +60,13 @@ const VEHICLES := {
 	"snowmobile": {"name": "Snowmobile", "price": 2300, "upgrade_base": 230, "blurb": "A fast winter ride with extra grip.", "stats": {"speed": 4, "grip": 4, "stability": 3}},
 	"tank": {"name": "Mini Tank", "price": 5200, "upgrade_base": 390, "blurb": "Heavy armour and a very steady ride.", "stats": {"speed": 2, "grip": 5, "stability": 5}},
 	"cart": {"name": "Shopping Cart", "price": 400, "upgrade_base": 110, "blurb": "A shopping cart turned into a racer.", "stats": {"speed": 3, "grip": 2, "stability": 1}},
+	"bathtub": {"name": "Turbo Bathtub", "price": 1100, "upgrade_base": 155, "blurb": "A bubble bath with racing wheels.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"ufo": {"name": "UFO", "price": 3400, "upgrade_base": 290, "blurb": "An alien saucer that forgot how to hover.", "stats": {"speed": 5, "grip": 3, "stability": 3}},
+	"sofa": {"name": "Sofa Racer", "price": 1700, "upgrade_base": 190, "blurb": "Your living room has left the house.", "stats": {"speed": 2, "grip": 3, "stability": 4}},
+	"dino": {"name": "Dino Trike", "price": 2900, "upgrade_base": 260, "blurb": "A tiny dinosaur with a very big attitude.", "stats": {"speed": 4, "grip": 4, "stability": 3}},
+	"sneaker": {"name": "Giant Sneaker", "price": 900, "upgrade_base": 145, "blurb": "One enormous shoe. Two enormous wheels.", "stats": {"speed": 4, "grip": 2, "stability": 2}},
 }
-const VEHICLE_ORDER: Array[String] = ["hatchback", "pickup", "buggy", "monster", "supercar", "horse", "ostrich", "fox", "rocket", "scooter", "skate", "bed", "runner", "tractor", "snowmobile", "tank", "cart"]
+const VEHICLE_ORDER: Array[String] = ["hatchback", "pickup", "buggy", "monster", "supercar", "horse", "ostrich", "fox", "rocket", "scooter", "skate", "bed", "runner", "tractor", "snowmobile", "tank", "cart", "bathtub", "ufo", "sofa", "dino", "sneaker"]
 
 const STAGES := {
 	"meadow": {
