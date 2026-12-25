@@ -66,22 +66,22 @@ func _show_reset(confirming: bool) -> void:
 
 
 func _build_idle() -> void:
-	var reset := UiButton.create("Erase my progress", UiButton.Kind.LINK, 44)
+	var reset := UiButton.create(LocaleManager.text("Erase my progress"), UiButton.Kind.LINK, 44)
 	reset.name = "Reset"
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	reset.pressed.connect(_on_reset_pressed)
 	_reset_box.add_child(reset)
-	_reset_box.add_child(UiKit.label("Coins, vehicles, stages, upgrades and best distances.", 28))
+	_reset_box.add_child(UiKit.label(LocaleManager.text("Coins, vehicles, stages, upgrades and best distances."), 28))
 
 
 func _build_confirm() -> void:
-	_reset_box.add_child(UiKit.label("Erase everything? This cannot be undone.", 40, Paper.current.red))
+	_reset_box.add_child(UiKit.label(LocaleManager.text("Erase everything? This cannot be undone."), 40, Paper.current.red))
 	var row := UiKit.hbox(40)
-	var cancel := UiButton.create("No, keep it", UiButton.Kind.LINK, 44)
+	var cancel := UiButton.create(LocaleManager.text("No, keep it"), UiButton.Kind.LINK, 44)
 	cancel.name = "CancelReset"
 	cancel.pressed.connect(_show_reset.bind(false))
 	row.add_child(cancel)
-	var confirm := UiButton.create("YES, ERASE", UiButton.Kind.ERASE, 34)
+	var confirm := UiButton.create(LocaleManager.text("YES, ERASE"), UiButton.Kind.ERASE, 34)
 	confirm.name = "ConfirmReset"
 	confirm.pressed.connect(_on_confirm_pressed)
 	row.add_child(confirm)
@@ -96,5 +96,5 @@ func _on_reset_pressed() -> void:
 func _on_confirm_pressed() -> void:
 	GameState.reset_progress()
 	_show_reset(false)
-	_status.text = ERASED_MESSAGE
+	_status.text = LocaleManager.text(ERASED_MESSAGE)
 	_status.visible = true
