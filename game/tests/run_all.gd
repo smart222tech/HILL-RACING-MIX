@@ -102,6 +102,7 @@ func _test_vehicle_catalog_specs() -> void:
 		_check(spec != null, "%s must have a vehicle spec" % id)
 		_check(spec.wheel_xs.size() == 2, "%s must keep the supported two-wheel suspension layout" % id)
 		_check(spec.hull.size() >= 4, "%s must have a collision hull" % id)
+	_check(Catalog.VEHICLE_ORDER.size() == 22, "garage should contain 22 vehicles")
 
 
 func _test_stunt_flip_count() -> void:
