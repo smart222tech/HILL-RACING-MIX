@@ -18,6 +18,14 @@ func _ready() -> void:
 	row.add_child(_build_nav())
 	row.add_child(UiKit.spacer())
 	row.add_child(_build_drive_button())
+	var credits := UiKit.vbox(2)
+	var creator := UiKit.label(LocaleManager.text("Created by Pavel • PVUL"), 18)
+	creator.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	credits.add_child(creator)
+	var origin := UiKit.label(LocaleManager.text("PVUL edition by Pavel • MIT base: saifcs50-cs50"), 14)
+	origin.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	credits.add_child(origin)
+	page.add_child(credits)
 
 
 func _build_top_row() -> HBoxContainer:
