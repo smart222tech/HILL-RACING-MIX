@@ -1,12 +1,12 @@
 # Build Report
 
 Date: 2026-12-26  
-Project: PVUL Ridge Rush  
+Project: Ridge Rush  
 Creator: Pavel / PVUL  
 Branch: `feature/animal-racing`
 
 ## Cycle changes
-- Rebranded app to PVUL Ridge Rush; Android ID `com.pvul.ridgerush`; version 0.2 (build 2).
+- Rebranded app to Ridge Rush; Android ID `com.pvul.ridgerush`; launcher label `Ridge Rush`; version 0.2 (build 2).
 - Added PVUL creator credit and original MIT-base attribution on the home screen.
 - Added a PVUL mark to the game icon.
 - Redesigned Runner as Wheelman with a wide, low two-wheel layout; hands reach the front wheel and legs brace the rear wheel. Enlarged the collision hull to improve coin pickup.
