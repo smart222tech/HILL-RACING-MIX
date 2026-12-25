@@ -158,7 +158,8 @@ func _physics_process(_delta: float) -> void:
 	if grounded == 0:
 		chassis.apply_torque((float(brake) - float(gas)) * _spec.air_accel * chassis.inertia)
 	for strut in _strut_links:
-		strut.line.set_point_position(1, chassis.to_local(_rigs[strut.wheel].global_position) + strut.offset)
+		if strut.wheel < _rigs.size():
+			strut.line.set_point_position(1, chassis.to_local(_rigs[strut.wheel].global_position) + strut.offset)
 
 
 ## Safety net: a wedged joint can occasionally throw the solver into a runaway. Past a speed no
@@ -448,6 +449,13 @@ func _detach_wheel(index: int) -> void:
 	wheel.global_transform = world
 	_rigs.remove_at(index)
 	_joints.remove_at(index)
+	for link_index in range(_strut_links.size() - 1, -1, -1):
+		var link := _strut_links[link_index]
+		if link.wheel == index:
+			link.line.queue_free()
+			_strut_links.remove_at(link_index)
+		elif link.wheel > index:
+			link.wheel -= 1
 	_mounts.remove_at(index)
 	_rests.remove_at(index)
 	wheels.erase(wheel)
