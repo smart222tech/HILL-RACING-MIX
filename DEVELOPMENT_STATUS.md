@@ -1,12 +1,12 @@
 # Development Status
 
-Project: PVUL Ridge Rush  
+Project: Ridge Rush  
 Publisher: PVUL  
 Creator credit: Pavel  
 Branch: `feature/animal-racing`
 
 ## Implemented
-- App and project title: PVUL Ridge Rush.
+- App and project title: Ridge Rush.
 - Android application ID: `com.pvul.ridgerush`; version 0.2 / build 2.
 - Main menu credits Pavel / PVUL and identifies the original MIT base by saifcs50-cs50.
 - PVUL mark added to the app icon.
