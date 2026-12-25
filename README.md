@@ -47,7 +47,7 @@ tyres and extra kickers in the terrain.
 | Hatchback | free | Light, cheap, flips easily |
 | 4x4 Pickup | 2,500 | All-wheel drive and a long wheelbase |
 | Monster Truck | 8,000 | Huge wheels and soft springs |
-| Supercar | 15,000 | Fast on smooth ground, bad on bumps |
+| Supercar | 3,500 | Fast on smooth ground, bad on bumps |\n| Horse / Ostrich | 650 / 850 | Two animal rides with distinct silhouettes |\n| Fox Runner / Rocket Buggy | 1,200 / 4,200 | Animal sprinter and rocket-powered ride |\n| Kick Scooter / Skateboard | 950 / 700 | Lightweight standing rides |\n| Big Wheel Bed / Runner | 1,800 / 500 | A bed on wheels and a running character |\n| Tractor / Snowmobile | 2,600 / 2,300 | Heavy grip and winter speed |\n| Mini Tank / Shopping Cart | 5,200 / 400 | Heavy tracked-style tank art and a silly cart racer |
 
 | Stage | Price in coins | Drawn on | What changes |
 |---|---|---|---|
@@ -168,4 +168,4 @@ Released under the [MIT licence](LICENSE).
 
 ## PVUL gameplay cycle
 
-The `feature/animal-racing` branch now includes persistent EN / DE / RU language selection, a bespoke off-road buggy, terrain-coloured dirt spray and skid marks, exhaust smoke, physics-driven crash debris, launch ramps, and the Canyon stage. The original vehicle physics and delayed crash-results sequence remain in place. See `BUILD_REPORT.md` for the latest verified Android build.
+The `feature/animal-racing` branch now includes persistent EN / DE / RU language selection, a bespoke off-road buggy, terrain-coloured dirt spray and skid marks, exhaust smoke, physics-driven crash debris, the Canyon stage, and a 17-ride garage. The oversized generated track ramps have been removed after play feedback. Character wardrobe selection remains a planned follow-up. The original vehicle physics and delayed crash-results sequence remain in place. See `BUILD_REPORT.md` for the latest verified Android build.
