@@ -1,12 +1,8 @@
 extends Node2D
-## Demo run: drive as far as possible before the dummy's head hits or fuel runs out.
-##
-## Test modes (debug builds only): `--autodrive` or a `user://autodrive` file lets a bot drive;
-## `--bench` or a `user://bench` file adds three bot vehicles and never ends the run.
+## Hill Racing Mix run scene: terrain, vehicle, camera, pickups, stunts and results.
 
 const PX_PER_M := 100.0
 const START_X := 500.0
-## How far above its resting height a vehicle is dropped in.
 const SPAWN_DROP := 12.0
 const RESULTS_DELAY := 0.9
 const CRASH_MAX_WAIT := 5.0
@@ -20,7 +16,6 @@ const LAG_BEHIND := 1800.0
 const SHAKE_DECAY := 40.0
 const CRASH_SHAKE := 16.0
 
-## The camera looks ahead of the car, further the faster it goes, and zooms out with speed.
 const CAM_AHEAD := Vector2(240.0, -60.0)
 const CAM_SPEED_LEAD := 0.28
 const CAM_FALL_LEAD := 0.1
@@ -30,30 +25,28 @@ const CAM_FOLLOW_RATE := 5.0
 const ZOOM_STILL := 1.25
 const ZOOM_FAST := 0.9
 const ZOOM_FAST_SPEED := 1500.0
+const ZOOM_AIR := 0.62
+const ZOOM_AIR_HEIGHT := 260.0
 const ZOOM_RATE := 2.0
 
-## Each terrain chunk has one arc of coins; one chunk in FUEL_EVERY_CHUNKS also has a fuel can.
+## More coins per pickup and denser arcs make upgrades reachable without grinding.
 const COINS_AT := 1100.0
-const COINS_PER_ARC := 5
-const COIN_SPACING := 72.0
+const COINS_PER_ARC := 7
+const COIN_SPACING := 55.0
 const COIN_HEIGHT := 72.0
 const COIN_ARC_RISE := 48.0
-## No coins this close to the start line.
-const COIN_FREE_START := 700.0
+const COIN_FREE_START := 520.0
 const FUEL_EVERY_CHUNKS := 6
 const FUEL_CHUNK := 4
 const FUEL_AT := 1500.0
 const FUEL_HEIGHT := 66.0
 
-## With an empty tank the run ends once the car has stayed this slow for this long.
 const EMPTY_STOP_SPEED := 30.0
 const EMPTY_STOP_SECONDS := 1.2
-## This far under the ground means the car has fallen through or off the terrain.
 const FALL_DEPTH := 500.0
 
 var _terrain: Terrain
 var _car: Vehicle
-## The vehicle and stage of this run, fixed at the start so its result is stored under the right names.
 var _vehicle_id := ""
 var _stage_id := ""
 var _bots: Array[Vehicle] = []
@@ -114,6 +107,7 @@ func _ready() -> void:
 	add_child(_hud)
 	_stunts = Stunts.new()
 	_stunts.trick_landed.connect(_on_trick_landed)
+	_stunts.air_progress.connect(_hud.set_air_progress)
 	add_child(_stunts)
 	_stunts.watch(_car)
 	_audio = RunAudio.new()
@@ -122,22 +116,18 @@ func _ready() -> void:
 		_audio.start(_car, _vehicle_id, _stage_id)
 
 
-## Which bots this launch asked for. A release build never has any.
 static func test_modes(args: PackedStringArray, has_file: Callable, debug_build: bool) -> Dictionary:
 	var bench: bool = debug_build and (args.has("--bench") or has_file.call("user://bench"))
 	var autodrive: bool = bench or (debug_build and (args.has("--autodrive") or has_file.call("user://autodrive")))
 	return {"autodrive": autodrive, "bench": bench}
 
 
-## Gravity lives in the physics space, which survives scene reloads, so it is set at every run start.
 func _apply_stage_gravity(stage_id: String) -> void:
 	var gravity: float = Catalog.STAGES[stage_id]["gravity"]
 	var space := get_viewport().find_world_2d().space
 	PhysicsServer2D.area_set_param(space, PhysicsServer2D.AREA_PARAM_GRAVITY, gravity)
 
 
-## Android Back arrives as a notification, which also reaches this node while the tree is paused.
-## Deferred because nodes cannot be added or removed while a notification is being passed down.
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_go_back.call_deferred()
@@ -149,7 +139,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		_go_back()
 
 
-## Back pauses a run, resumes a paused one and leaves the results for the garage.
 func _go_back() -> void:
 	if _pause_panel != null:
 		_resume()
@@ -247,7 +236,6 @@ func _spawn_player(x: float) -> Vehicle:
 	return _spawn_vehicle(x, _autodrive, _vehicle_id, GameState.upgrades_for(_vehicle_id))
 
 
-## Without a vehicle id this is a stock starter vehicle, which is what the benchmark bots drive.
 func _spawn_vehicle(x: float, bot: bool, vehicle_id: String = Vehicle.DEFAULT_ID, upgrades: Dictionary = {}) -> Vehicle:
 	var vehicle := Vehicle.new()
 	vehicle.setup(vehicle_id, upgrades)
@@ -272,7 +260,6 @@ func _tick_run(delta: float, body: RigidBody2D) -> void:
 		_end_run("CRASHED!")
 
 
-## Keeps every benchmark vehicle moving: one that is stuck or far behind is put back.
 func _tick_bench(delta: float) -> void:
 	var lead_x := _car.chassis.global_position.x
 	for i in _bots.size():
@@ -306,6 +293,9 @@ func _follow(delta: float, body: RigidBody2D) -> void:
 	_shake = move_toward(_shake, 0.0, SHAKE_DECAY * delta)
 	_cam.offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * _shake
 	var zoom := lerpf(ZOOM_STILL, ZOOM_FAST, clampf(v.length() / ZOOM_FAST_SPEED, 0.0, 1.0))
+	var height := maxf(_terrain.height_at(body.global_position.x) - body.global_position.y, 0.0)
+	var air_zoom := lerpf(1.0, ZOOM_AIR, clampf(height / ZOOM_AIR_HEIGHT, 0.0, 1.0))
+	zoom *= air_zoom
 	_cam.zoom = _cam.zoom.lerp(Vector2(zoom, zoom), 1.0 - exp(-ZOOM_RATE * delta))
 
 
@@ -337,7 +327,6 @@ func _spawn_pickup(chunk: Node2D, kind: int, at: Vector2) -> void:
 	chunk.add_child(pickup)
 
 
-## A wreck can still roll over pickups, but the run's coins are banked by then.
 func _on_collected(kind: int) -> void:
 	if not _running:
 		return
@@ -386,7 +375,6 @@ func _end_run(title: String) -> void:
 	var is_best := GameState.record_run(_stage_id, _vehicle_id, distance, _coins)
 	GameState.add_coins(_coins)
 	if title == "CRASHED!":
-		# Ejection is deferred by Vehicle; wait in real time, even in slow motion.
 		var elapsed := 0.0
 		while elapsed < CRASH_MAX_WAIT:
 			await get_tree().create_timer(0.1, true, false, true).timeout
