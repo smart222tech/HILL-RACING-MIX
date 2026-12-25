@@ -70,7 +70,7 @@ const STAGES := {
 	},
 	"canyon": {
 		"name": "Canyon", "price": 3500, "gravity": 820.0, "friction": 0.82,
-		"blurb": "Red-rock canyons, sharp ridges and long launch ramps.",
+		"blurb": "Red-rock canyons, sharp ridges and rolling natural hills.",
 	},
 	"desert": {
 		"name": "Desert", "price": 1500, "gravity": 820.0, "friction": 0.85,
