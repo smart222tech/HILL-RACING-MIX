@@ -5,24 +5,27 @@ Publisher: PVUL
 Creator credit: Pavel  
 Branch: `feature/animal-racing`
 
-## Implemented in this cycle
-- App and project title changed to PVUL Ridge Rush.
-- Android application ID changed to `com.pvul.ridgerush`; version advanced to 0.2 / build 2.
+## Implemented
+- App and project title: PVUL Ridge Rush.
+- Android application ID: `com.pvul.ridgerush`; version 0.2 / build 2.
 - Main menu credits Pavel / PVUL and identifies the original MIT base by saifcs50-cs50.
+- PVUL mark added to the app icon.
 - Former Runner redesigned as Wheelman: two large, widely spaced wheels, low centre of mass, seated rider reaching to the front wheel and bracing the rear wheel with the legs. A taller collision hull is intended to improve coin pickup.
-- Fox Runner now has visible running legs; its physical wheels are hidden rather than removed, preserving the existing solver.
+- Fox Runner has visible running legs; physical wheels are hidden rather than removed, preserving the existing solver.
 - Five new absurd vehicles: Turbo Bathtub, UFO, Sofa Racer, Dino Trike and Giant Sneaker. Garage total: 22.
-- Original MIT notice is retained and bundled through `game/credits.txt`.
+- Original MIT notice retained and bundled through `game/credits.txt`.
+- No generated launch ramps or artificial track blockers.
 
 ## Preserved
-- No generated launch ramps or new artificial track blockers.
 - Existing two-wheel suspension architecture, coin/fuel placement, upgrades, save format and delayed crash-results sequence.
-- Earlier EN / DE / RU language selection and 17-ride catalog.
+- Earlier EN / DE / RU language selection and all 17 previous rides.
 
 ## Verification
-- GitHub Actions test and Android export are pending for this cycle.
+- GitHub Actions: 733 checks, 0 failures.
+- Android import, tests and APK export: successful.
+- Artifact ID: `17873675436`; SHA-256 recorded in `BUILD_REPORT.md`.
 - Physical-device testing has not been performed.
-- Wheelman coin pickup and Fox visual appearance must be checked in-game; the enlarged collision hull is a targeted fix, not yet device-verified.
+- Wheelman coin pickup and Fox appearance still require in-game review.
 
 ## Known limitations
 - Fox animation is a drawn running-leg silhouette with hidden wheels; it is not a full articulated leg physics simulation.
