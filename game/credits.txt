@@ -1,5 +1,5 @@
-PVUL Ridge Rush
-PVUL edition by Pavel.
+Ridge Rush
+Created by Pavel • Published by PVUL.
 
 This application is a modified derivative of the MIT-licensed Hill Game project by saifcs50-cs50.
 The original MIT license notice and permission terms are reproduced below and remain applicable
