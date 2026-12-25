@@ -1,9 +1,9 @@
 class_name Stunts
 extends Node
-## Watches one vehicle and pays out for air time and flips, with a combo multiplier
-## for tricks landed back to back.
+## Watches one vehicle and pays out for air time and flips, with a combo multiplier.
 
 signal trick_landed(label: String, coins: int, combo: int)
+signal air_progress(height_cm: int, points: int, active: bool)
 
 const AIR_DEBOUNCE := 0.12
 const MIN_AIR_TIME := 0.9
@@ -21,9 +21,10 @@ var _air_time := 0.0
 var _turned := 0.0
 var _combo := 0
 var _since_trick := 0.0
+var _takeoff_y := 0.0
+var _peak_height_cm := 0
 
 
-## Whole flips in `turned` radians, either way round. A slightly short rotation still counts.
 static func flips_for(turned: float) -> int:
 	return int((absf(turned) + FLIP_TOLERANCE) / TAU)
 
@@ -47,13 +48,21 @@ func _physics_process(delta: float) -> void:
 	if _vehicle.grounded == 0:
 		_off_ground_for += delta
 		if _off_ground_for >= AIR_DEBOUNCE:
+			if not _airborne:
+				_takeoff_y = _vehicle.chassis.global_position.y
+				_peak_height_cm = 0
 			_airborne = true
 		if _airborne:
 			_air_time += delta
 			_turned += _vehicle.chassis.angular_velocity * delta
+			var height := maxi(int(_takeoff_y - _vehicle.chassis.global_position.y), 0)
+			_peak_height_cm = maxi(_peak_height_cm, height)
+			var points := int(_air_time * AIR_COINS_PER_SECOND) + flips_for(_turned) * FLIP_COINS
+			air_progress.emit(_peak_height_cm, points, true)
 		return
 	if _airborne:
 		_on_landed()
+	air_progress.emit(0, 0, false)
 	_reset_air()
 
 
