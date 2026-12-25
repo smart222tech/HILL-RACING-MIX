@@ -1,8 +1,8 @@
 # Changelog
 
-## PVUL brand and gameplay cycle — 2026-12-26
+## Ridge Rush title correction and gameplay cycle — 2026-12-26
 
-- Rebranded the game as PVUL Ridge Rush; Android application ID is now `com.pvul.ridgerush`.
+- Set the game title to Ridge Rush (PVUL remains publisher credit only); Android application ID is now `com.pvul.ridgerush`.
 - Added main-menu credits for Pavel / PVUL and explicit attribution to the original MIT base by saifcs50-cs50.
 - Redesigned Runner as Wheelman: a seated rider braces the rear wheel with their legs and holds the front wheel with both hands. The existing two-wheel solver remains in use; the wide, low setup is intended to improve stability and coin collection.
 - Changed Fox Runner to a visible four-legged running silhouette while retaining hidden wheels as a safe ground-contact solver.
