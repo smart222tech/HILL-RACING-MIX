@@ -1,18 +1,17 @@
 # Roadmap
 
 ## Current cycle
-- [x] Remove the oversized generated launch ramps and keep the driving line clear.
-- [x] Expand the vehicle catalog from 7 to 17 distinct rides.
-- [x] Give the new rides individual silhouettes and tuned physics values.
-- [x] Add automated checks that every catalog ride has a valid two-wheel physics spec.
-- [ ] Run the complete Godot test suite and export a fresh Android APK.
-- [ ] Review all ten new vehicle previews and physics on a physical Android device.
-- [ ] Add a dedicated character selection page with purchasable male/female rider looks and clothing.
-- [ ] Refactor rider art so the selected character is also used by the crash-ejection body.
-- [ ] Complete translation coverage for long descriptions and minor labels.
-- [ ] Expand crash breakaway parts only after mobile physics validation.
+- [x] Rebrand the game as PVUL Ridge Rush and add creator / MIT-base credits.
+- [x] Rework the former Runner into a stable Wheelman design on the existing two-wheel solver.
+- [x] Give Fox Runner visible running legs while preserving stable hidden wheel contacts.
+- [x] Add five additional absurd rides, bringing the garage to 22 vehicles.
+- [x] Bundle the original MIT notice in the Android export.
+- [ ] Run Godot import, full tests and Android APK export.
+- [ ] Validate coin collection and Wheelman balance on a physical Android device.
+- [ ] Build the separate male/female rider wardrobe and shop, including crash-ejection appearance.
+- [ ] Check app title, icon, screenshots, privacy policy, target API and store listing for Google Play compliance.
 
 ## Later
-- Vehicle paint selection and more distinct body kits.
-- Challenge goals and daily run rewards.
-- More per-stage ambient details without adding intrusive track blockers.
+- More absurd vehicle packs and cosmetic skins.
+- Character wardrobe with unlockable clothing.
+- More per-stage ambience without artificial track blockers.
