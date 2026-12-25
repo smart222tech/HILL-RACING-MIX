@@ -58,7 +58,8 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
 
       - name: Import Godot project
-        run: "$GODOT" --headless --editor --path game --import
+        run: |
+          "$GODOT" --headless --editor --path game --import
 
       - name: Run project tests and audio check
         run: |
