@@ -50,8 +50,18 @@ const VEHICLES := {
 		"blurb": "Tall, fast and wonderfully top-heavy.",
 		"stats": {"speed": 4, "grip": 2, "stability": 2},
 	},
+	"fox": {"name": "Fox Runner", "price": 1200, "upgrade_base": 170, "blurb": "A clever orange forest sprinter.", "stats": {"speed": 4, "grip": 3, "stability": 3}},
+	"rocket": {"name": "Rocket Buggy", "price": 4200, "upgrade_base": 360, "blurb": "A tiny rocket-powered hill climber.", "stats": {"speed": 5, "grip": 3, "stability": 2}},
+	"scooter": {"name": "Kick Scooter", "price": 950, "upgrade_base": 145, "blurb": "A nimble scooter with a standing rider.", "stats": {"speed": 3, "grip": 2, "stability": 2}},
+	"skate": {"name": "Skateboard", "price": 700, "upgrade_base": 130, "blurb": "Small wheels, big jumps. Keep your balance.", "stats": {"speed": 4, "grip": 2, "stability": 1}},
+	"bed": {"name": "Big Wheel Bed", "price": 1800, "upgrade_base": 190, "blurb": "A comfy bed on oversized wheels.", "stats": {"speed": 2, "grip": 3, "stability": 4}},
+	"runner": {"name": "Runner", "price": 500, "upgrade_base": 120, "blurb": "No engine. Just legs and determination.", "stats": {"speed": 3, "grip": 3, "stability": 2}},
+	"tractor": {"name": "Tractor", "price": 2600, "upgrade_base": 250, "blurb": "Slow, heavy and stubborn on steep hills.", "stats": {"speed": 2, "grip": 5, "stability": 4}},
+	"snowmobile": {"name": "Snowmobile", "price": 2300, "upgrade_base": 230, "blurb": "A fast winter ride with extra grip.", "stats": {"speed": 4, "grip": 4, "stability": 3}},
+	"tank": {"name": "Mini Tank", "price": 5200, "upgrade_base": 390, "blurb": "Heavy armour and a very steady ride.", "stats": {"speed": 2, "grip": 5, "stability": 5}},
+	"cart": {"name": "Shopping Cart", "price": 400, "upgrade_base": 110, "blurb": "A shopping cart turned into a racer.", "stats": {"speed": 3, "grip": 2, "stability": 1}},
 }
-const VEHICLE_ORDER: Array[String] = ["hatchback", "pickup", "buggy", "monster", "supercar", "horse", "ostrich"]
+const VEHICLE_ORDER: Array[String] = ["hatchback", "pickup", "buggy", "monster", "supercar", "horse", "ostrich", "fox", "rocket", "scooter", "skate", "bed", "runner", "tractor", "snowmobile", "tank", "cart"]
 
 const STAGES := {
 	"meadow": {
