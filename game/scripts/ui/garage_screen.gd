@@ -30,7 +30,7 @@ var _rows := {}
 
 func _ready() -> void:
 	_index = maxi(Catalog.VEHICLE_ORDER.find(GameState.selected_vehicle), 0)
-	var page := build_page("Garage")
+	var page := build_page(LocaleManager.text("Garage"))
 	var body := UiKit.hbox(COLUMN_GAP)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(body)
@@ -113,7 +113,7 @@ func _build_stats() -> HBoxContainer:
 	for stat in STAT_ORDER:
 		var cell := UiKit.vbox(4)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cell.add_child(UiKit.label(STAT_NAMES[stat], 26))
+		cell.add_child(UiKit.label(LocaleManager.text(STAT_NAMES[stat]), 26))
 		var bar := PipBar.new()
 		cell.add_child(bar)
 		row.add_child(cell)
@@ -153,7 +153,7 @@ func _build_upgrade_row(key: String) -> HBoxContainer:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
 	var top := UiKit.hbox(8)
-	top.add_child(UiKit.label(Catalog.UPGRADE_NAMES[key], 36))
+	top.add_child(UiKit.label(LocaleManager.text(Catalog.UPGRADE_NAMES[key]), 36))
 	top.add_child(UiKit.spacer())
 	var level_label := UiKit.label("", 26)
 	level_label.size_flags_vertical = Control.SIZE_SHRINK_END
@@ -180,13 +180,13 @@ func _refresh() -> void:
 	var id := _current_id()
 	var data: Dictionary = Catalog.VEHICLES[id]
 	var owned := GameState.owns_vehicle(id)
-	_name_label.text = data["name"]
-	_blurb.text = data["blurb"]
+	_name_label.text = LocaleManager.text(data["name"])
+	_blurb.text = LocaleManager.text(data["blurb"])
 	var stats: Dictionary = data["stats"]
 	for stat: String in STAT_ORDER:
 		(_stat_bars[stat] as PipBar).configure(STAT_MAX, stats[stat], Ink.CYAN)
 	_showcase.set_owned(owned)
-	_status.text = "" if owned else "locked"
+	_status.text = "" if owned else LocaleManager.text("locked")
 	_page_number.text = "%d of %d" % [_index + 1, Catalog.VEHICLE_ORDER.size()]
 	_update_action(id, owned)
 	_update_upgrades(id, owned)
