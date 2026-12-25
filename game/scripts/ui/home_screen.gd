@@ -11,7 +11,7 @@ func _ready() -> void:
 	var page := UiKit.vbox(0)
 	add_child(page)
 	page.add_child(_build_top_row())
-	page.add_child(BlockTitle.new("HILL GAME"))
+	page.add_child(BlockTitle.new(LocaleManager.text("HILL GAME")))
 	var row := UiKit.hbox(0)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	page.add_child(row)
@@ -22,7 +22,7 @@ func _ready() -> void:
 
 func _build_top_row() -> HBoxContainer:
 	var row := UiKit.hbox(0)
-	row.add_child(UiKit.label("Climb the hills. Collect coins. Upgrade.", 32))
+	row.add_child(UiKit.label(LocaleManager.text("Climb the hills. Collect coins. Upgrade."), 32))
 	row.add_child(UiKit.spacer())
 	row.add_child(CoinBadge.new())
 	return row
@@ -31,7 +31,7 @@ func _build_top_row() -> HBoxContainer:
 func _build_nav() -> VBoxContainer:
 	var column := UiKit.vbox(0)
 	var links := UiKit.hbox(NAV_GAP)
-	for entry: Array in [["Garage", "garage"], ["Stages", "stages"], ["Settings", "settings"]]:
+	for entry: Array in [[LocaleManager.text("Garage"), "garage"], [LocaleManager.text("Stages"), "stages"], [LocaleManager.text("Settings"), "settings"]]:
 		var button := UiButton.create(entry[0], UiButton.Kind.LINK, 48)
 		button.name = entry[0]
 		button.pressed.connect(go.bind(entry[1]))
@@ -42,15 +42,15 @@ func _build_nav() -> VBoxContainer:
 
 
 func _ride_text() -> String:
-	var vehicle_name: String = Catalog.VEHICLES[GameState.selected_vehicle]["name"]
-	var stage_name: String = Catalog.STAGES[GameState.selected_stage]["name"]
+	var vehicle_name: String = LocaleManager.text(Catalog.VEHICLES[GameState.selected_vehicle]["name"])
+	var stage_name: String = LocaleManager.text(Catalog.STAGES[GameState.selected_stage]["name"])
 	var best := GameState.best_for(GameState.selected_stage, GameState.selected_vehicle)
-	var best_text := "best %s m" % UiKit.format_int(int(best)) if best > 0.0 else "no run yet"
+	var best_text := LocaleManager.text("best %s m") % UiKit.format_int(int(best)) if best > 0.0 else LocaleManager.text("no run yet")
 	return "%s on %s, %s" % [vehicle_name, stage_name, best_text]
 
 
 func _build_drive_button() -> UiButton:
-	var drive := UiButton.create("DRIVE", UiButton.Kind.CIRCLED, 78)
+	var drive := UiButton.create(LocaleManager.text("DRIVE"), UiButton.Kind.CIRCLED, 78)
 	drive.name = "Drive"
 	drive.custom_minimum_size = DRIVE_SIZE
 	drive.pressed.connect(go.bind("drive"))
