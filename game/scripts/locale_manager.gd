@@ -19,8 +19,8 @@ const TEXT := {
 		"Best distances are with your %s":"Bestleistungen mit deinem %s", "OUT OF FUEL":"KEIN BENZIN",
 		"CRASHED!":"UNFALL!", "RUN ENDED":"FAHRT BEENDET", "fuel":"Benzin", "best %s m":"Rekord %s m",
 		"Pickup":"Pickup", "Monster Truck":"Monstertruck", "Supercar":"Supersportwagen", "Hatchback":"Kleinwagen", "Horse":"Pferd", "Ostrich":"Strauß", "Buggy":"Buggy",
-		"Meadow":"Wiese", "Desert":"Wüste", "Arctic":"Arktis", "Moon":"Mond", "Canyon":"Canyon",
-		"Pause":"Pause", "Paused":"Pausiert", "Resume":"Weiter", "Quit run":"Fahrt beenden", "Run ended":"Fahrt beendet", "No coins collected yet":"Noch keine Münzen gesammelt", "Quitting keeps your %s coins":"Beim Beenden bleiben dir %s Münzen", "TRY AGAIN":"NOCHMAL", "Name: %s":"Fahrzeug: %s", "Subject: %s":"Strecke: %s", "Coins this run":"Münzen in dieser Fahrt", "Coins in the bank":"Münzen insgesamt", "Best distance":"Bestweite", "BRAKE":"BREMSEN", "GAS":"GAS", "AIR %d cm   •   +%d PTS":"LUFT %d cm   •   +%d PTS",
+		"Meadow":"Wiese", "Desert":"Wüste", "Canyon":"Canyon", "Arctic":"Arktis", "Moon":"Mond", "Canyon":"Canyon",
+		"Power +%d%%":"Leistung +%d%%", "Maxed out":"Maximal", "Stock":"Standard", "This is your ride":"Das ist dein Fahrzeug", "Yours, not selected":"Dein Fahrzeug, nicht ausgewählt", "Buy this vehicle to upgrade it":"Kaufe dieses Fahrzeug für Upgrades", "Pause":"Pause", "Paused":"Pausiert", "Resume":"Weiter", "Quit run":"Fahrt beenden", "Run ended":"Fahrt beendet", "No coins collected yet":"Noch keine Münzen gesammelt", "Quitting keeps your %s coins":"Beim Beenden bleiben dir %s Münzen", "TRY AGAIN":"NOCHMAL", "Name: %s":"Fahrzeug: %s", "Subject: %s":"Strecke: %s", "Coins this run":"Münzen in dieser Fahrt", "Coins in the bank":"Münzen insgesamt", "Best distance":"Bestweite", "BRAKE":"BREMSEN", "GAS":"GAS", "AIR %d cm   •   +%d PTS":"LUFT %d cm   •   +%d PTS",
 	},
 	"ru": {
 		"HILL GAME":"ГОНКИ ПО ХОЛМАМ", "Climb the hills. Collect coins. Upgrade.":"Преодолевай холмы. Собирай монеты. Улучшай машину.",
@@ -36,8 +36,8 @@ const TEXT := {
 		"Best distances are with your %s":"Рекорды на транспорте: %s", "OUT OF FUEL":"ЗАКОНЧИЛОСЬ ТОПЛИВО",
 		"CRASHED!":"АВАРИЯ!", "RUN ENDED":"ЗАЕЗД ЗАВЕРШЁН", "fuel":"Топливо", "best %s m":"Рекорд %s м",
 		"Pickup":"Пикап", "Monster Truck":"Монстр-трак", "Supercar":"Суперкар", "Hatchback":"Хэтчбек", "Horse":"Лошадь", "Ostrich":"Страус", "Buggy":"Багги",
-		"Meadow":"Луг", "Desert":"Пустыня", "Arctic":"Арктика", "Moon":"Луна", "Canyon":"Каньон",
-		"Pause":"Пауза", "Paused":"Пауза", "Resume":"Продолжить", "Quit run":"Завершить заезд", "Run ended":"Заезд завершён", "No coins collected yet":"Монеты пока не собраны", "Quitting keeps your %s coins":"При выходе сохранятся %s монет", "TRY AGAIN":"ЕЩЁ РАЗ", "Name: %s":"Транспорт: %s", "Subject: %s":"Трасса: %s", "Coins this run":"Монеты за заезд", "Coins in the bank":"Всего монет", "Best distance":"Рекордная дистанция", "BRAKE":"ТОРМОЗ", "GAS":"ГАЗ", "AIR %d cm   •   +%d PTS":"ПОЛЁТ %d см   •   +%d ОЧКОВ",
+		"Meadow":"Луг", "Desert":"Пустыня", "Canyon":"Каньон", "Arctic":"Арктика", "Moon":"Луна", "Canyon":"Каньон",
+		"Power +%d%%":"Мощность +%d%%", "Maxed out":"Максимум", "Stock":"Стандарт", "This is your ride":"Это твой транспорт", "Yours, not selected":"Твой транспорт, не выбран", "Buy this vehicle to upgrade it":"Купи транспорт для улучшений", "Pause":"Пауза", "Paused":"Пауза", "Resume":"Продолжить", "Quit run":"Завершить заезд", "Run ended":"Заезд завершён", "No coins collected yet":"Монеты пока не собраны", "Quitting keeps your %s coins":"При выходе сохранятся %s монет", "TRY AGAIN":"ЕЩЁ РАЗ", "Name: %s":"Транспорт: %s", "Subject: %s":"Трасса: %s", "Coins this run":"Монеты за заезд", "Coins in the bank":"Всего монет", "Best distance":"Рекордная дистанция", "BRAKE":"ТОРМОЗ", "GAS":"ГАЗ", "AIR %d cm   •   +%d PTS":"ПОЛЁТ %d см   •   +%d ОЧКОВ",
 	}
 }
 
