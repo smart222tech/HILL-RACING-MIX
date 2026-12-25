@@ -9,6 +9,8 @@ const START_X := 500.0
 ## How far above its resting height a vehicle is dropped in.
 const SPAWN_DROP := 12.0
 const RESULTS_DELAY := 0.9
+const CRASH_MAX_WAIT := 5.0
+const CRASH_LAND_PAUSE := 0.8
 const SLOW_MOTION := 0.35
 const BENCH_BOTS := 3
 const PERF_WINDOW := 5.0
@@ -209,7 +211,10 @@ func _physics_process(delta: float) -> void:
 	if _bench:
 		_tick_bench(delta)
 	_terrain.update(body.global_position.x)
-	_follow(delta, body)
+	if not _running and is_instance_valid(_car.ejected_rider):
+		_follow(delta, _car.ejected_rider)
+	else:
+		_follow(delta, body)
 	_ticks += 1
 	if _autodrive and not _bench and _ticks % 120 == 0:
 		print("t=%ds x=%.0f y=%.0f v=%.0f rot=%.2f grounded=%d" % [_ticks / 120, body.global_position.x, body.global_position.y, body.linear_velocity.length(), body.rotation, _car.grounded])
@@ -380,7 +385,17 @@ func _end_run(title: String) -> void:
 	var distance := _distance()
 	var is_best := GameState.record_run(_stage_id, _vehicle_id, distance, _coins)
 	GameState.add_coins(_coins)
-	await get_tree().create_timer(RESULTS_DELAY, true, false, true).timeout
+	if title == "CRASHED!":
+		# Ejection is deferred by Vehicle; wait in real time, even in slow motion.
+		var elapsed := 0.0
+		while elapsed < CRASH_MAX_WAIT:
+			await get_tree().create_timer(0.1, true, false, true).timeout
+			elapsed += 0.1
+			if _car.rider_landed:
+				break
+		await get_tree().create_timer(CRASH_LAND_PAUSE, true, false, true).timeout
+	else:
+		await get_tree().create_timer(RESULTS_DELAY, true, false, true).timeout
 	Engine.time_scale = 1.0
 	_hud.visible = false
 	_results = ResultsPanel.new()

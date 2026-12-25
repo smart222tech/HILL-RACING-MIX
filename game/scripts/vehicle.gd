@@ -62,6 +62,9 @@ var _strut_links: Array[StrutLink] = []
 var _dust: Array[CPUParticles2D] = []
 var _dummy: Node2D
 var _has_crashed := false
+## Loose rider, available to the camera after a crash.
+var ejected_rider: RigidBody2D
+var rider_landed := false
 var _spin_ratio := 0.0
 
 
@@ -388,5 +391,13 @@ func _eject_dummy() -> void:
 	body.linear_velocity = chassis.linear_velocity * 0.8 + EJECT_VELOCITY
 	body.angular_velocity = EJECT_SPIN
 	add_child(body)
+	ejected_rider = body
+	body.contact_monitor = true
+	body.max_contacts_reported = 4
+	body.body_entered.connect(_on_rider_contact)
 	body.reset_physics_interpolation()
 	get_tree().create_timer(EJECT_LIFETIME).timeout.connect(body.queue_free)
+
+
+func _on_rider_contact(_body: Node) -> void:
+	rider_landed = true

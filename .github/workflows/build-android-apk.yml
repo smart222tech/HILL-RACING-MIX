@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - feature/animal-racing
 
 permissions:
   contents: read
@@ -69,13 +70,13 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p build
-          "$GODOT" --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/hill-test1-debug.apk"
-          test -s build/hill-test1-debug.apk
+          "$GODOT" --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/hill-racing-mix-debug.apk"
+          test -s build/hill-racing-mix-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: hill-Test1-debug-apk
-          path: build/hill-test1-debug.apk
+          name: hill-racing-mix-debug-apk
+          path: build/hill-racing-mix-debug.apk
           if-no-files-found: error
           retention-days: 30
