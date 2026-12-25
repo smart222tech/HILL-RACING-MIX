@@ -196,17 +196,17 @@ func _update_action(id: String, owned: bool) -> void:
 	var price: int = Catalog.VEHICLES[id]["price"]
 	if not owned:
 		_action.apply_kind(UiButton.Kind.TAG)
-		_action.set_rows("BUY", price)
+		_action.set_rows(LocaleManager.text("BUY"), price)
 		_action.set_enabled(GameState.can_afford(price))
 		_hint.text = "" if GameState.can_afford(price) else "%s coins short" % UiKit.format_int(price - GameState.coins)
 	elif id == GameState.selected_vehicle:
 		_action.apply_kind(UiButton.Kind.TICKED)
-		_action.set_rows("Selected", -1, 32)
+		_action.set_rows(LocaleManager.text("Selected"), -1, 32)
 		_action.set_enabled(false)
 		_hint.text = "This is your ride"
 	else:
 		_action.apply_kind(UiButton.Kind.PATCH)
-		_action.set_rows("SELECT", -1, 34)
+		_action.set_rows(LocaleManager.text("SELECT"), -1, 34)
 		_action.set_enabled(true)
 		_hint.text = "Yours, not selected"
 
@@ -222,11 +222,11 @@ func _update_upgrades(id: String, owned: bool) -> void:
 		var button := row["button"] as UiButton
 		if cost < 0:
 			button.apply_kind(UiButton.Kind.TICKED)
-			button.set_rows("Maxed out", -1, 30)
+			button.set_rows(LocaleManager.text("Maxed out"), -1, 30)
 			button.set_enabled(false)
 		else:
 			button.apply_kind(UiButton.Kind.TAG)
-			button.set_rows("UPGRADE", cost, 24, 30)
+			button.set_rows(LocaleManager.text("UPGRADE"), cost, 24, 30)
 			button.set_enabled(owned and GameState.can_afford(cost))
 
 
@@ -234,8 +234,8 @@ func _effect_text(key: String, level: int) -> String:
 	var effect := Catalog.upgrade_effect(key, level)
 	var percent := effect * 100.0 if key == "suspension" else (effect - 1.0) * 100.0
 	if level == 0:
-		return "Stock"
-	return EFFECT_TEXT[key] % roundi(percent)
+		return LocaleManager.text("Stock")
+	return LocaleManager.text(EFFECT_TEXT[key]) % roundi(percent)
 
 
 func _on_coins_changed(_coins: int) -> void:
