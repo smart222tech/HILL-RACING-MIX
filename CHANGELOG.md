@@ -1,19 +1,16 @@
 # Changelog
 
+## PVUL brand and gameplay cycle — 2026-12-26
+
+- Rebranded the game as PVUL Ridge Rush; Android application ID is now `com.pvul.ridgerush`.
+- Added main-menu credits for Pavel / PVUL and explicit attribution to the original MIT base by saifcs50-cs50.
+- Redesigned Runner as Wheelman: a seated rider braces the rear wheel with their legs and holds the front wheel with both hands. The existing two-wheel solver remains in use; the wide, low setup is intended to improve stability and coin collection.
+- Changed Fox Runner to a visible four-legged running silhouette while retaining hidden wheels as a safe ground-contact solver.
+- Added five absurd rides: Turbo Bathtub, UFO, Sofa Racer, Dino Trike and Giant Sneaker. Garage total: 22.
+- Bundled the original MIT license notice in the Android export and retained the root LICENSE file.
+
 ## PVUL gameplay cycle — 2026-12-26
 
-- Removed automatically spawned launch ramps from the run track after play feedback showed they obstructed the driving line.
-- Kept the procedural terrain and existing collectible placement; no new obstacle types were added.
-- Expanded the garage from 7 to 17 rides with ten new silhouettes: Fox Runner, Rocket Buggy, Kick Scooter, Skateboard, Big Wheel Bed, Runner, Tractor, Snowmobile, Mini Tank and Shopping Cart.
-- Added separate physics tuning per new ride while retaining the existing two-wheel suspension solver.
-- Added automated catalog/spec checks for all 17 vehicles.
-
-## PVUL gameplay cycle — 2026-12-25
-
-- Added persistent English, German and Russian language selection.
-- Localized main menu, settings, garage, stage selection, HUD, pause and results UI.
-- Added a distinct off-road buggy with bespoke geometry, wheel layout, suspension and drive tuning.
-- Added exhaust smoke and retained wheel-contact dust.
-- Added crash ejection effects: helmet projectile and a detached, physics-driven front wheel.
-- Added the Canyon stage and a colourful Meadow palette.
-- Added a regression test for saved language preference.
+- Removed automatically spawned launch ramps from the run track.
+- Expanded the garage from 7 to 17 rides with ten new silhouettes.
+- Added individual visual silhouettes and physics tuning while retaining the existing two-wheel suspension solver.
