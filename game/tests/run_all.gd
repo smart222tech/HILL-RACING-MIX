@@ -24,6 +24,7 @@ func _initialize() -> void:
 		_test_upgrade_effects()
 		_test_terrain_is_deterministic()
 		_test_stunt_flip_count()
+		_test_vehicle_catalog_specs()
 	for path in SUITES:
 		if only.is_empty() or path.ends_with("/test_%s.gd" % only):
 			await _run_suite(path)
@@ -92,6 +93,15 @@ func _test_terrain_is_deterministic() -> void:
 		heights[stage_id] = profile
 		a.free()
 		b.free()
+
+
+func _test_vehicle_catalog_specs() -> void:
+	_check(Catalog.VEHICLE_ORDER.size() == Catalog.VEHICLES.size(), "every catalog vehicle must appear in the garage order")
+	for id: String in Catalog.VEHICLE_ORDER:
+		var spec := VehicleSpecs.make(id)
+		_check(spec != null, "%s must have a vehicle spec" % id)
+		_check(spec.wheel_xs.size() == 2, "%s must keep the supported two-wheel suspension layout" % id)
+		_check(spec.hull.size() >= 4, "%s must have a collision hull" % id)
 
 
 func _test_stunt_flip_count() -> void:
