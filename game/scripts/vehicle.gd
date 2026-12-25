@@ -49,6 +49,7 @@ var grounded := 0
 var is_bot := false
 
 var _spec: VehicleSpec
+var _stage_id := "meadow"
 var _engine := 1.0
 var _stability := 1.0
 var _damping := 1.0
@@ -80,8 +81,9 @@ static func build_art(vehicle_id: String) -> Node2D:
 
 ## Chooses the vehicle and applies upgrade levels (0-10 for engine, suspension, tyres, fuel).
 ## Call before add_child.
-func setup(vehicle_id: String, upgrades: Dictionary = {}) -> void:
+func setup(vehicle_id: String, upgrades: Dictionary = {}, stage_id: String = "meadow") -> void:
 	_spec = VehicleSpecs.make(vehicle_id)
+	_stage_id = stage_id
 	for key: String in Catalog.UPGRADE_KEYS:
 		_levels[key] = clampi(int(upgrades.get(key, 0)), 0, Catalog.MAX_UPGRADE_LEVEL)
 
@@ -269,7 +271,7 @@ func _update_skid_marks(index: int, wheel: VehicleWheel) -> void:
 			"canyon": Color("693d34", 0.68), "arctic": Color("a7c7d6", 0.55),
 			"moon": Color("7b7b88", 0.58),
 		}
-		mark.default_color = stage_colors.get(GameState.selected_stage, Color("514332", 0.62))
+		mark.default_color = stage_colors.get(_stage_id, Color("514332", 0.62))
 		get_parent().add_child(mark)
 		_skid_lines[index] = mark
 		_skid_active[index] = true
@@ -403,7 +405,7 @@ func _make_dust() -> CPUParticles2D:
 		"canyon": Color("bb6546", 0.76), "arctic": Color("dceef8", 0.7),
 		"moon": Color("a4a4b0", 0.62),
 	}
-	dust.color = stage_dust.get(GameState.selected_stage, _spec.dust_color)
+	dust.color = stage_dust.get(_stage_id, _spec.dust_color)
 	dust.color_ramp = Shapes.gradient([0.0, 1.0], [Color.WHITE, Color(1, 1, 1, 0)])
 	return dust
 
