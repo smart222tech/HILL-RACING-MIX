@@ -62,6 +62,8 @@ var _mounts: Array[Vector2] = []
 var _rests: Array[float] = []
 var _strut_links: Array[StrutLink] = []
 var _dust: Array[CPUParticles2D] = []
+var _skid_lines: Array[Line2D] = []
+var _skid_active: Array[bool] = []
 var _dummy: Node2D
 var _has_crashed := false
 ## Loose rider, available to the camera after a crash.
@@ -132,6 +134,8 @@ func _ready() -> void:
 	chassis.add_child(_exhaust)
 	for i in _spec.wheel_xs.size():
 		_add_wheel(i)
+		_skid_lines.append(null)
+		_skid_active.append(false)
 
 
 func _physics_process(_delta: float) -> void:
@@ -153,6 +157,7 @@ func _physics_process(_delta: float) -> void:
 		applied += _apply_drive(i, wheel, contact_force)
 		spin += absf(wheel.angular_velocity)
 		_update_wheel_visuals(i, wheel)
+		_update_skid_marks(i, wheel)
 	_spin_ratio = clampf(spin / (_rigs.size() * _max_spin), 0.0, 1.0)
 	chassis.apply_torque(-applied * _spec.reaction)
 	if grounded == 0:
@@ -242,6 +247,38 @@ func _traction_assist(wheel: VehicleWheel, direction: float, contact_force: floa
 func _update_wheel_visuals(i: int, wheel: VehicleWheel) -> void:
 	_dust[i].global_position = wheel.global_position + Vector2(0.0, _spec.wheel_radius - 4.0)
 	_dust[i].emitting = wheel.touching and absf(wheel.angular_velocity) > 8.0
+
+
+func _update_skid_marks(index: int, wheel: VehicleWheel) -> void:
+	if index >= _skid_lines.size():
+		return
+	var slip := absf(wheel.angular_velocity * _spec.wheel_radius - wheel.linear_velocity.x)
+	var should_mark := wheel.touching and wheel.linear_velocity.length() > 135.0 and slip > 48.0
+	if not should_mark:
+		_skid_active[index] = false
+		return
+	if not _skid_active[index] or not is_instance_valid(_skid_lines[index]):
+		var mark := Line2D.new()
+		mark.width = 5.0
+		mark.antialiased = true
+		mark.z_index = 2
+		mark.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		mark.end_cap_mode = Line2D.LINE_CAP_ROUND
+		var stage_colors := {
+			"meadow": Color("514332", 0.62), "desert": Color("875f3c", 0.62),
+			"canyon": Color("693d34", 0.68), "arctic": Color("a7c7d6", 0.55),
+			"moon": Color("7b7b88", 0.58),
+		}
+		mark.default_color = stage_colors.get(GameState.selected_stage, Color("514332", 0.62))
+		get_parent().add_child(mark)
+		_skid_lines[index] = mark
+		_skid_active[index] = true
+	var point := wheel.global_position + Vector2(0.0, _spec.wheel_radius - 2.0)
+	var line := _skid_lines[index]
+	if line.get_point_count() == 0 or line.get_point_position(line.get_point_count() - 1).distance_to(point) > 7.0:
+		line.add_point(point)
+		if line.get_point_count() > 90:
+			line.remove_point(0)
 
 
 func _add_wheel(i: int) -> void:
@@ -350,8 +387,8 @@ func _make_wheel(index: int) -> VehicleWheel:
 func _make_dust() -> CPUParticles2D:
 	var dust := CPUParticles2D.new()
 	dust.texture = Shapes.glow_texture(32, Color.WHITE)
-	dust.amount = DUST_AMOUNT
-	dust.lifetime = 0.7
+	dust.amount = 24
+	dust.lifetime = 0.9
 	dust.local_coords = false
 	dust.emitting = false
 	dust.direction = Vector2(-1.0, -0.45)
@@ -361,7 +398,12 @@ func _make_dust() -> CPUParticles2D:
 	dust.initial_velocity_max = 170.0
 	dust.scale_amount_min = 0.5
 	dust.scale_amount_max = 1.4
-	dust.color = _spec.dust_color
+	var stage_dust := {
+		"meadow": Color("98764b", 0.72), "desert": Color("d9a25c", 0.72),
+		"canyon": Color("bb6546", 0.76), "arctic": Color("dceef8", 0.7),
+		"moon": Color("a4a4b0", 0.62),
+	}
+	dust.color = stage_dust.get(GameState.selected_stage, _spec.dust_color)
 	dust.color_ramp = Shapes.gradient([0.0, 1.0], [Color.WHITE, Color(1, 1, 1, 0)])
 	return dust
 
