@@ -64,8 +64,8 @@ func _ready() -> void:
 ## Shows the panel. `title` is "CRASHED!", "OUT OF FUEL" or "RUN ENDED"; coins_earned is this run's coins.
 ## Call it after GameState.add_coins() so the balance line is up to date.
 func show_results(title: String, distance_m: float, coins_earned: int, is_new_best: bool) -> void:
-	_title.text = title
-	_remark.text = REMARKS.get(title, "")
+	_title.text = LocaleManager.text(title)
+	_remark.text = LocaleManager.text(REMARKS.get(title, ""))
 	_coins.text = "+" + UiKit.format_int(coins_earned)
 	_balance.text = UiKit.format_int(GameState.coins)
 	_best.text = "%s m" % UiKit.format_int(int(GameState.best_for(GameState.selected_stage, GameState.selected_vehicle)))
@@ -93,8 +93,8 @@ func _build_content() -> VBoxContainer:
 ## Name and subject, as on the top of a test paper: the vehicle and the stage of this run.
 func _build_heading() -> HBoxContainer:
 	var row := UiKit.hbox(48)
-	row.add_child(UiKit.label("Name: %s" % Catalog.VEHICLES[GameState.selected_vehicle]["name"], 30))
-	row.add_child(UiKit.label("Subject: %s" % Catalog.STAGES[GameState.selected_stage]["name"], 30))
+	row.add_child(UiKit.label(LocaleManager.text("Name: %s") % LocaleManager.text(Catalog.VEHICLES[GameState.selected_vehicle]["name"]), 30))
+	row.add_child(UiKit.label(LocaleManager.text("Subject: %s") % LocaleManager.text(Catalog.STAGES[GameState.selected_stage]["name"]), 30))
 	return row
 
 
@@ -103,9 +103,9 @@ func _build_notes() -> VBoxContainer:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_remark = UiKit.label("", 32, Paper.current.red)
 	column.add_child(_remark)
-	_coins = _add_line(column, "Coins this run")
-	_balance = _add_line(column, "Coins in the bank")
-	_best = _add_line(column, "Best distance")
+	_coins = _add_line(column, LocaleManager.text("Coins this run"))
+	_balance = _add_line(column, LocaleManager.text("Coins in the bank"))
+	_best = _add_line(column, LocaleManager.text("Best distance"))
 	return column
 
 
@@ -145,12 +145,12 @@ func _centered_label(parent: Control, top: float, height: float, font_size: int)
 
 func _build_buttons() -> HBoxContainer:
 	var row := UiKit.hbox(40)
-	var retry := UiButton.create("TRY AGAIN", UiButton.Kind.PATCH, 42, 100.0)
+	var retry := UiButton.create(LocaleManager.text("TRY AGAIN"), UiButton.Kind.PATCH, 42, 100.0)
 	retry.name = "Retry"
 	retry.custom_minimum_size.x = 330.0
 	retry.pressed.connect(_on_retry)
 	row.add_child(retry)
-	var garage := UiButton.create("Garage", UiButton.Kind.LINK, 44, 100.0)
+	var garage := UiButton.create(LocaleManager.text("Garage"), UiButton.Kind.LINK, 44, 100.0)
 	garage.name = "Garage"
 	garage.pressed.connect(go_to_garage)
 	row.add_child(garage)
