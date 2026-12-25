@@ -16,6 +16,22 @@ const UPGRADE_NAMES := {
 
 ## stats are 1-5 for the garage UI only; physics numbers live in each vehicle's spec.
 const VEHICLES := {
+	"horse": {"name": "Horse", "price": 1000, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"cow": {"name": "Cow", "price": 1750, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"goat": {"name": "Goat", "price": 2500, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"ostrich": {"name": "Ostrich", "price": 3250, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"triceratops": {"name": "Triceratops", "price": 4000, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"raptor": {"name": "Raptor", "price": 4750, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"rocket_board": {"name": "Rocket Board", "price": 5500, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"rocket": {"name": "Rocket", "price": 6250, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"junk_cart": {"name": "Junk Cart", "price": 7000, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"bathtub": {"name": "Bathtub", "price": 7750, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"shopping_cart": {"name": "Shopping Cart", "price": 8500, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"unicycle": {"name": "Unicycle", "price": 9250, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"moon_buggy": {"name": "Moon Buggy", "price": 10000, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"hover_sled": {"name": "Hover Sled", "price": 10750, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"spring_car": {"name": "Spring Car", "price": 11500, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
+	"drill_car": {"name": "Drill Car", "price": 12250, "upgrade_base": 160, "blurb": "A wild new ride.", "stats": {"speed": 3, "grip": 3, "stability": 3}},
 	"hatchback": {
 		"name": "Hatchback", "price": 0, "upgrade_base": 120,
 		"blurb": "Light, cheap and cheerful. Flips easily.",
@@ -37,7 +53,7 @@ const VEHICLES := {
 		"stats": {"speed": 5, "grip": 3, "stability": 2},
 	},
 }
-const VEHICLE_ORDER: Array[String] = ["hatchback", "pickup", "monster", "supercar"]
+const VEHICLE_ORDER: Array[String] = ["hatchback", "pickup", "monster", "supercar", "horse", "cow", "goat", "ostrich", "triceratops", "raptor", "rocket_board", "rocket", "junk_cart", "bathtub", "shopping_cart", "unicycle", "moon_buggy", "hover_sled", "spring_car", "drill_car"]
 
 ## gravity in px/s^2 (100 px = 1 m); friction is the ground's surface friction.
 const STAGES := {
