@@ -238,7 +238,7 @@ func _spawn_player(x: float) -> Vehicle:
 
 func _spawn_vehicle(x: float, bot: bool, vehicle_id: String = Vehicle.DEFAULT_ID, upgrades: Dictionary = {}) -> Vehicle:
 	var vehicle := Vehicle.new()
-	vehicle.setup(vehicle_id, upgrades)
+	vehicle.setup(vehicle_id, upgrades, _stage_id)
 	vehicle.is_bot = bot
 	vehicle.position = Vector2(x, _terrain.height_at(x) - vehicle.ride_height() - SPAWN_DROP)
 	vehicle.crashed.connect(_on_crashed.bind(vehicle))
