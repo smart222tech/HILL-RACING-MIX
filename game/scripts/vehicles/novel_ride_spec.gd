@@ -98,7 +98,7 @@ func _init(id: String = "") -> void:
 			drive_torque = 175000.0
 			max_spin = 62.0
 			center_of_mass = Vector2(-4, 4)
-			hull = PackedVector2Array([Vector2(-62,4),Vector2(-48,-14),Vector2(48,-14),Vector2(62,4),Vector2(58,18),Vector2(-58,18)])
+			hull = PackedVector2Array([Vector2(-68,16),Vector2(-66,-72),Vector2(-38,-86),Vector2(38,-86),Vector2(66,-72),Vector2(68,16),Vector2(58,24),Vector2(-58,24)])
 			dummy_pos = Vector2(-8,-44)
 			head_center = Vector2(-5,-70)
 		"tractor":
@@ -258,16 +258,13 @@ func _draw_bed(body: Node2D, tint: Color) -> void:
 
 
 func _draw_runner(body: Node2D, tint: Color) -> void:
-	# Seated wheelman: front hand reaches the front hub; both legs brace the rear hub.
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(-18,-31),Vector2(-6,-57),Vector2(18,-62),Vector2(38,-48)]),tint.darkened(0.18),16)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(12,-49),Vector2(49,-27),Vector2(86,31)]),Color("e8b17a"),9)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(4,-46),Vector2(43,-18),Vector2(86,31)]),Color("e8b17a"),8)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(-16,-28),Vector2(-48,-6),Vector2(-86,31)]),Color("345fba"),12)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(-8,-24),Vector2(-44,2),Vector2(-86,31)]),Color("345fba"),10)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(86,31),Vector2(97,28)]),INK,7)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(-86,31),Vector2(-97,28)]),INK,7)
-	Shapes.poly(body,Shapes.circle(13,Vector2(20,-79),14),Color("e8b17a"))
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(8,-87),Vector2(18,-94),Vector2(33,-89)]),INK,5)
+	# Rider's hands reach the front wheel; bent legs brace the rear wheel.
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(5,-48),Vector2(38,-30),Vector2(86,31)]),Color("e8b17a"),9)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(12,-43),Vector2(48,-20),Vector2(86,31)]),Color("e8b17a"),8)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-9,-32),Vector2(-42,-9),Vector2(-86,31)]),tint.darkened(0.12),12)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-3,-25),Vector2(-48,3),Vector2(-86,31)]),tint.darkened(0.12),10)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(86,31),Vector2(98,28)]),INK,7)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-86,31),Vector2(-98,28)]),INK,7)
 
 
 func _draw_tractor(body: Node2D, tint: Color) -> void:
