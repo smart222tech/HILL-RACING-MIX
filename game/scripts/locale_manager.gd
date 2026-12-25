@@ -18,6 +18,8 @@ const TEXT := {
 		"Best: %s m":"Bestleistung: %s m", "No run yet":"Noch keine Fahrt", "no run yet":"Noch keine Fahrt",
 		"Best distances are with your %s":"Bestleistungen mit deinem %s", "OUT OF FUEL":"KEIN BENZIN",
 		"CRASHED!":"UNFALL!", "RUN ENDED":"FAHRT BEENDET", "fuel":"Benzin", "best %s m":"Rekord %s m",
+		"Pickup":"Pickup", "Monster Truck":"Monstertruck", "Supercar":"Supersportwagen", "Hatchback":"Kleinwagen", "Horse":"Pferd", "Ostrich":"Strauß", "Buggy":"Buggy",
+		"Meadow":"Wiese", "Desert":"Wüste", "Arctic":"Arktis", "Moon":"Mond", "Canyon":"Canyon",
 		"Pause":"Pause", "Resume":"Weiter", "Quit":"Beenden", "Run ended":"Fahrt beendet",
 	},
 	"ru": {
@@ -33,6 +35,8 @@ const TEXT := {
 		"Best: %s m":"Рекорд: %s м", "No run yet":"Пока нет заездов", "no run yet":"Пока нет заездов",
 		"Best distances are with your %s":"Рекорды на транспорте: %s", "OUT OF FUEL":"ЗАКОНЧИЛОСЬ ТОПЛИВО",
 		"CRASHED!":"АВАРИЯ!", "RUN ENDED":"ЗАЕЗД ЗАВЕРШЁН", "fuel":"Топливо", "best %s m":"Рекорд %s м",
+		"Pickup":"Пикап", "Monster Truck":"Монстр-трак", "Supercar":"Суперкар", "Hatchback":"Хэтчбек", "Horse":"Лошадь", "Ostrich":"Страус", "Buggy":"Багги",
+		"Meadow":"Луг", "Desert":"Пустыня", "Arctic":"Арктика", "Moon":"Луна", "Canyon":"Каньон",
 		"Pause":"Пауза", "Resume":"Продолжить", "Quit":"Выйти", "Run ended":"Заезд завершён",
 	}
 }
