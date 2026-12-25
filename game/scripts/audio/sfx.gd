@@ -1,10 +1,6 @@
 class_name Sfx
 extends RefCounted
 ## Sound effects: a cached bank of synthesised one-shots played through a small pool of players.
-##
-## All helpers are static: `Sfx.play_coin()`. Call `Sfx.warm_up()` once (main's _ready) so the bank
-## is built and the pool is in the tree before the first sound is needed; a sound requested before
-## that is dropped, never an error.
 
 const POOL_SIZE := 10
 const COIN_PITCH_JITTER := 0.04
@@ -17,9 +13,9 @@ const LANDING_PITCH_LIGHT := 1.2
 const LANDING_PITCH_HEAVY := 0.88
 const TRICK_PITCH_STEP := 0.06
 const TRICK_LEVEL_MAX := 5
-## Per-sound trim in dB; the bank itself is peak-normalised.
+## Coin pickup is trimmed by a further ~2 dB (about 20% quieter in perceived output).
 const LEVEL_DB := {
-	&"coin": -5.0, &"fuel": -3.0, &"thud_soft": -2.0, &"thud_hard": 0.0, &"crash": 0.0,
+	&"coin": -7.0, &"fuel": -3.0, &"thud_soft": -2.0, &"thud_hard": 0.0, &"crash": 0.0,
 	&"trick": -4.0, &"ui_click": -8.0, &"ui_purchase": -3.0, &"out_of_fuel": -2.0,
 }
 
@@ -40,7 +36,6 @@ static func is_enabled() -> bool:
 	return AudioBuses.is_sfx_enabled()
 
 
-## Plays a bank sound. `volume_db` is added to the sound's own trim.
 static func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> void:
 	var pool := _ensure_pool()
 	if not pool.is_inside_tree():
@@ -52,7 +47,6 @@ static func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> 
 	pool.play_stream(stream, volume_db + float(LEVEL_DB.get(id, 0.0)), pitch)
 
 
-## `chain` is the number of coins collected in a row; the pitch climbs a little with it.
 static func play_coin(chain: int = 0) -> void:
 	var pitch := 1.0 + minf(chain, COIN_CHAIN_MAX) * COIN_CHAIN_STEP + randf_range(-COIN_PITCH_JITTER, COIN_PITCH_JITTER)
 	play(&"coin", 0.0, pitch)
@@ -62,7 +56,6 @@ static func play_fuel() -> void:
 	play(&"fuel")
 
 
-## `strength` is 0 (a bump) to 1 (a huge drop). Light and heavy thuds are layered by strength.
 static func play_landing(strength: float) -> void:
 	var s := clampf(strength, 0.0, 1.0)
 	if s < MIN_LANDING:
@@ -79,7 +72,6 @@ static func play_crash() -> void:
 	play(&"crash")
 
 
-## `level` is the combo or trick size (0 and up); bigger tricks play a little higher.
 static func play_trick(level: int = 0) -> void:
 	play(&"trick", 0.0, 1.0 + clampi(level, 0, TRICK_LEVEL_MAX) * TRICK_PITCH_STEP)
 
@@ -96,7 +88,6 @@ static func play_out_of_fuel() -> void:
 	play(&"out_of_fuel")
 
 
-## The pool of players; created once and parked under the root so it survives scene reloads.
 static func _ensure_pool() -> Pool:
 	if is_instance_valid(_pool):
 		return _pool
@@ -124,7 +115,6 @@ class Pool extends Node:
 			player.stop()
 		SfxBank.clear()
 
-	## Uses a free player; when all are busy the longest-running one is cut off.
 	func play_stream(stream: AudioStreamWAV, volume_db: float, pitch: float) -> void:
 		var player := _free_player()
 		player.stream = stream
