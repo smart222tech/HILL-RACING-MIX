@@ -20,6 +20,11 @@ const VEHICLES := {
 		"blurb": "Light, cheap and cheerful. Flips easily.",
 		"stats": {"speed": 2, "grip": 2, "stability": 2},
 	},
+	"buggy": {
+		"name": "Buggy", "price": 1750, "upgrade_base": 210,
+		"blurb": "Open-frame desert racer with long-travel suspension and lightweight chassis.",
+		"stats": {"speed": 4, "grip": 4, "stability": 3},
+	},
 	"pickup": {
 		"name": "4x4 Pickup", "price": 1100, "upgrade_base": 180,
 		"blurb": "All-wheel drive and a long wheelbase. Climbs anything.",
@@ -46,7 +51,7 @@ const VEHICLES := {
 		"stats": {"speed": 4, "grip": 2, "stability": 2},
 	},
 }
-const VEHICLE_ORDER: Array[String] = ["hatchback", "pickup", "monster", "supercar", "horse", "ostrich"]
+const VEHICLE_ORDER: Array[String] = ["hatchback", "pickup", "buggy", "monster", "supercar", "horse", "ostrich"]
 
 const STAGES := {
 	"meadow": {
