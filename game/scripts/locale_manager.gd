@@ -6,7 +6,7 @@ const LANGUAGES := ["en", "de", "ru"]
 const NAMES := {"en":"English", "de":"Deutsch", "ru":"Русский"}
 const TEXT := {
 	"de": {
-		"PVUL RIDGE RUSH":"PVUL RIDGE RUSH", "Created by Pavel • PVUL":"Создано Павлом • PVUL", "PVUL edition by Pavel • MIT base: saifcs50-cs50":"Версия PVUL от Павла • основа MIT: saifcs50-cs50", "Climb the hills. Collect coins. Upgrade.":"Erklimme Hügel. Sammle Münzen. Verbessere dein Fahrzeug.",
+		"PVUL RIDGE RUSH":"PVUL RIDGE RUSH", "Created by Pavel • PVUL":"Erstellt von Pavel • PVUL", "PVUL edition by Pavel • MIT base: saifcs50-cs50":"PVUL-Version von Pavel • MIT-Basis: saifcs50-cs50", "Climb the hills. Collect coins. Upgrade.":"Erklimme Hügel. Sammle Münzen. Verbessere dein Fahrzeug.",
 		"Garage":"Garage", "Stages":"Strecken", "Settings":"Einstellungen", "DRIVE":"FAHREN",
 		"Back":"Zurück", "Music":"Musik", "Sound effects":"Soundeffekte", "Wobbly pen lines":"Animierte Linien",
 		"Language":"Sprache", "English":"Englisch", "Deutsch":"Deutsch", "Русский":"Russisch",
@@ -22,7 +22,7 @@ const TEXT := {
 		"Meadow":"Wiese", "Desert":"Wüste", "Canyon":"Canyon", "Arctic":"Arktis", "Moon":"Mond", "Power +%d%%":"Leistung +%d%%", "Maxed out":"Maximal", "Stock":"Standard", "This is your ride":"Das ist dein Fahrzeug", "Yours, not selected":"Dein Fahrzeug, nicht ausgewählt", "Buy this vehicle to upgrade it":"Kaufe dieses Fahrzeug für Upgrades", "Pause":"Pause", "Paused":"Pausiert", "Resume":"Weiter", "Quit run":"Fahrt beenden", "Run ended":"Fahrt beendet", "No coins collected yet":"Noch keine Münzen gesammelt", "Quitting keeps your %s coins":"Beim Beenden bleiben dir %s Münzen", "TRY AGAIN":"NOCHMAL", "Name: %s":"Fahrzeug: %s", "Subject: %s":"Strecke: %s", "Coins this run":"Münzen in dieser Fahrt", "Coins in the bank":"Münzen insgesamt", "Best distance":"Bestweite", "BRAKE":"BREMSEN", "GAS":"GAS", "AIR %d cm   •   +%d PTS":"LUFT %d cm   •   +%d PTS",
 	},
 	"ru": {
-		"PVUL RIDGE RUSH":"PVUL RIDGE RUSH", "Created by Pavel • PVUL":"Erstellt von Pavel • PVUL", "PVUL edition by Pavel • MIT base: saifcs50-cs50":"PVUL-Version von Pavel • MIT-Basis: saifcs50-cs50", "Climb the hills. Collect coins. Upgrade.":"Преодолевай холмы. Собирай монеты. Улучшай машину.",
+		"PVUL RIDGE RUSH":"PVUL RIDGE RUSH", "Created by Pavel • PVUL":"Создано Павлом • PVUL", "PVUL edition by Pavel • MIT base: saifcs50-cs50":"Версия PVUL от Павла • основа MIT: saifcs50-cs50", "Climb the hills. Collect coins. Upgrade.":"Преодолевай холмы. Собирай монеты. Улучшай машину.",
 		"Garage":"Гараж", "Stages":"Трассы", "Settings":"Настройки", "DRIVE":"ЕХАТЬ",
 		"Back":"Назад", "Music":"Музыка", "Sound effects":"Звуковые эффекты", "Wobbly pen lines":"Анимация линий",
 		"Language":"Язык", "English":"Английский", "Deutsch":"Немецкий", "Русский":"Русский",
