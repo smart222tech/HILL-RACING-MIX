@@ -10,7 +10,8 @@ const PALETTE := {
 	"fox": Color("e77c35"), "rocket": Color("e74b52"), "scooter": Color("35a6c8"),
 	"skate": Color("d7a43c"), "bed": Color("a66ac4"), "runner": Color("e6b24d"),
 	"tractor": Color("4f9b52"), "snowmobile": Color("74c6df"),
-	"tank": Color("6f8060"), "cart": Color("d98b42"),
+	"tank": Color("6f8060"), "cart": Color("d98b42"), "bathtub": Color("70c7d8"), "ufo": Color("8b77dc"),
+	"sofa": Color("c85f83"), "dino": Color("58a65d"), "sneaker": Color("f0a94c"),
 }
 
 func _init(id: String = "") -> void:
@@ -83,17 +84,23 @@ func _init(id: String = "") -> void:
 			dummy_pos = Vector2(-4,-50)
 			head_center = Vector2(-1,-77)
 		"runner":
-			mass = 6.2
-			gyration = 45.0
-			wheel_radius = 15.0
-			wheel_xs = PackedFloat32Array([-43.0, 43.0])
-			mount_y = 6.0
-			rest_offset = 19.0
-			drive_torque = 140000.0
-			max_spin = 74.0
-			hull = PackedVector2Array([Vector2(-48,4),Vector2(48,4),Vector2(48,14),Vector2(-48,14)])
-			dummy_pos = Vector2(-4,-37)
-			head_center = Vector2(-1,-64)
+			# Wheelman: rider's hands hold the front wheel and feet brace the rear wheel.
+			# Keep the centre of mass low and the wheelbase wide for stable coin collection.
+			mass = 8.0
+			gyration = 64.0
+			wheel_radius = 29.0
+			wheel_xs = PackedFloat32Array([-86.0, 86.0])
+			mount_y = 7.0
+			rest_offset = 24.0
+			travel = 46.0
+			spring_k = 690.0
+			spring_c = 34.0
+			drive_torque = 175000.0
+			max_spin = 62.0
+			center_of_mass = Vector2(-4, 4)
+			hull = PackedVector2Array([Vector2(-62,4),Vector2(-48,-14),Vector2(48,-14),Vector2(62,4),Vector2(58,18),Vector2(-58,18)])
+			dummy_pos = Vector2(-8,-44)
+			head_center = Vector2(-5,-70)
 		"tractor":
 			mass = 12.0
 			gyration = 64.0
@@ -123,6 +130,47 @@ func _init(id: String = "") -> void:
 			wheel_radius = 20.0
 			drive_torque = 150000.0
 			hull = PackedVector2Array([Vector2(-70,8),Vector2(-62,-18),Vector2(62,-18),Vector2(70,8),Vector2(60,22),Vector2(-60,22)])
+		"bathtub":
+			mass = 10.0
+			gyration = 60.0
+			wheel_radius = 26.0
+			drive_torque = 175000.0
+			hull = PackedVector2Array([Vector2(-92,10),Vector2(-82,-22),Vector2(82,-22),Vector2(92,10),Vector2(78,26),Vector2(-78,26)])
+			dummy_pos = Vector2(-5,-48)
+			head_center = Vector2(-2,-75)
+		"ufo":
+			mass = 8.0
+			gyration = 58.0
+			wheel_radius = 23.0
+			drive_torque = 225000.0
+			hull = PackedVector2Array([Vector2(-96,12),Vector2(-82,-12),Vector2(-35,-28),Vector2(35,-28),Vector2(82,-12),Vector2(96,12),Vector2(80,23),Vector2(-80,23)])
+			dummy_pos = Vector2(-4,-37)
+			head_center = Vector2(-1,-64)
+		"sofa":
+			mass = 12.0
+			gyration = 68.0
+			wheel_radius = 28.0
+			drive_torque = 165000.0
+			hull = PackedVector2Array([Vector2(-94,14),Vector2(-90,-28),Vector2(-54,-44),Vector2(54,-44),Vector2(90,-28),Vector2(94,14),Vector2(80,28),Vector2(-80,28)])
+			dummy_pos = Vector2(-4,-67)
+			head_center = Vector2(-1,-94)
+		"dino":
+			mass = 11.0
+			gyration = 64.0
+			wheel_radius = 27.0
+			drive_torque = 205000.0
+			base_grip = 0.25
+			hull = PackedVector2Array([Vector2(-88,16),Vector2(-80,-18),Vector2(-36,-32),Vector2(42,-28),Vector2(88,8),Vector2(74,26),Vector2(-74,26)])
+			dummy_pos = Vector2(-6,-38)
+			head_center = Vector2(-3,-65)
+		"sneaker":
+			mass = 7.0
+			gyration = 54.0
+			wheel_radius = 22.0
+			drive_torque = 185000.0
+			hull = PackedVector2Array([Vector2(-94,12),Vector2(-86,-16),Vector2(-35,-28),Vector2(48,-22),Vector2(92,4),Vector2(88,22),Vector2(-84,24)])
+			dummy_pos = Vector2(-5,-43)
+			head_center = Vector2(-2,-70)
 	if hull.is_empty():
 		hull = PackedVector2Array([Vector2(-half,bottom),Vector2(-half,-12),Vector2(half,-12),Vector2(half,bottom)])
 
@@ -150,6 +198,16 @@ func draw_body(body: Node2D, _overlay: Node2D) -> Node2D:
 			_draw_tank(body, tint)
 		"cart":
 			_draw_cart(body, tint)
+		"bathtub":
+			_draw_bathtub(body, tint)
+		"ufo":
+			_draw_ufo(body, tint)
+		"sofa":
+			_draw_sofa(body, tint)
+		"dino":
+			_draw_dino(body, tint)
+		"sneaker":
+			_draw_sneaker(body, tint)
 	return VehicleArt.add_dummy(body, dummy_pos)
 
 
@@ -163,6 +221,10 @@ func _draw_fox(body: Node2D, tint: Color) -> void:
 	VehicleArt.soft(body,PackedVector2Array([Vector2(43,-17),Vector2(55,-45),Vector2(70,-24),Vector2(82,-39),Vector2(83,-8)]),tint.darkened(0.1),4)
 	VehicleArt.stroke(body,PackedVector2Array([Vector2(-62,-4),Vector2(-91,-22),Vector2(-104,-7),Vector2(-88,5)]),Color("fff0d6"),9)
 	Shapes.poly(body,Shapes.circle(3.0,Vector2(69,-25),10),INK)
+	# Four visible running legs; the proven hidden wheel solver keeps the fox grounded.
+	for x in [-42.0, -18.0, 28.0, 48.0]:
+		VehicleArt.stroke(body,PackedVector2Array([Vector2(x,10),Vector2(x + 7,-3),Vector2(x + 13,24)]),Color("fff0d6"),8)
+		VehicleArt.stroke(body,PackedVector2Array([Vector2(x + 9,24),Vector2(x + 22,24)]),INK,5)
 
 
 func _draw_rocket(body: Node2D, tint: Color) -> void:
@@ -196,13 +258,16 @@ func _draw_bed(body: Node2D, tint: Color) -> void:
 
 
 func _draw_runner(body: Node2D, tint: Color) -> void:
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(-4,-12),Vector2(8,-43),Vector2(25,-57)]),tint.darkened(0.2),13)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(4,-34),Vector2(-19,-20),Vector2(-33,-3)]),tint,9)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(8,-25),Vector2(32,-12),Vector2(48,-18)]),tint,9)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(0,-9),Vector2(-23,9),Vector2(-45,2)]),Color("345fba"),10)
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(2,-8),Vector2(25,4),Vector2(44,0)]),Color("345fba"),10)
-	Shapes.poly(body,Shapes.circle(13,Vector2(30,-69),13),Color("e8b17a"))
-	VehicleArt.stroke(body,PackedVector2Array([Vector2(18,-77),Vector2(28,-83),Vector2(42,-78)]),INK,5)
+	# Seated wheelman: front hand reaches the front hub; both legs brace the rear hub.
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-18,-31),Vector2(-6,-57),Vector2(18,-62),Vector2(38,-48)]),tint.darkened(0.18),16)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(12,-49),Vector2(49,-27),Vector2(86,31)]),Color("e8b17a"),9)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(4,-46),Vector2(43,-18),Vector2(86,31)]),Color("e8b17a"),8)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-16,-28),Vector2(-48,-6),Vector2(-86,31)]),Color("345fba"),12)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-8,-24),Vector2(-44,2),Vector2(-86,31)]),Color("345fba"),10)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(86,31),Vector2(97,28)]),INK,7)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-86,31),Vector2(-97,28)]),INK,7)
+	Shapes.poly(body,Shapes.circle(13,Vector2(20,-79),14),Color("e8b17a"))
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(8,-87),Vector2(18,-94),Vector2(33,-89)]),INK,5)
 
 
 func _draw_tractor(body: Node2D, tint: Color) -> void:
@@ -233,9 +298,43 @@ func _draw_cart(body: Node2D, tint: Color) -> void:
 
 
 func draw_wheel(wheel: Node2D, index: int) -> void:
+	if kind == "fox":
+		return # The fox is drawn running on paws; hidden wheels retain stable collision physics.
 	if kind == "tank":
 		VehicleArt.draw_wheel(wheel,wheel_radius,{"tread":18,"depth":7.0,"rim":0.0,"spokes":0,"tyre":Color("59664d"),"side":Color("59664d")})
 	elif kind == "skate" or kind == "scooter":
 		VehicleArt.draw_wheel(wheel,wheel_radius,{"tread":12,"depth":3.0,"rim":0.65,"spokes":5,"tyre":Color("252a35"),"side":Color("444b5a"),"rim_color":Color("e8e4d8"),"hub_color":Color("e0a84d")})
 	else:
 		VehicleArt.draw_wheel(wheel,wheel_radius,{"tread":18,"depth":4.0,"rim":0.55,"spokes":6,"tyre":Color("25232a"),"side":Color("48434a"),"rim_color":Color("e8e4d8"),"hub_color":PALETTE.get(kind,Color("d7a43c"))})
+
+func _draw_bathtub(body: Node2D, tint: Color) -> void:
+	_outline(body,PackedVector2Array([Vector2(-90,-12),Vector2(-78,-36),Vector2(78,-36),Vector2(90,-12),Vector2(72,20),Vector2(-72,20)]),tint)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-70,-12),Vector2(70,-12)]),Color("f2f4ee"),6)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-32,-38),Vector2(-28,-58),Vector2(10,-58),Vector2(18,-38)]),Color("e8b17a"),9)
+
+
+func _draw_ufo(body: Node2D, tint: Color) -> void:
+	_outline(body,PackedVector2Array([Vector2(-96,8),Vector2(-70,-10),Vector2(-34,-18),Vector2(34,-18),Vector2(70,-10),Vector2(96,8),Vector2(72,20),Vector2(-72,20)]),tint)
+	VehicleArt.soft(body,PackedVector2Array([Vector2(-35,-16),Vector2(-24,-48),Vector2(24,-48),Vector2(35,-16)]),Color("b8e9f2"),6)
+	for x in [-48.0,-16.0,16.0,48.0]:
+		Shapes.poly(body,Shapes.circle(4,Vector2(x,10),6),Color("fff18a"))
+
+
+func _draw_sofa(body: Node2D, tint: Color) -> void:
+	_outline(body,PackedVector2Array([Vector2(-92,-12),Vector2(-84,-48),Vector2(-56,-58),Vector2(56,-58),Vector2(84,-48),Vector2(92,-12),Vector2(82,20),Vector2(-82,20)]),tint)
+	VehicleArt.soft(body,PackedVector2Array([Vector2(-54,-51),Vector2(54,-51),Vector2(65,-20),Vector2(-65,-20)]),tint.lightened(0.3),7)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-80,-5),Vector2(-80,18),Vector2(80,18),Vector2(80,-5)]),INK,6)
+
+
+func _draw_dino(body: Node2D, tint: Color) -> void:
+	_outline(body,PackedVector2Array([Vector2(-82,10),Vector2(-72,-24),Vector2(-34,-34),Vector2(30,-28),Vector2(62,-8),Vector2(88,0),Vector2(70,22),Vector2(-70,24)]),tint)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(42,-20),Vector2(52,-48),Vector2(78,-57),Vector2(91,-42)]),tint.darkened(0.2),13)
+	Shapes.poly(body,Shapes.circle(4,Vector2(78,-49),7),INK)
+	for x in [-45.0,-15.0,20.0]:
+		VehicleArt.stroke(body,PackedVector2Array([Vector2(x,-28),Vector2(x+8,-40),Vector2(x+16,-27)]),Color("f4e8bd"),5)
+
+
+func _draw_sneaker(body: Node2D, tint: Color) -> void:
+	_outline(body,PackedVector2Array([Vector2(-92,12),Vector2(-86,-14),Vector2(-42,-30),Vector2(16,-30),Vector2(46,-15),Vector2(91,4),Vector2(88,20),Vector2(-84,24)]),tint)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-50,-18),Vector2(-10,-18),Vector2(4,-6),Vector2(46,-6)]),Color("fff3dc"),7)
+	VehicleArt.stroke(body,PackedVector2Array([Vector2(-84,14),Vector2(84,14)]),Color("fff3dc"),8)
