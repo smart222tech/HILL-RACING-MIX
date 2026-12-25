@@ -10,6 +10,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 GameState="*res://scripts/game_state.gd"
+LocaleManager="*res://scripts/locale_manager.gd"
 
 [display]
 
