@@ -1,12 +1,10 @@
 class_name Hud
 extends CanvasLayer
-## The run's readouts on a strip of paper along the top (distance, fuel, coins, pause) and the two pedals.
-## The strip is solid, because on a steep hill the ground reaches the top of the screen.
+## Run readouts, pedals, trick slips and a live jump-height / stunt-points meter.
 
 const STRIP_HEIGHT := 92.0
 const PAUSE_SIZE := 88.0
 const PAUSE_MARGIN := 24.0
-## Extra room around the pause button that still counts as a tap on it.
 const PAUSE_TOUCH_MARGIN := 14.0
 const FUEL_WIDTH := 340.0
 const LOW_FUEL := 0.25
@@ -14,26 +12,23 @@ const TRICK_TOP := 124.0
 const TRICK_STEP := 66.0
 const TRICK_HOLD := 1.1
 
-## Everything on screen sits in here, so a cutout inset moves it all at once.
 var _root := Control.new()
 var _strip := Strip.new()
 var _distance: Label
 var _best: Label
 var _coins: Label
+var _air: Label
 var _fuel := FuelGauge.new()
 var _pedals := {}
 var _pause: Control
 var _tricks: Array[Control] = []
 
 
-## The paper behind the readouts. It covers the cutout strip above them too.
 class Strip:
 	extends Control
-
 	func _init() -> void:
 		add_to_group(PenPass.SHAPES)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
 	func draw_pen(canvas: CanvasItem) -> void:
 		canvas.draw_rect(Rect2(Vector2.ZERO, size), Paper.current.tone(Ink.BARE))
 		canvas.draw_line(Vector2(0.0, size.y), size, Paper.current.tone(Ink.SOLID), 4.0)
@@ -41,13 +36,10 @@ class Strip:
 
 class FuelGauge:
 	extends Control
-
 	var level := 1.0
-
 	func _init() -> void:
 		add_to_group(PenPass.SHAPES)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-
 	func draw_pen(canvas: CanvasItem) -> void:
 		var box := Rect2(Vector2.ZERO, size)
 		canvas.draw_rect(box, Paper.current.tone(Ink.BARE))
@@ -57,31 +49,25 @@ class FuelGauge:
 		canvas.draw_rect(box, Paper.current.tone(Ink.SOLID), false, 3.5)
 
 
-## A foot pedal with ribs. Held down it sinks and gets a darker colour.
 class Pedal:
 	extends Control
-
 	const RIB_TOP := 74.0
 	const RIB_GAP := 24.0
 	const RIB_HEIGHT := 9.0
 	const TRAVEL := 8.0
-
 	var felt := Ink.BARE
 	var held_felt := Ink.ORANGE
 	var is_held := false:
 		set(value):
 			is_held = value
 			_caption.position.y = TRAVEL if value else 0.0
-
 	var _caption: Label
-
 	func _init(text: String, color: Color) -> void:
 		add_to_group(PenPass.SHAPES)
 		_caption = UiKit.label(text, 40, color, UiKit.MARKER)
 		_caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_caption.set_anchors_preset(Control.PRESET_TOP_WIDE)
 		add_child(_caption)
-
 	func draw_pen(canvas: CanvasItem) -> void:
 		var solid := Paper.current.tone(Ink.SOLID)
 		var pad := Rect2(Vector2(0.0, TRAVEL if is_held else 0.0), size)
@@ -93,10 +79,8 @@ class Pedal:
 			y += RIB_GAP
 
 
-## A slip of paper with a trick written on it in red.
 class TrickSlip:
 	extends Control
-
 	func _init(text: String) -> void:
 		add_to_group(PenPass.SHAPES)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -105,7 +89,6 @@ class TrickSlip:
 		add_child(label)
 		size = Vector2(label.get_combined_minimum_size().x + 40.0, 54.0)
 		pivot_offset = size * 0.5
-
 	func draw_pen(canvas: CanvasItem) -> void:
 		canvas.draw_rect(Rect2(Vector2.ZERO, size), Paper.current.tone(Ink.BARE))
 		canvas.draw_rect(Rect2(Vector2.ZERO, size), Paper.current.tone(Ink.SOLID), false, 3.0)
@@ -124,12 +107,18 @@ func _ready() -> void:
 	_label(Vector2(0.5, 0.0), Vector2(-FUEL_WIDTH * 0.5 - 40.0, 20.0), Vector2(70, 50), 36, UiKit.HAND).text = "fuel"
 	_coins = _label(Vector2(1.0, 0.0), Vector2(-300, 8), Vector2(150, 76), 48, UiKit.MARKER)
 	_place(UiKit.coin_icon(40.0), Vector2(1.0, 0.0), Vector2(-354, 26), Vector2(40, 40))
+	_air = UiKit.label("", 30, Paper.current.red, UiKit.MARKER)
+	_air.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_air.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	_air.offset_top = 104.0
+	_air.offset_bottom = 150.0
+	_air.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.add_child(_air)
 	_pedals[false] = _add_pedal("BRAKE", Paper.current.text(), Paper.current.tone(Ink.BARE), Ink.RED, Vector2(0.0, 1.0), Vector2(48, -184), Vector2(210, 148))
 	_pedals[true] = _add_pedal("GAS", Ink.WRITING, Ink.YELLOW, Ink.ORANGE, Vector2(1.0, 1.0), Vector2(-198, -246), Vector2(150, 210))
 	_pause = _add_pause_button()
 
 
-## Keeps the HUD clear of the strips (left, top, right, bottom) that the screen's cutout covers.
 func set_insets(insets: Vector4) -> void:
 	_root.offset_left = insets.x
 	_root.offset_top = insets.y
@@ -139,8 +128,6 @@ func set_insets(insets: Vector4) -> void:
 	_strip.offset_bottom = insets.y + STRIP_HEIGHT
 
 
-## Where a touch means pause instead of gas. The run scene reads touches itself, because Android
-## only turns the first finger into button presses and that finger is usually on the gas.
 func pause_rect() -> Rect2:
 	return _pause.get_global_rect().grow(PAUSE_TOUCH_MARGIN)
 
@@ -152,12 +139,17 @@ func set_stats(distance_m: float, best_m: float, coins: int, fuel: float) -> voi
 	_fuel.level = clampf(fuel, 0.0, 1.0)
 
 
+func set_air_progress(height_cm: int, points: int, active: bool) -> void:
+	_air.visible = active
+	if active:
+		_air.text = "AIR %d cm   •   +%d PTS" % [height_cm, points]
+
+
 func set_pedals(gas: bool, brake: bool) -> void:
 	_pedals[true].is_held = gas
 	_pedals[false].is_held = brake
 
 
-## Drops in a slip with the trick on it, which fades; older slips move down out of the way.
 func show_trick(text: String, coins: int, combo: int) -> void:
 	for older in _tricks:
 		create_tween().tween_property(older, "position:y", older.position.y + TRICK_STEP, 0.15)
