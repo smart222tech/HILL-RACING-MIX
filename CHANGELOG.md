@@ -9,6 +9,7 @@
 - Added an optional offline Canyon soundtrack, Mammoth by congusbongus (CC BY 4.0 / OGA-BY 4.0), with procedural music as the fallback.
 - Added German and Russian names for the new rides.
 - Added an Android App Bundle export preset and a unified workflow that tests, exports APK + AAB, stores artifacts and publishes both files to GitHub Releases on the default branch.
+- Verified Build 19: 957 regression checks passed; APK (33.77 MB) and AAB (33.67 MB) published in release v0.3.0-build-19.
 
 ## RIDGE RUSH 0.2 — Build 002
 
