@@ -43,13 +43,13 @@ func _unhandled_input(event: InputEvent) -> void:
 func _build_content() -> VBoxContainer:
 	var column := UiKit.vbox(8)
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
-	var title := UiKit.label("Paused", 72, Paper.current.text(), UiKit.MARKER)
+	var title := UiKit.label(LocaleManager.text("Paused"), 72, Paper.current.text(), UiKit.MARKER)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(title)
-	var resume := _build_button("Resume", "RESUME", UiButton.Kind.CIRCLED, 50, resume_pressed)
+	var resume := _build_button("Resume", LocaleManager.text("Resume"), UiButton.Kind.CIRCLED, 50, resume_pressed)
 	resume.custom_minimum_size = Vector2(330.0, 124.0)
 	column.add_child(resume)
-	column.add_child(_build_button("QuitRun", "Quit run", UiButton.Kind.LINK, 42, quit_pressed))
+	column.add_child(_build_button("QuitRun", LocaleManager.text("Quit run"), UiButton.Kind.LINK, 42, quit_pressed))
 	var caption := UiKit.label(_coins_caption(), 28)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(caption)
@@ -58,8 +58,8 @@ func _build_content() -> VBoxContainer:
 
 func _coins_caption() -> String:
 	if _coins <= 0:
-		return "No coins collected yet"
-	return "Quitting keeps your %s coins" % UiKit.format_int(_coins)
+		return LocaleManager.text("No coins collected yet")
+	return LocaleManager.text("Quitting keeps your %s coins") % UiKit.format_int(_coins)
 
 
 func _build_button(node_name: String, caption: String, kind: UiButton.Kind, font_size: int, on_press: Signal) -> UiButton:

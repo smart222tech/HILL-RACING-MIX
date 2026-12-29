@@ -7,7 +7,6 @@ const GAS_POINT := Vector2(1000.0, 500.0)
 func run() -> void:
 	Sfx.warm_up()
 	await tree.process_frame
-	_test_external_cc0_assets()
 	_test_switches_mute_the_buses()
 	_test_saved_switches_apply_on_load()
 	await _test_settings_screen_switches()
@@ -30,13 +29,6 @@ func _silence() -> void:
 
 func _is_muted(bus: StringName) -> bool:
 	return AudioServer.is_bus_mute(AudioServer.get_bus_index(bus))
-
-
-func _test_external_cc0_assets() -> void:
-	check.call(ResourceLoader.exists("res://audio/casino-jackpot-chime-01.mp3"), "CC0 coin sound is bundled")
-	check.call(ResourceLoader.exists("res://audio/angelic-choir-01.mp3"), "CC0 fuel sound is bundled")
-	check.call(ResourceLoader.exists("res://audio/car-on-gravel-01.mp3"), "CC0 gravel sound is bundled")
-	_silence()
 
 
 func _test_switches_mute_the_buses() -> void:

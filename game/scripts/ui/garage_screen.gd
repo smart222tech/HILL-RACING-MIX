@@ -30,7 +30,7 @@ var _rows := {}
 
 func _ready() -> void:
 	_index = maxi(Catalog.VEHICLE_ORDER.find(GameState.selected_vehicle), 0)
-	var page := build_page("Garage")
+	var page := build_page(LocaleManager.text("Garage"))
 	var body := UiKit.hbox(COLUMN_GAP)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(body)
@@ -113,7 +113,7 @@ func _build_stats() -> HBoxContainer:
 	for stat in STAT_ORDER:
 		var cell := UiKit.vbox(4)
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		cell.add_child(UiKit.label(STAT_NAMES[stat], 26))
+		cell.add_child(UiKit.label(LocaleManager.text(STAT_NAMES[stat]), 26))
 		var bar := PipBar.new()
 		cell.add_child(bar)
 		row.add_child(cell)
@@ -153,7 +153,7 @@ func _build_upgrade_row(key: String) -> HBoxContainer:
 	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info.alignment = BoxContainer.ALIGNMENT_CENTER
 	var top := UiKit.hbox(8)
-	top.add_child(UiKit.label(Catalog.UPGRADE_NAMES[key], 36))
+	top.add_child(UiKit.label(LocaleManager.text(Catalog.UPGRADE_NAMES[key]), 36))
 	top.add_child(UiKit.spacer())
 	var level_label := UiKit.label("", 26)
 	level_label.size_flags_vertical = Control.SIZE_SHRINK_END
@@ -180,13 +180,13 @@ func _refresh() -> void:
 	var id := _current_id()
 	var data: Dictionary = Catalog.VEHICLES[id]
 	var owned := GameState.owns_vehicle(id)
-	_name_label.text = data["name"]
-	_blurb.text = data["blurb"]
+	_name_label.text = LocaleManager.text(data["name"])
+	_blurb.text = LocaleManager.text(data["blurb"])
 	var stats: Dictionary = data["stats"]
 	for stat: String in STAT_ORDER:
 		(_stat_bars[stat] as PipBar).configure(STAT_MAX, stats[stat], Ink.CYAN)
 	_showcase.set_owned(owned)
-	_status.text = "" if owned else "locked"
+	_status.text = "" if owned else LocaleManager.text("locked")
 	_page_number.text = "%d of %d" % [_index + 1, Catalog.VEHICLE_ORDER.size()]
 	_update_action(id, owned)
 	_update_upgrades(id, owned)
@@ -196,17 +196,17 @@ func _update_action(id: String, owned: bool) -> void:
 	var price: int = Catalog.VEHICLES[id]["price"]
 	if not owned:
 		_action.apply_kind(UiButton.Kind.TAG)
-		_action.set_rows("BUY", price)
+		_action.set_rows(LocaleManager.text("BUY"), price)
 		_action.set_enabled(GameState.can_afford(price))
 		_hint.text = "" if GameState.can_afford(price) else "%s coins short" % UiKit.format_int(price - GameState.coins)
 	elif id == GameState.selected_vehicle:
 		_action.apply_kind(UiButton.Kind.TICKED)
-		_action.set_rows("Selected", -1, 32)
+		_action.set_rows(LocaleManager.text("Selected"), -1, 32)
 		_action.set_enabled(false)
 		_hint.text = "This is your ride"
 	else:
 		_action.apply_kind(UiButton.Kind.PATCH)
-		_action.set_rows("SELECT", -1, 34)
+		_action.set_rows(LocaleManager.text("SELECT"), -1, 34)
 		_action.set_enabled(true)
 		_hint.text = "Yours, not selected"
 
@@ -222,11 +222,11 @@ func _update_upgrades(id: String, owned: bool) -> void:
 		var button := row["button"] as UiButton
 		if cost < 0:
 			button.apply_kind(UiButton.Kind.TICKED)
-			button.set_rows("Maxed out", -1, 30)
+			button.set_rows(LocaleManager.text("Maxed out"), -1, 30)
 			button.set_enabled(false)
 		else:
 			button.apply_kind(UiButton.Kind.TAG)
-			button.set_rows("UPGRADE", cost, 24, 30)
+			button.set_rows(LocaleManager.text("UPGRADE"), cost, 24, 30)
 			button.set_enabled(owned and GameState.can_afford(cost))
 
 
@@ -234,8 +234,8 @@ func _effect_text(key: String, level: int) -> String:
 	var effect := Catalog.upgrade_effect(key, level)
 	var percent := effect * 100.0 if key == "suspension" else (effect - 1.0) * 100.0
 	if level == 0:
-		return "Stock"
-	return EFFECT_TEXT[key] % roundi(percent)
+		return LocaleManager.text("Stock")
+	return LocaleManager.text(EFFECT_TEXT[key]) % roundi(percent)
 
 
 func _on_coins_changed(_coins: int) -> void:
