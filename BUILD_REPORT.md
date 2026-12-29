@@ -5,7 +5,7 @@ Project: RIDGE RUSH
 Version target: 0.3.0 / Build 003  
 Creator: Pavel / PVUL  
 Repository: smart222tech/RIDGE-RUSH  
-Branch: feature/animal-racing
+Branch: main
 
 ## 1. Completed changes
 - Set game title and Android launcher label to RIDGE RUSH.
@@ -49,7 +49,7 @@ Branch: feature/animal-racing
 - Signing: debug CI signing only; a permanent release keystore is required for Play production.
 
 ## 7. What to improve next
-- **High:** Verify the first APK and AAB workflow run, including Gradle AAB export.
+- **High:** Install Build 19 APK on an Android device and verify gameplay, all new rides and coin pickup.
 - **High:** Install the APK on an Android device and check the new ride silhouettes, physics and coin pickup.
 - **Medium:** Listen to the Canyon soundtrack and tune its level / loop point.
 - **Medium:** Configure the permanent Play release keystore through GitHub Actions secrets.
@@ -62,4 +62,4 @@ Branch: feature/animal-racing
 - More stage ambience and polish without artificial track blockers.
 
 ## 9. Recommended next build
-Build 004 should focus on CI verification and device-quality polish: resolve any APK/AAB export errors, verify the release asset upload, test all seven new rides on-device, and adjust the Canyon soundtrack after listening.
+Build 004 should focus on on-device gameplay verification: test all seven new rides, check the 30% price progression in the garage, listen to the Mammoth Canyon soundtrack and fix any stability or visual issues found.
