@@ -1,40 +1,63 @@
 # Build Report
 
-Date: 2026-12-26  
-Project: Ridge Rush  
+Date: 2026-12-29  
+Project: RIDGE RUSH  
+Version target: 0.3.0 / Build 003  
 Creator: Pavel / PVUL  
-Branch: `feature/animal-racing`
+Repository: smart222tech/RIDGE-RUSH  
+Branch: feature/animal-racing
 
-## Cycle changes
-- Rebranded app to Ridge Rush; Android ID `com.pvul.ridgerush`; launcher label `Ridge Rush`; version 0.2 (build 2).
-- Added PVUL creator credit and original MIT-base attribution on the home screen.
-- Added a PVUL mark to the game icon.
-- Redesigned Runner as Wheelman with a wide, low two-wheel layout; hands reach the front wheel and legs brace the rear wheel. Enlarged the collision hull to improve coin pickup.
-- Changed Fox Runner to a visible four-legged running silhouette with hidden physical wheels for reliable terrain contact.
-- Added Turbo Bathtub, UFO, Sofa Racer, Dino Trike and Giant Sneaker. Garage total: 22 vehicles.
-- Bundled the original MIT license notice in the Android export and retained the root LICENSE file.
+## 1. Completed changes
+- Set game title and Android launcher label to RIDGE RUSH.
+- Expanded the garage from 22 to 29 rides.
+- Added seven custom rides: Cow, Roller Skates, Rubber Duck, Office Chair, Pogo Stick, Wheelbarrow Racer and Fridge on Wheels.
+- Reduced all existing paid vehicle prices by at least 30%.
+- Added optional offline Canyon music: Mammoth by congusbongus.
+- Localised the new ride names in German and Russian.
+- Added AAB export preset and automated APK/AAB GitHub Release workflow.
 
-## Automated verification
-- GitHub Actions test workflow: **passed** — 733 checks, 0 failed.
-- Godot import and Android workflow tests: **passed**.
-- Android debug APK export: **passed**.
-- Physical Android testing: not performed. Wheelman coin pickup and Fox appearance still require in-game confirmation on a device.
+## 2. New features
+- Seven additional selectable rides with custom body art and ride-specific physics parameters.
+- Canyon music selects the bundled OGG theme when available; the existing procedural Canyon groove is retained as a fallback.
+- GitHub Actions is configured to create a release with both Android files after successful build on main.
 
-## Android artifact
-- Workflow run: [51849108811](https://github.com/smart222tech/HILL-RACING-MIX/actions/runs/51849108811)
-- Artifact: `hill-racing-mix-debug-apk`
-- Artifact ID: `17873675436`
-- Size: 28,828,773 bytes
-- SHA-256: `3b772a0bbcd7194f365fcc3491150e9a3e98b563d8209c20b864cf24576fedff`
-- Retention ends: 2027-01-24
+## 3. Bug fixes and safeguards
+- New ride IDs are routed through the vehicle spec factory.
+- Regression tests cover the 29-ride garage, required ride IDs, spec construction and the reduced purchase-price table.
+- Music loading is optional and guarded; missing audio does not block the procedural music path.
 
-## License / distribution
-- Original MIT LICENSE remains unchanged at repository root.
-- A bundled `game/credits.txt` preserves the original MIT notice in the exported application.
-- PVUL branding and new modifications are credited separately; the original author is not removed.
-- MIT permits commercial distribution and modification provided its copyright and license notice are retained. Google Play approval is separate and depends on all store policies and rights to every asset.
+## 4. Visual and gameplay improvements
+- Distinct cow, skates, duck, office chair, pogo stick, wheelbarrow and fridge silhouettes.
+- New rides keep the common suspension solver to reduce the risk of introducing a second unstable physics architecture.
+- More accessible garage prices.
 
-## Deferred / next
-- Build a separate male/female rider wardrobe and shop, including matching crash-ejection appearance.
-- Validate Wheelman coin collection and the Fox running silhouette on a physical Android device.
-- Complete Google Play release preparation: privacy policy, target API, store assets, content rating, data-safety declarations and final IP review.
+## 5. Technical improvements
+- Android AAB preset uses Godot's Gradle export path.
+- New workflow installs Godot 4.7.2 templates, Android SDK and Java 17, runs tests, exports APK and AAB, uploads build artifacts and creates a GitHub Release on main.
+- CI version code is generated uniquely per workflow run.
+- Music attribution and licence details are documented in AUDIO_CREDITS.md and the in-app credits file.
+
+## 6. Build status
+- Source commits: present on feature/animal-racing.
+- CI run: pending.
+- Automated tests: pending.
+- APK: not yet verified.
+- AAB: not yet verified.
+- Device test: not performed.
+- Signing: debug CI signing only; a permanent release keystore is required for Play production.
+
+## 7. What to improve next
+- **High:** Verify the first APK and AAB workflow run, including Gradle AAB export.
+- **High:** Install the APK on an Android device and check the new ride silhouettes, physics and coin pickup.
+- **Medium:** Listen to the Canyon soundtrack and tune its level / loop point.
+- **Medium:** Configure the permanent Play release keystore through GitHub Actions secrets.
+- **Medium:** Implement male/female rider selection and a clothing shop with matching crash-ejection visuals.
+
+## 8. Long-term roadmap
+- Additional themed vehicle packs and unlockable cosmetics.
+- Shared player-character model for garage, gameplay and crash ejection.
+- Google Play production readiness and signed release pipeline.
+- More stage ambience and polish without artificial track blockers.
+
+## 9. Recommended next build
+Build 004 should focus on CI verification and device-quality polish: resolve any APK/AAB export errors, verify the release asset upload, test all seven new rides on-device, and adjust the Canyon soundtrack after listening.
