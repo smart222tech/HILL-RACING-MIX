@@ -55,13 +55,13 @@ static func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> 
 ## `chain` is the number of coins collected in a row; the pitch climbs a little with it.
 static func play_coin(chain: int = 0) -> void:
 	var pitch := 1.0 + minf(chain, COIN_CHAIN_MAX) * COIN_CHAIN_STEP + randf_range(-COIN_PITCH_JITTER, COIN_PITCH_JITTER)
-	if not play_external("res://audio/casino-jackpot-chime-01.mp3", -13.0, pitch):
-		play(&"coin", 0.0, pitch)
+	play(&"coin", 0.0, pitch)
+	play_external("res://audio/casino-jackpot-chime-01.mp3", -16.0, pitch)
 
 
 static func play_fuel() -> void:
-	if not play_external("res://audio/angelic-choir-01.mp3", -16.0):
-		play(&"fuel")
+	play(&"fuel")
+	play_external("res://audio/angelic-choir-01.mp3", -18.0)
 
 
 ## `strength` is 0 (a bump) to 1 (a huge drop). Light and heavy thuds are layered by strength.
@@ -78,8 +78,8 @@ static func play_landing(strength: float) -> void:
 
 
 static func play_crash() -> void:
-	if not play_external("res://audio/car-on-gravel-01.mp3", -11.0):
-		play(&"crash")
+	play(&"crash")
+	play_external("res://audio/car-on-gravel-01.mp3", -18.0)
 
 
 ## `level` is the combo or trick size (0 and up); bigger tricks play a little higher.
