@@ -9,9 +9,9 @@
 - [x] Add APK and AAB export presets and automatic GitHub Release publishing workflow.
 
 ## Next
-- [ ] Run the new GitHub workflow and verify both APK and AAB exports.
+- [x] Run the new GitHub workflow and verify both APK and AAB exports (Build 19).
 - [ ] Check the seven new ride silhouettes, wheel contact and coin collection on a physical Android device.
-- [ ] Listen to the Mammoth Canyon loop in-game and adjust its mix / loop point if needed.
+- [ ] Listen to the Mammoth Canyon loop on a physical Android device and adjust its mix / loop point if needed.
 - [ ] Configure a permanent release keystore through GitHub Actions secrets before any Play Store production upload.
 - [ ] Build the separate male/female rider wardrobe and shop, including matching crash-ejection appearance.
 - [ ] Check app title, icon, screenshots, privacy policy, target API and store listing for Google Play compliance.
