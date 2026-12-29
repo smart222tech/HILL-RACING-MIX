@@ -1,6 +1,6 @@
 class_name NovelRideSpec
 extends VehicleSpec
-## Ten playful rides built on the established two-wheel suspension solver.
+## Twenty-two playful rides built on the established two-wheel suspension solver.
 ## Their visual silhouettes differ; the common solver keeps terrain contact predictable.
 
 var kind := ""
