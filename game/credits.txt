@@ -32,5 +32,5 @@ SOFTWARE.
 Additional music asset:
 Mammoth by congusbongus, licensed CC BY 4.0 / OGA-BY 4.0.
 Source: https://opengameart.org/content/mammoth
-Hugging Face catalogue: https://huggingface.co/datasets/nyuuzyou/OpenGameArt-CC-BY-4.0
-The track is used as an optional looping Canyon soundtrack; audio content is unmodified.
+Hugging Face catalogue: https://huggingface.co/datasets/nyuuzyou/OpenGameArt-Mixed-Licenses
+The track is used as an optional looping Canyon soundtrack; format conversion to OGG Vorbis may be performed for runtime compatibility.
