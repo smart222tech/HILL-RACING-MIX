@@ -58,7 +58,7 @@ The GitHub Actions workflow .github/workflows/release-android.yml runs project a
 - ridge-rush.apk — debug APK for direct device testing
 - ridge-rush.aab — upload-key-signed Play App Bundle when signing secrets are present
 
-[Open the latest APK and AAB release](https://github.com/smart222tech/RIDGE-RUSH/releases/latest). Build 004 targets version 0.3.1; the workflow assigns a unique Android versionCode for each run. Workflow artifacts are retained for 30 days when GitHub artifact storage is available.
+[Open the latest APK and AAB release](https://github.com/smart222tech/RIDGE-RUSH/releases/latest). Build 004 targets version 0.3.1; run 36 exported APK/AAB with versionCode 1036 and target API 36. The current AAB is debug-signed until the four upload-key secrets are added; do not upload it to Google Play. Workflow artifacts are retained for 30 days when GitHub artifact storage is available.
 
 **Play signing:** create the four repository Actions secrets documented in [PLAY_STORE_RELEASE.md](PLAY_STORE_RELEASE.md). Never commit the keystore or passwords to the repository.
 
