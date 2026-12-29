@@ -126,6 +126,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          LATEST_SHA="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
+          if [ "$LATEST_SHA" != "$GITHUB_SHA" ]; then
+            echo "Skipping stale build $GITHUB_SHA; main is now $LATEST_SHA."
+            exit 0
+          fi
           VERSION="$(grep -m1 '^version/name=' game/export_presets.cfg | cut -d '"' -f2)"
           TAG="v${VERSION}-build-${GITHUB_RUN_NUMBER}"
           TITLE="RIDGE RUSH ${VERSION} — Build ${GITHUB_RUN_NUMBER}"
