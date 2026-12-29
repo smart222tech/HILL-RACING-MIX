@@ -12,6 +12,7 @@ const PALETTE := {
 	"tractor": Color("4f9b52"), "snowmobile": Color("74c6df"),
 	"tank": Color("6f8060"), "cart": Color("d98b42"), "bathtub": Color("70c7d8"), "ufo": Color("8b77dc"),
 	"sofa": Color("c85f83"), "dino": Color("58a65d"), "sneaker": Color("f0a94c"),
+	"rollers": Color("4d9edb"), "duck": Color("f2ce45"), "office_chair": Color("566b9c"), "pogo": Color("ed7048"), "wheelbarrow": Color("719e53"), "fridge": Color("a8c9d8"),
 }
 
 func _init(id: String = "") -> void:
@@ -163,6 +164,61 @@ func _init(id: String = "") -> void:
 			hull = PackedVector2Array([Vector2(-88,16),Vector2(-80,-18),Vector2(-36,-32),Vector2(42,-28),Vector2(88,8),Vector2(74,26),Vector2(-74,26)])
 			dummy_pos = Vector2(-6,-38)
 			head_center = Vector2(-3,-65)
+		"rollers":
+			mass = 5.2
+			gyration = 42.0
+			wheel_radius = 14.0
+			wheel_xs = PackedFloat32Array([-50.0, 50.0])
+			mount_y = 6.0
+			rest_offset = 18.0
+			drive_torque = 118000.0
+			max_spin = 74.0
+			hull = PackedVector2Array([Vector2(-68,5),Vector2(68,5),Vector2(68,14),Vector2(-68,14)])
+			dummy_pos = Vector2(-4,-31)
+			head_center = Vector2(-1,-58)
+		"duck":
+			mass = 8.0
+			wheel_radius = 22.0
+			drive_torque = 165000.0
+			hull = PackedVector2Array([Vector2(-82,16),Vector2(-78,-10),Vector2(-48,-34),Vector2(18,-38),Vector2(60,-20),Vector2(86,5),Vector2(76,24),Vector2(-68,25)])
+			dummy_pos = Vector2(-4,-36)
+			head_center = Vector2(-1,-63)
+		"office_chair":
+			mass = 7.5
+			gyration = 52.0
+			wheel_radius = 19.0
+			drive_torque = 155000.0
+			hull = PackedVector2Array([Vector2(-62,12),Vector2(-58,-20),Vector2(-35,-28),Vector2(42,-28),Vector2(64,12),Vector2(54,22),Vector2(-54,22)])
+			dummy_pos = Vector2(-5,-44)
+			head_center = Vector2(-2,-71)
+		"pogo":
+			mass = 6.2
+			gyration = 48.0
+			wheel_radius = 18.0
+			wheel_xs = PackedFloat32Array([-42.0, 42.0])
+			drive_torque = 180000.0
+			max_spin = 70.0
+			hull = PackedVector2Array([Vector2(-25,20),Vector2(-25,8),Vector2(25,8),Vector2(25,20)])
+			dummy_pos = Vector2(0,-65)
+			head_center = Vector2(3,-92)
+		"wheelbarrow":
+			mass = 8.8
+			gyration = 58.0
+			wheel_radius = 22.0
+			wheel_xs = PackedFloat32Array([-58.0, 70.0])
+			drive_torque = 145000.0
+			hull = PackedVector2Array([Vector2(-78,15),Vector2(-55,-20),Vector2(50,-28),Vector2(86,15),Vector2(72,25),Vector2(-70,25)])
+			dummy_pos = Vector2(-5,-42)
+			head_center = Vector2(-2,-69)
+		"fridge":
+			mass = 13.0
+			gyration = 66.0
+			wheel_radius = 25.0
+			drive_torque = 170000.0
+			base_grip = 0.18
+			hull = PackedVector2Array([Vector2(-66,22),Vector2(-66,-72),Vector2(66,-72),Vector2(66,22),Vector2(54,30),Vector2(-54,30)])
+			dummy_pos = Vector2(-5,-79)
+			head_center = Vector2(-2,-106)
 		"sneaker":
 			mass = 7.0
 			gyration = 54.0
@@ -208,6 +264,18 @@ func draw_body(body: Node2D, _overlay: Node2D) -> Node2D:
 			_draw_dino(body, tint)
 		"sneaker":
 			_draw_sneaker(body, tint)
+		"rollers":
+			_draw_rollers(body, tint)
+		"duck":
+			_draw_duck(body, tint)
+		"office_chair":
+			_draw_office_chair(body, tint)
+		"pogo":
+			_draw_pogo(body, tint)
+		"wheelbarrow":
+			_draw_wheelbarrow(body, tint)
+		"fridge":
+			_draw_fridge(body, tint)
 	return VehicleArt.add_dummy(body, dummy_pos)
 
 
@@ -299,7 +367,7 @@ func draw_wheel(wheel: Node2D, index: int) -> void:
 		return # The fox is drawn running on paws; hidden wheels retain stable collision physics.
 	if kind == "tank":
 		VehicleArt.draw_wheel(wheel,wheel_radius,{"tread":18,"depth":7.0,"rim":0.0,"spokes":0,"tyre":Color("59664d"),"side":Color("59664d")})
-	elif kind == "skate" or kind == "scooter":
+	elif kind == "skate" or kind == "scooter" or kind == "rollers":
 		VehicleArt.draw_wheel(wheel,wheel_radius,{"tread":12,"depth":3.0,"rim":0.65,"spokes":5,"tyre":Color("252a35"),"side":Color("444b5a"),"rim_color":Color("e8e4d8"),"hub_color":Color("e0a84d")})
 	else:
 		VehicleArt.draw_wheel(wheel,wheel_radius,{"tread":18,"depth":4.0,"rim":0.55,"spokes":6,"tyre":Color("25232a"),"side":Color("48434a"),"rim_color":Color("e8e4d8"),"hub_color":PALETTE.get(kind,Color("d7a43c"))})
@@ -335,3 +403,59 @@ func _draw_sneaker(body: Node2D, tint: Color) -> void:
 	_outline(body,PackedVector2Array([Vector2(-92,12),Vector2(-86,-14),Vector2(-42,-30),Vector2(16,-30),Vector2(46,-15),Vector2(91,4),Vector2(88,20),Vector2(-84,24)]),tint)
 	VehicleArt.stroke(body,PackedVector2Array([Vector2(-50,-18),Vector2(-10,-18),Vector2(4,-6),Vector2(46,-6)]),Color("fff3dc"),7)
 	VehicleArt.stroke(body,PackedVector2Array([Vector2(-84,14),Vector2(84,14)]),Color("fff3dc"),8)
+
+
+func _draw_rollers(body: Node2D, tint: Color) -> void:
+	# Two bright roller boots, four visible small wheels and a balanced rider.
+	_outline(body, PackedVector2Array([Vector2(-70,0),Vector2(-58,-17),Vector2(-12,-17),Vector2(-2,0),Vector2(-8,12),Vector2(-66,12)]), tint)
+	_outline(body, PackedVector2Array([Vector2(8,0),Vector2(20,-17),Vector2(62,-17),Vector2(72,0),Vector2(66,12),Vector2(12,12)]), tint.lightened(0.08))
+	for x in [-52.0,-32.0,26.0,48.0]:
+		Shapes.poly(body, Shapes.circle(4, Vector2(x,18), 7), Color("252a35"))
+		Shapes.poly(body, Shapes.circle(2, Vector2(x,18), 3), Color("f4e8bd"))
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-3,-18),Vector2(3,-42),Vector2(20,-50)]), Color("e8b17a"), 11)
+	Shapes.poly(body, Shapes.circle(12, Vector2(24,-55), 12), Color("e8b17a"))
+
+
+func _draw_duck(body: Node2D, tint: Color) -> void:
+	_outline(body, PackedVector2Array([Vector2(-80,12),Vector2(-72,-14),Vector2(-42,-30),Vector2(4,-32),Vector2(34,-16),Vector2(62,-8),Vector2(88,1),Vector2(68,14),Vector2(42,25),Vector2(-64,25)]), tint)
+	VehicleArt.soft(body, PackedVector2Array([Vector2(40,-17),Vector2(55,-46),Vector2(77,-42),Vector2(88,-20),Vector2(69,-6)]), tint.lightened(0.12), 8)
+	VehicleArt.soft(body, PackedVector2Array([Vector2(76,-26),Vector2(104,-19),Vector2(78,-12)]), Color("ef8736"), 3)
+	Shapes.poly(body, Shapes.circle(3, Vector2(76,-34), 5), INK)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-8,-20),Vector2(15,-7),Vector2(33,-18)]), Color("fff0a8"), 6)
+
+
+func _draw_office_chair(body: Node2D, tint: Color) -> void:
+	_outline(body, PackedVector2Array([Vector2(-50,-6),Vector2(-45,-43),Vector2(-28,-53),Vector2(26,-53),Vector2(45,-38),Vector2(52,-6)]), tint)
+	VehicleArt.soft(body, PackedVector2Array([Vector2(-44,-6),Vector2(42,-6),Vector2(50,10),Vector2(-50,10)]), tint.lightened(0.18), 5)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(0,10),Vector2(0,42)]), VehicleArt.CHROME, 8)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-40,43),Vector2(40,43)]), INK, 7)
+	for x in [-34.0,-17.0,17.0,34.0]:
+		VehicleArt.stroke(body, PackedVector2Array([Vector2(0,39),Vector2(x,52)]), VehicleArt.CHROME, 5)
+		Shapes.poly(body, Shapes.circle(3, Vector2(x,54), 6), INK)
+
+
+func _draw_pogo(body: Node2D, tint: Color) -> void:
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(0,-92),Vector2(0,13)]), VehicleArt.CHROME, 11)
+	for y in [-50.0,-34.0,-18.0]:
+		VehicleArt.stroke(body, PackedVector2Array([Vector2(-11,y),Vector2(11,y+8)]), tint.darkened(0.18), 5)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-28,-91),Vector2(28,-91)]), INK, 9)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-34,16),Vector2(34,16)]), INK, 10)
+	_outline(body, PackedVector2Array([Vector2(-23,12),Vector2(23,12),Vector2(18,27),Vector2(-18,27)]), tint)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-2,-60),Vector2(-20,-42),Vector2(-20,-22)]), Color("e8b17a"), 9)
+
+
+func _draw_wheelbarrow(body: Node2D, tint: Color) -> void:
+	_outline(body, PackedVector2Array([Vector2(-68,-18),Vector2(50,-35),Vector2(82,-12),Vector2(58,12),Vector2(-60,12)]), tint)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(52,-7),Vector2(100,20)]), INK, 7)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(42,0),Vector2(92,30)]), INK, 7)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-48,12),Vector2(-54,32),Vector2(-34,32)]), INK, 6)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-10,-25),Vector2(0,-53),Vector2(25,-58)]), Color("e8b17a"), 9)
+	Shapes.poly(body, Shapes.circle(10, Vector2(31,-63), 11), Color("e8b17a"))
+
+
+func _draw_fridge(body: Node2D, tint: Color) -> void:
+	_outline(body, PackedVector2Array([Vector2(-58,23),Vector2(-58,-68),Vector2(-50,-78),Vector2(50,-78),Vector2(58,-68),Vector2(58,23)]), tint)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-54,-24),Vector2(54,-24)]), INK, 4)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(38,-59),Vector2(38,-38)]), VehicleArt.CHROME, 5)
+	VehicleArt.soft(body, PackedVector2Array([Vector2(-34,-63),Vector2(-13,-63),Vector2(-13,-43),Vector2(-34,-43)]), Color("f6d16a"), 3)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(-52,22),Vector2(52,22)]), INK, 5)
