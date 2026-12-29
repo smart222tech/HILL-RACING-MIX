@@ -9,6 +9,7 @@
 - 29 selectable rides, from ordinary cars to animals and absurd household objects
 - Coins, upgrades, saved progress, engine sound, effects and offline music
 - No account, network connection or online service is required during gameplay
+- Privacy policy is available in Settings and at [PRIVACY_POLICY.md](PRIVACY_POLICY.md)
 
 ## Driving
 
@@ -52,13 +53,14 @@ Requirements: Godot 4.7.2 standard build, Java 17 and Android SDK.
 
 Run the project test suite with: ./build.sh test
 
-The GitHub Actions workflow .github/workflows/release-android.yml runs project tests and exports:
-- ridge-rush.apk — Android debug APK for installation/testing
-- ridge-rush.aab — Android debug App Bundle for build verification/testing
+The GitHub Actions workflow .github/workflows/release-android.yml runs project and audio tests, targets Android 16 (API 36), exports a debug APK, and exports an AAB. When the four permanent upload-key secrets are configured, the AAB is signed with the RIDGE RUSH upload key and is suitable for Play App Signing upload. Without those secrets, the AAB is debug-signed for CI verification only.
 
-On every successful push to the default main branch, both files are attached automatically to a GitHub Release. [Open the latest APK and AAB release](https://github.com/smart222tech/RIDGE-RUSH/releases/latest). Build 003 is version 0.3.0, Android version code 1019. Workflow artifacts are also retained for 30 days when GitHub artifact storage is available.
+- ridge-rush.apk — debug APK for direct device testing
+- ridge-rush.aab — upload-key-signed Play App Bundle when signing secrets are present
 
-**Signing note:** the automated files are debug-signed CI builds. A production Google Play upload/update requires a permanent release keystore stored as GitHub Actions secrets and configured in the export preset. The CI debug key is temporary and is not a Play signing identity.
+[Open the latest APK and AAB release](https://github.com/smart222tech/RIDGE-RUSH/releases/latest). Build 004 targets version 0.3.1; the workflow assigns a unique Android versionCode for each run. Workflow artifacts are retained for 30 days when GitHub artifact storage is available.
+
+**Play signing:** create the four repository Actions secrets documented in [PLAY_STORE_RELEASE.md](PLAY_STORE_RELEASE.md). Never commit the keystore or passwords to the repository.
 
 ## Credits and licences
 
