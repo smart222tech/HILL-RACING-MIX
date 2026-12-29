@@ -5,7 +5,7 @@ Publisher: PVUL
 Creator credit: Pavel  
 Repository: smart222tech/RIDGE-RUSH  
 Development branch: main  
-Version target: 0.3.0 / Build 003  
+Version target: 0.3.1 / Build 004  
 Android application ID: com.pvul.ridgerush
 
 ## Implemented in source
@@ -15,8 +15,10 @@ Android application ID: com.pvul.ridgerush
 - All existing paid vehicle prices reduced by at least 30%; free starter remains free. Stage and upgrade prices are unchanged.
 - Optional offline Canyon soundtrack: Mammoth by congusbongus, CC BY 4.0 / OGA-BY 4.0. Procedural music remains the fallback.
 - German and Russian localisations for all seven new rides.
-- Android APK and AAB export presets.
-- Unified GitHub Actions workflow to run tests, export both formats, retain artifacts and publish both to GitHub Releases on pushes to main.
+- Android APK and AAB export presets; AAB target SDK is Android 16 / API 36.
+- GitHub Actions workflow runs tests, exports APK, and conditionally signs the AAB with the permanent upload key when the four repository secrets are present.
+- Public privacy policy and localized in-game Settings link.
+- Google Play internal-testing release notes and setup checklist.
 
 ## Preserved
 - Existing two-wheel suspension architecture, stages, terrain generation, coin/fuel placement, upgrades, save format and delayed crash-results sequence.
@@ -24,11 +26,15 @@ Android application ID: com.pvul.ridgerush
 - Original MIT licence notice and PVUL author credit.
 
 ## Verification state
+- Build 004 source changes are committed to main; the new CI run must verify the Android 16 export and tests.
+- Permanent upload keystore generated; SHA-256 certificate fingerprint: 52:2F:79:EF:B8:72:10:BC:D4:3E:BD:AB:DD:F0:7B:0E:93:3C:9F:41:28:94:B9:7C:89:05:24:BB:8E:00:46:64.
+- GitHub Actions signing secrets are not yet configured; until they are added, the workflow deliberately publishes a debug-signed AAB only for CI verification.
+- Package ID remains com.pvul.ridgerush; target SDK is 36; app version target is 0.3.1.
 - Build 003 has been merged into main via PR #2.
 - GitHub Actions run 52569273710 completed successfully: 957 checks, 0 failed; APK and AAB exports both passed.
 - Release v0.3.0-build-19 contains ridge-rush.apk and ridge-rush.aab (versionCode 1019).
 - Physical-device testing has not been performed.
-- Production Play signing is not configured for Ridge Rush. The Build 003 APK and AAB are debug-signed CI outputs; use the APK for direct testing, and do not upload this debug AAB to Google Play.
+- Build 003 APK/AAB were debug-signed. Build 004 introduces upload-key signing but requires the user to add four repository secrets before the AAB is Play-uploadable.
 
 ## Known limitations
 - The cow and new novelty rides use the shared two-wheel physics solver with custom silhouettes; they are not articulated biological simulations.
