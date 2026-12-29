@@ -40,7 +40,9 @@ Branch: feature/animal-racing
 ## 6. Build status
 - Source commits: present on feature/animal-racing.
 - GitHub Actions test run on the merged Build 003 source: passed; 957 checks, 0 failed.
-- Android APK/AAB export workflow: pending.
+- Soundtrack download/import, Godot tests and debug APK export: passed in CI.
+- AAB export: corrected preset indexing; next CI run will verify the App Bundle.
+- GitHub Release publication: pending until both APK and AAB export successfully.
 - APK: not yet verified.
 - AAB: not yet verified.
 - Device test: not performed.
