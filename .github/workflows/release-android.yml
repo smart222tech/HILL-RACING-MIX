@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   android:
-    name: Test, export APK and AAB
+    name: Test, export APK and Play-ready AAB
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
@@ -33,9 +33,10 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Install Android SDK packages
+      - name: Install Android SDK 36
         run: |
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          set -euo pipefail
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
 
       - name: Install Godot 4.7.2
         run: |
@@ -78,12 +79,11 @@ jobs:
         run: |
           set -euo pipefail
           APP_VERSION_CODE=$((1000 + GITHUB_RUN_NUMBER))
-          sed -i "s/^version\/code=.*/version\/code=$APP_VERSION_CODE/" game/export_presets.cfg
+          sed -i "s/^version\\/code=.*/version\\/code=$APP_VERSION_CODE/" game/export_presets.cfg
           echo "Android version code: $APP_VERSION_CODE"
 
       - name: Import Godot project
-        run: |
-          "$GODOT" --headless --editor --path game --import
+        run: "$GODOT" --headless --editor --path game --import
 
       - name: Run project and audio tests
         run: |
@@ -91,18 +91,94 @@ jobs:
           "$GODOT" --headless --path game --fixed-fps 60 -s res://tests/run_all.gd
           "$GODOT" --headless --path game -s res://scripts/audio/audio_test.gd
 
+      - name: Check Play upload signing secrets
+        id: signing_check
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$KEYSTORE_B64" && -n "$KEYSTORE_PASSWORD" && -n "$KEY_ALIAS" && -n "$KEY_PASSWORD" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+            echo "All Play upload-signing secrets are present."
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Play upload signing is not configured. This run will publish a debug-signed AAB for build verification only."
+          fi
+
+      - name: Configure permanent Play upload key
+        if: steps.signing_check.outputs.configured == 'true'
+        shell: bash
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          KEYSTORE_PATH="$RUNNER_TEMP/ridge-rush-upload.jks"
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$KEYSTORE_PATH"
+          keytool -list -keystore "$KEYSTORE_PATH" -storepass "$KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null
+          export KEYSTORE_PATH
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          path = Path("game/export_presets.cfg")
+          text = path.read_text()
+          start = text.index("[preset.1.options]")
+          end = text.index("\n[preset.2]", start)
+          section = text[start:end]
+          values = {
+              "keystore/release": os.environ["KEYSTORE_PATH"],
+              "keystore/release_user": os.environ["KEY_ALIAS"],
+              "keystore/release_password": os.environ["KEY_PASSWORD"],
+              "gradle_build/target_sdk": "36",
+              "package/signed": "true",
+          }
+          lines = section.splitlines()
+          for key, value in values.items():
+              replacement = f'{key}="{value}"'
+              found = False
+              for i, line in enumerate(lines):
+                  if line.startswith(key + "="):
+                      lines[i] = replacement
+                      found = True
+                      break
+              if not found:
+                  lines.append(replacement)
+          updated = "\n".join(lines)
+          path.write_text(text[:start] + updated + text[end:])
+          PY
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=$KEY_ALIAS" >> "$GITHUB_ENV"
+
       - name: Export debug APK
         run: |
           set -euo pipefail
           mkdir -p build
           "$GODOT" --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/ridge-rush.apk"
           test -s build/ridge-rush.apk
+          "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging build/ridge-rush.apk | grep -F "package: name='com.pvul.ridgerush'"
 
-      - name: Export debug AAB
+      - name: Export upload-signed Play AAB
+        if: steps.signing_check.outputs.configured == 'true'
+        run: |
+          set -euo pipefail
+          "$GODOT" --headless --path game --install-android-build-template --export-release "Android AAB" "$GITHUB_WORKSPACE/build/ridge-rush.aab"
+          test -s build/ridge-rush.aab
+          jarsigner -verify build/ridge-rush.aab
+          echo "AAB exported with the permanent RIDGE RUSH upload key."
+
+      - name: Export debug AAB for CI verification only
+        if: steps.signing_check.outputs.configured != 'true'
         run: |
           set -euo pipefail
           "$GODOT" --headless --path game --install-android-build-template --export-debug "Android AAB" "$GITHUB_WORKSPACE/build/ridge-rush.aab"
           test -s build/ridge-rush.aab
+          jarsigner -verify build/ridge-rush.aab
 
       - name: Upload APK and AAB build artifacts
         uses: actions/upload-artifact@v4
@@ -119,6 +195,7 @@ jobs:
         if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
+          PLAY_SIGNED: ${{ steps.signing_check.outputs.configured }}
         run: |
           set -euo pipefail
           LATEST_SHA="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')"
@@ -127,9 +204,14 @@ jobs:
             exit 0
           fi
           VERSION="$(grep -m1 '^version/name=' game/export_presets.cfg | cut -d '"' -f2)"
-          TAG="v${VERSION}-build-${GITHUB_RUN_NUMBER}"
-          TITLE="RIDGE RUSH ${VERSION} — Build ${GITHUB_RUN_NUMBER}"
+          TAG="v${VERSION}-play-build-${GITHUB_RUN_NUMBER}"
+          TITLE="RIDGE RUSH ${VERSION} — Play Test Build ${GITHUB_RUN_NUMBER}"
+          if [ "$PLAY_SIGNED" = "true" ]; then
+            NOTES="Play upload-signed AAB plus debug APK. Package: com.pvul.ridgerush. Target SDK: 36. Upload key SHA-256: 52:2F:79:EF:B8:72:10:BC:D4:3E:BD:AB:DD:F0:7B:0E:93:3C:9F:41:28:94:B9:7C:89:05:24:BB:8E:00:46:64."
+          else
+            NOTES="CI verification build only. AAB is debug-signed and cannot be uploaded to Google Play. Configure the four ANDROID_UPLOAD_* GitHub Actions secrets to produce the Play upload-signed AAB."
+          fi
           gh release create "$TAG" build/ridge-rush.apk build/ridge-rush.aab \
             --title "$TITLE" \
-            --notes "Automated Android test release. APK and AAB are debug-signed CI builds. A Play Store production upload requires signing with the project's permanent release keystore." \
+            --notes "$NOTES" \
             --target "$GITHUB_SHA"
