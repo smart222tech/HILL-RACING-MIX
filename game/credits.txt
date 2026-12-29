@@ -27,3 +27,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+
+Additional music asset:
+Mammoth by congusbongus, licensed CC BY 4.0 / OGA-BY 4.0.
+Source: https://opengameart.org/content/mammoth
+Hugging Face catalogue: https://huggingface.co/datasets/nyuuzyou/OpenGameArt-CC-BY-4.0
+The track is used as an optional looping Canyon soundtrack; audio content is unmodified.
