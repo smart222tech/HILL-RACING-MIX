@@ -11,7 +11,7 @@ import tempfile
 import urllib.request
 import zipfile
 
-DATASET = "nyuuzyou/OpenGameArt-CC-BY-4.0"
+DATASET = "nyuuzyou/OpenGameArt-Mixed-Licenses"
 METADATA_URL = f"https://huggingface.co/datasets/{DATASET}/resolve/main/Music.jsonl.zst"
 OUTPUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "game/audio/mammoth.ogg")
 SUPPORTED = {".ogg", ".oga", ".mp3", ".wav", ".flac", ".xm", ".mod", ".it", ".s3m", ".zip"}
