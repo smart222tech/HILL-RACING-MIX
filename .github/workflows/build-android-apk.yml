@@ -2,12 +2,6 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
-  pull_request:
-    branches:
-      - main
-  push:
-    branches:
-      - main
 
 permissions:
   contents: read
@@ -60,18 +54,6 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
 
-      - name: Download curated CC0 game audio
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p game/audio
-          BASE="https://huggingface.co/datasets/flreey/sfxmint-cc0-sound-effects/resolve/main/sample"
-          for file in casino-jackpot-chime-01.mp3 angelic-choir-01.mp3 car-on-gravel-01.mp3; do
-            curl --fail --location --retry 3 --silent --show-error "$BASE/$file" -o "game/audio/$file"
-            test -s "game/audio/$file"
-            file "game/audio/$file" | grep -qi 'MPEG'
-          done
-
       - name: Import Godot project
         run: |
           "$GODOT" --headless --editor --path game --import
@@ -84,13 +66,13 @@ jobs:
       - name: Export Android APK
         run: |
           mkdir -p build
-          "$GODOT" --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/hill-test1-debug.apk"
-          test -s build/hill-test1-debug.apk
+          "$GODOT" --headless --path game --export-debug "Android" "$GITHUB_WORKSPACE/build/hill-racing-mix-debug.apk"
+          test -s build/hill-racing-mix-debug.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: hill-Test1-debug-apk
-          path: build/hill-test1-debug.apk
+          name: hill-racing-mix-debug-apk
+          path: build/hill-racing-mix-debug.apk
           if-no-files-found: error
           retention-days: 30

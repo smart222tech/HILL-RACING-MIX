@@ -11,8 +11,8 @@ var _cards := {}
 
 
 func _ready() -> void:
-	var vehicle_name: String = Catalog.VEHICLES[GameState.selected_vehicle]["name"]
-	var page := build_page("Stages", "Best distances are with your %s" % vehicle_name)
+	var vehicle_name: String = LocaleManager.text(Catalog.VEHICLES[GameState.selected_vehicle]["name"])
+	var page := build_page(LocaleManager.text("Stages"), LocaleManager.text("Best distances are with your %s") % vehicle_name)
 	var row := UiKit.hbox(CARD_GAP)
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(row)
@@ -34,7 +34,7 @@ func _build_card(stage_id: String, leans_left: bool) -> VBoxContainer:
 	thumb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	thumb.custom_minimum_size = Vector2(0.0, THUMB_MIN_HEIGHT)
 	column.add_child(thumb)
-	column.add_child(UiKit.label(data["name"], 42, Paper.current.text(), UiKit.MARKER))
+	column.add_child(UiKit.label(LocaleManager.text(data["name"]), 42, Paper.current.text(), UiKit.MARKER))
 	var blurb := UiKit.label(data["blurb"], 24)
 	blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	blurb.custom_minimum_size = Vector2(0.0, BLURB_HEIGHT)
@@ -66,27 +66,27 @@ func _update_best(label: Label, stage_id: String, owned: bool) -> void:
 	var price: int = Catalog.STAGES[stage_id]["price"]
 	label.label_settings.font_color = Paper.current.text()
 	if not owned:
-		label.text = "Locked" if GameState.can_afford(price) else "%s coins short" % UiKit.format_int(price - GameState.coins)
+		label.text = LocaleManager.text("locked") if GameState.can_afford(price) else "%s coins short" % UiKit.format_int(price - GameState.coins)
 		label.label_settings.font_color = Paper.current.red
 	elif best > 0.0:
-		label.text = "Best: %s m" % UiKit.format_int(int(best))
+		label.text = LocaleManager.text("Best: %s m") % UiKit.format_int(int(best))
 	else:
-		label.text = "No run yet"
+		label.text = LocaleManager.text("No run yet")
 
 
 func _update_action(button: UiButton, stage_id: String, owned: bool, selected: bool) -> void:
 	var price: int = Catalog.STAGES[stage_id]["price"]
 	if not owned:
 		button.apply_kind(UiButton.Kind.TAG)
-		button.set_rows("BUY", price)
+		button.set_rows(LocaleManager.text("BUY"), price)
 		button.set_enabled(GameState.can_afford(price))
 	elif selected:
 		button.apply_kind(UiButton.Kind.TICKED)
-		button.set_rows("Selected", -1, 32)
+		button.set_rows(LocaleManager.text("Selected"), -1, 32)
 		button.set_enabled(false)
 	else:
 		button.apply_kind(UiButton.Kind.PATCH)
-		button.set_rows("SELECT", -1, 32)
+		button.set_rows(LocaleManager.text("SELECT"), -1, 32)
 		button.set_enabled(true)
 
 

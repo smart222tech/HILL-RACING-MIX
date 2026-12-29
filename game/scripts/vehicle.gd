@@ -49,6 +49,7 @@ var grounded := 0
 var is_bot := false
 
 var _spec: VehicleSpec
+var _stage_id := "meadow"
 var _engine := 1.0
 var _stability := 1.0
 var _damping := 1.0
@@ -56,12 +57,19 @@ var _max_spin := 60.0
 var _levels := {}
 var _tyre_bonus := 0.0
 var _rigs: Array[VehicleWheel] = []
+var _joints: Array[GrooveJoint2D] = []
+var _exhaust: CPUParticles2D
 var _mounts: Array[Vector2] = []
 var _rests: Array[float] = []
 var _strut_links: Array[StrutLink] = []
 var _dust: Array[CPUParticles2D] = []
+var _skid_lines: Array[Line2D] = []
+var _skid_active: Array[bool] = []
 var _dummy: Node2D
 var _has_crashed := false
+## Loose rider, available to the camera after a crash.
+var ejected_rider: RigidBody2D
+var rider_landed := false
 var _spin_ratio := 0.0
 
 
@@ -73,8 +81,9 @@ static func build_art(vehicle_id: String) -> Node2D:
 
 ## Chooses the vehicle and applies upgrade levels (0-10 for engine, suspension, tyres, fuel).
 ## Call before add_child.
-func setup(vehicle_id: String, upgrades: Dictionary = {}) -> void:
+func setup(vehicle_id: String, upgrades: Dictionary = {}, stage_id: String = "meadow") -> void:
 	_spec = VehicleSpecs.make(vehicle_id)
+	_stage_id = stage_id
 	for key: String in Catalog.UPGRADE_KEYS:
 		_levels[key] = clampi(int(upgrades.get(key, 0)), 0, Catalog.MAX_UPGRADE_LEVEL)
 
@@ -123,8 +132,12 @@ func _ready() -> void:
 		_dust.append(dust)
 	chassis = _make_chassis()
 	add_child(chassis)
+	_exhaust = _make_exhaust()
+	chassis.add_child(_exhaust)
 	for i in _spec.wheel_xs.size():
 		_add_wheel(i)
+		_skid_lines.append(null)
+		_skid_active.append(false)
 
 
 func _physics_process(_delta: float) -> void:
@@ -132,6 +145,8 @@ func _physics_process(_delta: float) -> void:
 		_calm_down()
 	if is_bot:
 		_drive_bot()
+	if _exhaust != null:
+		_exhaust.emitting = gas and chassis.linear_velocity.x > 40.0
 	var axis := chassis.global_transform.y
 	var applied := 0.0
 	var spin := 0.0
@@ -144,12 +159,14 @@ func _physics_process(_delta: float) -> void:
 		applied += _apply_drive(i, wheel, contact_force)
 		spin += absf(wheel.angular_velocity)
 		_update_wheel_visuals(i, wheel)
+		_update_skid_marks(i, wheel)
 	_spin_ratio = clampf(spin / (_rigs.size() * _max_spin), 0.0, 1.0)
 	chassis.apply_torque(-applied * _spec.reaction)
 	if grounded == 0:
 		chassis.apply_torque((float(brake) - float(gas)) * _spec.air_accel * chassis.inertia)
 	for strut in _strut_links:
-		strut.line.set_point_position(1, chassis.to_local(_rigs[strut.wheel].global_position) + strut.offset)
+		if strut.wheel < _rigs.size():
+			strut.line.set_point_position(1, chassis.to_local(_rigs[strut.wheel].global_position) + strut.offset)
 
 
 ## Safety net: a wedged joint can occasionally throw the solver into a runaway. Past a speed no
@@ -234,6 +251,38 @@ func _update_wheel_visuals(i: int, wheel: VehicleWheel) -> void:
 	_dust[i].emitting = wheel.touching and absf(wheel.angular_velocity) > 8.0
 
 
+func _update_skid_marks(index: int, wheel: VehicleWheel) -> void:
+	if index >= _skid_lines.size():
+		return
+	var slip := absf(wheel.angular_velocity * _spec.wheel_radius - wheel.linear_velocity.x)
+	var should_mark := wheel.touching and wheel.linear_velocity.length() > 135.0 and slip > 48.0
+	if not should_mark:
+		_skid_active[index] = false
+		return
+	if not _skid_active[index] or not is_instance_valid(_skid_lines[index]):
+		var mark := Line2D.new()
+		mark.width = 5.0
+		mark.antialiased = true
+		mark.z_index = 2
+		mark.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		mark.end_cap_mode = Line2D.LINE_CAP_ROUND
+		var stage_colors := {
+			"meadow": Color("514332", 0.62), "desert": Color("875f3c", 0.62),
+			"canyon": Color("693d34", 0.68), "arctic": Color("a7c7d6", 0.55),
+			"moon": Color("7b7b88", 0.58),
+		}
+		mark.default_color = stage_colors.get(_stage_id, Color("514332", 0.62))
+		get_parent().add_child(mark)
+		_skid_lines[index] = mark
+		_skid_active[index] = true
+	var point := wheel.global_position + Vector2(0.0, _spec.wheel_radius - 2.0)
+	var line := _skid_lines[index]
+	if line.get_point_count() == 0 or line.get_point_position(line.get_point_count() - 1).distance_to(point) > 7.0:
+		line.add_point(point)
+		if line.get_point_count() > 90:
+			line.remove_point(0)
+
+
 func _add_wheel(i: int) -> void:
 	var mount := Vector2(_spec.wheel_xs[i], _spec.mount_y)
 	_mounts.append(mount)
@@ -250,6 +299,7 @@ func _add_wheel(i: int) -> void:
 	add_child(joint)
 	joint.node_a = joint.get_path_to(chassis)
 	joint.node_b = joint.get_path_to(wheel)
+	_joints.append(joint)
 
 
 ## Chassis weight carried by wheel `i` at rest, from where the centre of mass sits between
@@ -339,8 +389,8 @@ func _make_wheel(index: int) -> VehicleWheel:
 func _make_dust() -> CPUParticles2D:
 	var dust := CPUParticles2D.new()
 	dust.texture = Shapes.glow_texture(32, Color.WHITE)
-	dust.amount = DUST_AMOUNT
-	dust.lifetime = 0.7
+	dust.amount = 24
+	dust.lifetime = 0.9
 	dust.local_coords = false
 	dust.emitting = false
 	dust.direction = Vector2(-1.0, -0.45)
@@ -350,7 +400,12 @@ func _make_dust() -> CPUParticles2D:
 	dust.initial_velocity_max = 170.0
 	dust.scale_amount_min = 0.5
 	dust.scale_amount_max = 1.4
-	dust.color = _spec.dust_color
+	var stage_dust := {
+		"meadow": Color("98764b", 0.72), "desert": Color("d9a25c", 0.72),
+		"canyon": Color("bb6546", 0.76), "arctic": Color("dceef8", 0.7),
+		"moon": Color("a4a4b0", 0.62),
+	}
+	dust.color = stage_dust.get(_stage_id, _spec.dust_color)
 	dust.color_ramp = Shapes.gradient([0.0, 1.0], [Color.WHITE, Color(1, 1, 1, 0)])
 	return dust
 
@@ -383,10 +438,90 @@ func _eject_dummy() -> void:
 	var art := Node2D.new()
 	body.add_child(art)
 	VehicleArt.draw_dummy(art, true)
+	var helmet_points := PackedVector2Array([VehicleArt.HEAD_OFFSET + Vector2(-11,-28), VehicleArt.HEAD_OFFSET + Vector2(-10,-36), VehicleArt.HEAD_OFFSET + Vector2(-5,-41), VehicleArt.HEAD_OFFSET + Vector2(6,-41), VehicleArt.HEAD_OFFSET + Vector2(12,-34), VehicleArt.HEAD_OFFSET + Vector2(13,-26), VehicleArt.HEAD_OFFSET + Vector2(8,-24), VehicleArt.HEAD_OFFSET + Vector2(-9,-24)])
+	Shapes.poly(art, helmet_points, Color("f5a623"))
+	Shapes.line(art, PackedVector2Array([VehicleArt.HEAD_OFFSET + Vector2(-10,-27), VehicleArt.HEAD_OFFSET + Vector2(13,-26)]), VehicleArt.INK, 3.0)
 	body.position = to_local(chassis.to_global(_spec.dummy_pos))
 	body.rotation = chassis.global_rotation
 	body.linear_velocity = chassis.linear_velocity * 0.8 + EJECT_VELOCITY
 	body.angular_velocity = EJECT_SPIN
 	add_child(body)
+	ejected_rider = body
+	_spawn_helmet()
+	_detach_wheel(1)
+	body.contact_monitor = true
+	body.max_contacts_reported = 4
+	body.body_entered.connect(_on_rider_contact)
 	body.reset_physics_interpolation()
 	get_tree().create_timer(EJECT_LIFETIME).timeout.connect(body.queue_free)
+
+
+func _on_rider_contact(_body: Node) -> void:
+	rider_landed = true
+
+
+func _make_exhaust() -> CPUParticles2D:
+	var smoke := CPUParticles2D.new()
+	smoke.position = Vector2(-105.0, -8.0)
+	smoke.amount = 22
+	smoke.lifetime = 0.85
+	smoke.local_coords = true
+	smoke.emitting = false
+	smoke.direction = Vector2(-1.0, -0.18)
+	smoke.spread = 24.0
+	smoke.gravity = Vector2(-18.0, -22.0)
+	smoke.initial_velocity_min = 35.0
+	smoke.initial_velocity_max = 95.0
+	smoke.scale_amount_min = 0.55
+	smoke.scale_amount_max = 1.35
+	smoke.color = Color(0.62, 0.66, 0.7, 0.55)
+	smoke.color_ramp = Shapes.gradient([0.0, 1.0], [Color(0.58,0.62,0.67,0.55), Color(0.58,0.62,0.67,0.0)])
+	smoke.texture = Shapes.glow_texture(24, Color.WHITE)
+	return smoke
+
+
+func _detach_wheel(index: int) -> void:
+	if _rigs.is_empty() or index >= _rigs.size():
+		return
+	var wheel := _rigs[index]
+	var joint := _joints[index]
+	if is_instance_valid(joint):
+		joint.queue_free()
+	var world := wheel.global_transform
+	remove_child(wheel)
+	get_parent().add_child(wheel)
+	wheel.global_transform = world
+	_rigs.remove_at(index)
+	_joints.remove_at(index)
+	for link_index in range(_strut_links.size() - 1, -1, -1):
+		var link := _strut_links[link_index]
+		if link.wheel == index:
+			link.line.queue_free()
+			_strut_links.remove_at(link_index)
+		elif link.wheel > index:
+			link.wheel -= 1
+	_mounts.remove_at(index)
+	_rests.remove_at(index)
+	wheels.erase(wheel)
+	wheel.linear_velocity = chassis.linear_velocity + Vector2(randf_range(-120.0, 120.0), -220.0)
+	wheel.angular_velocity += randf_range(-12.0, 12.0)
+
+
+func _spawn_helmet() -> void:
+	var helmet := RigidBody2D.new()
+	helmet.mass = 0.35
+	helmet.collision_layer = 4
+	helmet.collision_mask = 1
+	var shape := CollisionShape2D.new()
+	var circle := CircleShape2D.new()
+	circle.radius = 11.0
+	shape.shape = circle
+	helmet.add_child(shape)
+	var points := PackedVector2Array([Vector2(-11,-1),Vector2(-10,-10),Vector2(-5,-16),Vector2(6,-16),Vector2(12,-9),Vector2(13,-1),Vector2(8,1),Vector2(-9,1)])
+	Shapes.poly(helmet, points, Color("f5a623"))
+	Shapes.line(helmet, PackedVector2Array([Vector2(-10,0),Vector2(13,0)]), VehicleArt.INK, 3.0)
+	helmet.global_position = chassis.to_global(_spec.dummy_pos + VehicleArt.HEAD_OFFSET + Vector2(0,-8))
+	helmet.global_rotation = chassis.global_rotation
+	get_parent().add_child(helmet)
+	helmet.linear_velocity = chassis.linear_velocity + Vector2(180.0,-310.0)
+	helmet.angular_velocity = 7.0

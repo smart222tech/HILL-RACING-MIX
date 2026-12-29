@@ -14,6 +14,8 @@ static func get_spec(stage_id: String) -> StageSpec:
 	if not _cache.has(stage_id):
 		var spec: StageSpec
 		match stage_id:
+			"canyon":
+				spec = _canyon()
 			"desert":
 				spec = _desert()
 			"arctic":
@@ -42,19 +44,55 @@ static func _meadow() -> StageSpec:
 	s.decor = "meadow"
 	s.paper = Paper.graph()
 	s.ground_depths = PackedFloat32Array([0.0, 22.0, 110.0, 520.0, 1700.0])
-	s.ground_colors = [Ink.HATCH, Ink.HATCH, Color(0.87, 0.87, 0.87), Ink.BARE, Ink.BARE]
+	s.ground_colors = [Color("438b45"), Color("36743b"), Color("9b784b"), Color("654a38"), Color("3e3029")]
+	s.lit_color = Color("a6c85b")
+	s.shade_color = Color("284f38")
+	s.sky_color = Color("93d9f4")
+	s.sun_size = 92.0
+	s.sun_anchor = Vector2(0.82, 0.24)
 	s.lit_color = Ink.HATCH
 	s.shade_color = Color(0.5, 0.5, 0.5)
 	s.light_dir = Vector2(0.6, -0.8).normalized()
-	s.rim_color = Ink.SOLID
-	s.strata_color = Ink.OUTLINE
+	s.rim_color = Color("d2b06d")
+	s.strata_color = Color("73513a")
 	s.strata_count = 5
-	s.pebble_colors = [Ink.FAINT, Color(0.6, 0.6, 0.6), Ink.FAINT, Color(0.6, 0.6, 0.6)]
+	s.pebble_colors = [Color("a58b5a"), Color("6b8f45"), Color("76513a"), Color("c2a66c")]
 	s.layers = [
-		_ridge(0.03, 0.63, 150.0, 0.0021, "jagged", "", Ink.OUTLINE, Ink.OUTLINE),
+		_ridge(0.03, 0.63, 150.0, 0.0021, "jagged", "", Color("557b6b"), Color("3d665c")),
 		_ridge(0.08, 0.66, 95.0, 0.0026, "smooth", "windmill", Color(0.99, 0.99, 0.99), Color(0.99, 0.99, 0.99)),
-		_ridge(0.16, 0.7, 75.0, 0.003, "smooth", "pines", Ink.OUTLINE, Ink.OUTLINE),
+		_ridge(0.16, 0.7, 75.0, 0.003, "smooth", "pines", Color("538f5b"), Color("316c4b")),
 		_ridge(0.3, 0.75, 60.0, 0.0036, "smooth", "pines", Ink.HATCH, Color(0.76, 0.76, 0.76)),
+	]
+	return s
+
+
+
+static func _canyon() -> StageSpec:
+	var s := StageSpec.new()
+	s.terrain_seed = 441920
+	s.bump_seed = 118
+	s.shape = "hills"
+	s.noise_frequency = 0.0015
+	s.ramp_floor = 0.58
+	s.ramp_dist = 11000.0
+	s.decor = "desert"
+	s.paper = Paper.legal_pad()
+	s.ground_depths = PackedFloat32Array([0.0, 28.0, 135.0, 590.0, 1700.0])
+	s.ground_colors = [Color("c96f3c"), Color("a64e32"), Color("7d3f32"), Color("51332e"), Color("2f2528")]
+	s.lit_color = Color("f0a35a")
+	s.shade_color = Color("5b2e31")
+	s.rim_color = Color("f5c27a")
+	s.strata_color = Color("713d32")
+	s.strata_count = 7
+	s.pebble_colors = [Color("e18b4d"), Color("9a4d39"), Color("603c39"), Color("c46b43")]
+	s.sky_color = Color("f39b67")
+	s.sun_size = 150.0
+	s.sun_anchor = Vector2(0.78, 0.3)
+	s.layers = [
+		_ridge(0.03, 0.61, 180.0, 0.0020, "mesa", "", Color("8c4d48"), Color("633947")),
+		_ridge(0.08, 0.67, 125.0, 0.0025, "mesa", "", Color("b45c45"), Color("85403a")),
+		_ridge(0.16, 0.72, 90.0, 0.0030, "mesa", "cacti", Color("a6533d"), Color("713a38")),
+		_ridge(0.3, 0.77, 65.0, 0.0036, "dune", "cacti", Color("d47a49"), Color("8c493b")),
 	]
 	return s
 
