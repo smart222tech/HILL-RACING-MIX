@@ -8,6 +8,7 @@ var _corrupt_path: String:
 
 func run() -> void:
 	_test_new_game()
+	_test_vehicle_catalog_expansion_and_prices()
 	_test_buying_needs_coins()
 	_test_upgrades_need_coins_and_stop_at_the_cap()
 	_test_selecting_needs_ownership()
@@ -142,3 +143,22 @@ func _test_bad_values_are_repaired() -> void:
 func _test_oldest_save_is_migrated() -> void:
 	load_save({"run": {"best": 61.0}})
 	check.call(state.best_for("meadow", "hatchback") == 61.0, "the first version's best is carried over")
+
+
+func _test_vehicle_catalog_expansion_and_prices() -> void:
+	var required := ["horse", "cow", "rollers", "bed", "rocket", "duck", "office_chair", "pogo", "wheelbarrow", "fridge"]
+	check.call(Catalog.VEHICLE_ORDER.size() == 29, "garage contains 29 rides after the new expansion")
+	for id in required:
+		check.call(Catalog.VEHICLES.has(id) and Catalog.VEHICLE_ORDER.has(id), "%s is present in the garage" % id)
+		check.call(VehicleSpecs.make(id) != null, "%s has a vehicle physics spec" % id)
+	var expected_prices := {
+		"buggy": 1220, "pickup": 770, "monster": 1540, "supercar": 2450,
+		"horse": 450, "ostrich": 590, "fox": 840, "rocket": 2940,
+		"scooter": 660, "skate": 490, "bed": 1260, "runner": 350,
+		"tractor": 1820, "snowmobile": 1610, "tank": 3640, "cart": 280,
+		"bathtub": 770, "ufo": 2380, "sofa": 1190, "dino": 2030, "sneaker": 630,
+		"cow": 630, "rollers": 560, "duck": 490, "office_chair": 770,
+		"pogo": 700, "wheelbarrow": 630, "fridge": 840,
+	}
+	for id: String in expected_prices:
+		check.call(int(Catalog.VEHICLES[id]["price"]) == expected_prices[id], "%s has the reduced price" % id)
