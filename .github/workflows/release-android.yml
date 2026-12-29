@@ -83,7 +83,8 @@ jobs:
           echo "Android version code: $APP_VERSION_CODE"
 
       - name: Import Godot project
-        run: "$GODOT" --headless --editor --path game --import
+        run: |
+          "$GODOT" --headless --editor --path game --import
 
       - name: Run project and audio tests
         run: |
