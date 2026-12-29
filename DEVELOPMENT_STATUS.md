@@ -4,7 +4,7 @@ Project: RIDGE RUSH
 Publisher: PVUL  
 Creator credit: Pavel  
 Repository: smart222tech/RIDGE-RUSH  
-Development branch: feature/animal-racing  
+Development branch: main  
 Version target: 0.3.0 / Build 003  
 Android application ID: com.pvul.ridgerush
 
@@ -24,10 +24,11 @@ Android application ID: com.pvul.ridgerush
 - Original MIT licence notice and PVUL author credit.
 
 ## Verification state
-- Source changes have been committed to feature/animal-racing.
-- CI validation of Build 003 is pending; no APK/AAB is declared successful until the new workflow completes.
+- Build 003 has been merged into main via PR #2.
+- GitHub Actions run 52569273710 completed successfully: 957 checks, 0 failed; APK and AAB exports both passed.
+- Release v0.3.0-build-19 contains ridge-rush.apk and ridge-rush.aab (versionCode 1019).
 - Physical-device testing has not been performed.
-- Production Play signing is not configured. Automated CI outputs are debug-signed and are for testing, not direct production upload.
+- Production Play signing is not configured for Ridge Rush. The Build 003 APK and AAB are debug-signed CI outputs; use the APK for direct testing, and do not upload this debug AAB to Google Play.
 
 ## Known limitations
 - The cow and new novelty rides use the shared two-wheel physics solver with custom silhouettes; they are not articulated biological simulations.
