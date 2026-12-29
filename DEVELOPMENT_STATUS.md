@@ -26,6 +26,13 @@ Android application ID: com.pvul.ridgerush
 - Original MIT licence notice and PVUL author credit.
 
 ## Verification state
+- Build 004 GitHub Actions run 52574898125 succeeded (run 36).
+- Regression suite: 957 checks, 0 failed.
+- APK and AAB exported successfully; both are debug-signed because the four upload-key secrets were not present.
+- APK manifest verified: com.pvul.ridgerush, version 0.3.1, versionCode 1036, compileSdk / platformBuildVersion 36.
+- Release: https://github.com/smart222tech/RIDGE-RUSH/releases/tag/v0.3.1-play-build-36.
+- Generated upload keystore SHA-256: 52:2F:79:EF:B8:72:10:BC:D4:3E:BD:AB:DD:F0:7B:0E:93:3C:9F:41:28:94:B9:7C:89:05:24:BB:8E:00:46:64.
+- GitHub Actions signing secrets are still missing. Do not upload the Build 004 AAB to Play until a new upload-key-signed AAB is generated.
 - Build 004 source changes are committed to main; the new CI run must verify the Android 16 export and tests.
 - Permanent upload keystore generated; SHA-256 certificate fingerprint: 52:2F:79:EF:B8:72:10:BC:D4:3E:BD:AB:DD:F0:7B:0E:93:3C:9F:41:28:94:B9:7C:89:05:24:BB:8E:00:46:64.
 - GitHub Actions signing secrets are not yet configured; until they are added, the workflow deliberately publishes a debug-signed AAB only for CI verification.
