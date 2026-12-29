@@ -1,20 +1,22 @@
 # Roadmap
 
-## Completed in current cycle
-- [x] Set the game title to Ridge Rush and add creator / MIT-base credits.
-- [x] Rework the former Runner into a stable Wheelman design on the existing two-wheel solver.
-- [x] Give Fox Runner visible running legs while preserving stable hidden wheel contacts.
-- [x] Add five additional absurd rides, bringing the garage to 22 vehicles.
-- [x] Bundle the original MIT notice in the Android export.
-- [x] Run Godot import, full tests and Android APK export.
+## Completed in Build 003
+- [x] Set the exact game and Android display title to RIDGE RUSH.
+- [x] Expand the garage to 29 vehicles, including a cow, roller skates and five unusual household / novelty rides.
+- [x] Reduce all existing paid vehicle prices by at least 30%.
+- [x] Add a licensed optional Canyon soundtrack and retain procedural fallback music.
+- [x] Localise new ride names in German and Russian.
+- [x] Add APK and AAB export presets and automatic GitHub Release publishing workflow.
 
-## Next cycle
-- [ ] Validate coin collection and Wheelman balance on a physical Android device.
-- [ ] Build the separate male/female rider wardrobe and shop, including crash-ejection appearance.
+## Next
+- [ ] Run the new GitHub workflow and verify both APK and AAB exports.
+- [ ] Check the seven new ride silhouettes, wheel contact and coin collection on a physical Android device.
+- [ ] Listen to the Mammoth Canyon loop in-game and adjust its mix / loop point if needed.
+- [ ] Configure a permanent release keystore through GitHub Actions secrets before any Play Store production upload.
+- [ ] Build the separate male/female rider wardrobe and shop, including matching crash-ejection appearance.
 - [ ] Check app title, icon, screenshots, privacy policy, target API and store listing for Google Play compliance.
-- [ ] Tune the fox running-leg visual and confirm it reads clearly during movement.
 
 ## Later
-- More absurd vehicle packs and cosmetic skins.
+- More themed vehicle packs and cosmetic skins.
 - Character wardrobe with unlockable clothing.
 - More per-stage ambience without artificial track blockers.
