@@ -63,7 +63,7 @@ On pushes to the default main branch, both files are attached automatically to a
 ## Credits and licences
 
 - Original project base: Hill Game by saifcs50-cs50, MIT License. The original notice is preserved in LICENSE and game/credits.txt.
-- Music: **Mammoth**, by congusbongus, CC BY 4.0 / OGA-BY 4.0. Original source: https://opengameart.org/content/mammoth. The track is listed in the Hugging Face OpenGameArt CC-BY-4.0 dataset: https://huggingface.co/datasets/nyuuzyou/OpenGameArt-CC-BY-4.0. Used as an optional Canyon loop; the audio file itself is not modified.
+- Music: **Mammoth**, by congusbongus, CC BY 4.0 / OGA-BY 4.0. Original source: https://opengameart.org/content/mammoth. The track is listed in the Hugging Face OpenGameArt CC-BY-4.0 dataset: https://huggingface.co/datasets/nyuuzyou/OpenGameArt-Mixed-Licenses. Used as an optional Canyon loop; the audio file itself is not modified.
 - Fonts and their individual licence files are kept in game/fonts/.
 - Godot Engine is distributed under the MIT licence.
 
