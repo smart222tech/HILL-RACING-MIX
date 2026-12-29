@@ -1,5 +1,12 @@
 # Roadmap
 
+## Completed in Build 004
+- [x] Raise target SDK to Android 16 / API 36 for current Play submissions.
+- [x] Add public privacy policy and localized in-game link.
+- [x] Generate a permanent upload keystore and document its certificate fingerprint.
+- [x] Add conditional upload-key signing to the Android CI workflow.
+- [x] Prepare internal-test listing copy and Play Console checklist.
+
 ## Completed in Build 003
 - [x] Set the exact game and Android display title to RIDGE RUSH.
 - [x] Expand the garage to 29 vehicles, including a cow, roller skates and five unusual household / novelty rides.
@@ -12,9 +19,9 @@
 - [x] Run the new GitHub workflow and verify both APK and AAB exports (Build 19).
 - [ ] Check the seven new ride silhouettes, wheel contact and coin collection on a physical Android device.
 - [ ] Listen to the Mammoth Canyon loop on a physical Android device and adjust its mix / loop point if needed.
-- [ ] Configure a permanent release keystore through GitHub Actions secrets before any Play Store production upload.
+- [ ] Add the four upload-key values to GitHub Actions repository secrets; then rerun the workflow and verify the upload-signed AAB.
 - [ ] Build the separate male/female rider wardrobe and shop, including matching crash-ejection appearance.
-- [ ] Check app title, icon, screenshots, privacy policy, target API and store listing for Google Play compliance.
+- [x] Check app title, privacy policy, target API and store-listing copy for the internal test; screenshots and full store assets remain optional for the first internal test.
 
 ## Later
 - More themed vehicle packs and cosmetic skins.
