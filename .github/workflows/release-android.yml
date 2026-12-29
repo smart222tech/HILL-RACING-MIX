@@ -88,7 +88,7 @@ jobs:
       - name: Install Android Gradle build template
         run: |
           set -euo pipefail
-          "$GODOT" --headless --path game --install-android-build-template
+          "$GODOT" --headless --path game --install-android-build-template --quit
 
       - name: Run project and audio tests
         run: |
