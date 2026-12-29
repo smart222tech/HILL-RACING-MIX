@@ -21,6 +21,10 @@ func _ready() -> void:
 	column.add_child(_build_toggle(LocaleManager.text("Sound effects"), GameState.sfx_on, GameState.set_sfx))
 	column.add_child(_build_toggle(LocaleManager.text("Wobbly pen lines"), GameState.wobble_on, GameState.set_wobble))
 	column.add_child(PenRule.new())
+	var privacy := UiButton.create(LocaleManager.text("Privacy policy"), UiButton.Kind.LINK, 28)
+	privacy.name = "PrivacyPolicy"
+	privacy.pressed.connect(_open_privacy_policy)
+	column.add_child(privacy)
 	_reset_box = UiKit.vbox(10)
 	column.add_child(_reset_box)
 	_status = UiKit.label("", 30, Paper.current.red)
@@ -98,3 +102,9 @@ func _on_confirm_pressed() -> void:
 	_show_reset(false)
 	_status.text = LocaleManager.text(ERASED_MESSAGE)
 	_status.visible = true
+
+
+func _open_privacy_policy() -> void:
+	var error := OS.shell_open("https://raw.githubusercontent.com/smart222tech/RIDGE-RUSH/main/PRIVACY_POLICY.md")
+	if error != OK:
+		push_warning("Could not open the RIDGE RUSH privacy policy: %s" % error)
