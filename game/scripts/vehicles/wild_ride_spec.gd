@@ -1,6 +1,6 @@
 class_name WildRideSpec
 extends VehicleSpec
-## Two deliberately different animal silhouettes, sharing the existing suspension solver.
+## Three animal silhouettes, sharing the existing suspension solver.
 
 var kind := ""
 var tint := Color("bd8051")
