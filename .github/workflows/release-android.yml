@@ -111,6 +111,7 @@ jobs:
 
       - name: Upload APK and AAB build artifacts
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: ridge-rush-android-builds
           path: |
