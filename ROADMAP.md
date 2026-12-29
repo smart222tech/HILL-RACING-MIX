@@ -18,8 +18,10 @@
 ## Next
 - [x] Run the new GitHub workflow and verify both APK and AAB exports (Build 19).
 - [ ] Check the seven new ride silhouettes, wheel contact and coin collection on a physical Android device.
+- [ ] Upload a signed AAB to Google Play Internal testing after repository signing secrets are added.
 - [ ] Listen to the Mammoth Canyon loop on a physical Android device and adjust its mix / loop point if needed.
 - [ ] Add the four upload-key values to GitHub Actions repository secrets; then rerun the workflow and verify the upload-signed AAB.
+- [x] Build 004 CI completed: 957 checks passed, APK/AAB exported, Android API 36 verified in APK manifest.
 - [ ] Build the separate male/female rider wardrobe and shop, including matching crash-ejection appearance.
 - [x] Check app title, privacy policy, target API and store-listing copy for the internal test; screenshots and full store assets remain optional for the first internal test.
 
