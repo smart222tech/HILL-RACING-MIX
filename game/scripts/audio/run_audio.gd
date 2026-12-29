@@ -63,5 +63,8 @@ func _physics_process(delta: float) -> void:
 		_fall_speed = _vehicle.chassis.linear_velocity.y
 		return
 	if _air_time >= LANDING_MIN_AIR:
-		Sfx.play_landing(inverse_lerp(LANDING_SPEED_MIN, LANDING_SPEED_MAX, _fall_speed))
+		var strength := inverse_lerp(LANDING_SPEED_MIN, LANDING_SPEED_MAX, _fall_speed)
+		Sfx.play_landing(strength)
+		if strength > 0.6:
+			Sfx.play_external("res://audio/car-on-gravel-01.mp3", -17.0, randf_range(0.94, 1.06))
 	_air_time = 0.0
