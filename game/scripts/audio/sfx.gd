@@ -55,11 +55,13 @@ static func play(id: StringName, volume_db: float = 0.0, pitch: float = 1.0) -> 
 ## `chain` is the number of coins collected in a row; the pitch climbs a little with it.
 static func play_coin(chain: int = 0) -> void:
 	var pitch := 1.0 + minf(chain, COIN_CHAIN_MAX) * COIN_CHAIN_STEP + randf_range(-COIN_PITCH_JITTER, COIN_PITCH_JITTER)
-	play(&"coin", 0.0, pitch)
+	if not play_external("res://audio/casino-jackpot-chime-01.mp3", -13.0, pitch):
+		play(&"coin", 0.0, pitch)
 
 
 static func play_fuel() -> void:
-	play(&"fuel")
+	if not play_external("res://audio/angelic-choir-01.mp3", -16.0):
+		play(&"fuel")
 
 
 ## `strength` is 0 (a bump) to 1 (a huge drop). Light and heavy thuds are layered by strength.
@@ -76,7 +78,8 @@ static func play_landing(strength: float) -> void:
 
 
 static func play_crash() -> void:
-	play(&"crash")
+	if not play_external("res://audio/car-on-gravel-01.mp3", -11.0):
+		play(&"crash")
 
 
 ## `level` is the combo or trick size (0 and up); bigger tricks play a little higher.
@@ -94,6 +97,20 @@ static func play_ui_purchase() -> void:
 
 static func play_out_of_fuel() -> void:
 	play(&"out_of_fuel")
+
+
+## Plays a bundled external stream when it exists; callers keep their synthesized fallback.
+static func play_external(path: String, volume_db: float = 0.0, pitch: float = 1.0) -> bool:
+	if not ResourceLoader.exists(path):
+		return false
+	var stream := load(path) as AudioStream
+	if stream == null:
+		return false
+	var pool := _ensure_pool()
+	if not pool.is_inside_tree():
+		return false
+	pool.play_stream(stream, volume_db, pitch)
+	return true
 
 
 ## The pool of players; created once and parked under the root so it survives scene reloads.
@@ -125,7 +142,7 @@ class Pool extends Node:
 		SfxBank.clear()
 
 	## Uses a free player; when all are busy the longest-running one is cut off.
-	func play_stream(stream: AudioStreamWAV, volume_db: float, pitch: float) -> void:
+	func play_stream(stream: AudioStream, volume_db: float, pitch: float) -> void:
 		var player := _free_player()
 		player.stream = stream
 		player.volume_db = volume_db
