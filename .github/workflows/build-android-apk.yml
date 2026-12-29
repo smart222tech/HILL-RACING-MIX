@@ -57,6 +57,18 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
 
+      - name: Download curated CC0 game audio
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p game/audio
+          BASE="https://huggingface.co/datasets/flreey/sfxmint-cc0-sound-effects/resolve/main/sample"
+          for file in casino-jackpot-chime-01.mp3 angelic-choir-01.mp3 car-on-gravel-01.mp3; do
+            curl --fail --location --retry 3 --silent --show-error "$BASE/$file" -o "game/audio/$file"
+            test -s "game/audio/$file"
+            file "game/audio/$file" | grep -qi 'MPEG'
+          done
+
       - name: Import Godot project
         run: |
           "$GODOT" --headless --editor --path game --import
