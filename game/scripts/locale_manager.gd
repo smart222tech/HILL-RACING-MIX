@@ -8,7 +8,7 @@ const TEXT := {
 	"de": {
 		"RIDGE RUSH":"RIDGE RUSH", "Created by Pavel • PVUL":"Erstellt von Pavel • PVUL", "Original MIT base: saifcs50-cs50":"Ursprüngliche MIT-Basis: saifcs50-cs50", "Climb the hills. Collect coins. Upgrade.":"Erklimme Hügel. Sammle Münzen. Verbessere dein Fahrzeug.",
 		"Garage":"Garage", "Stages":"Strecken", "Settings":"Einstellungen", "DRIVE":"FAHREN",
-		"Back":"Zurück", "Music":"Musik", "Sound effects":"Soundeffekte", "Wobbly pen lines":"Animierte Linien",
+		"Back":"Zurück", "Privacy policy":"Datenschutzerklärung", "Music":"Musik", "Sound effects":"Soundeffekte", "Wobbly pen lines":"Animierte Linien",
 		"Language":"Sprache", "English":"Englisch", "Deutsch":"Deutsch", "Русский":"Russisch",
 		"Erase my progress":"Spielstand löschen", "Coins, vehicles, stages, upgrades and best distances.":"Münzen, Fahrzeuge, Strecken, Upgrades und Bestleistungen.",
 		"Erase everything? This cannot be undone.":"Alles löschen? Dieser Vorgang kann nicht rückgängig gemacht werden.",
@@ -24,7 +24,7 @@ const TEXT := {
 	"ru": {
 		"RIDGE RUSH":"RIDGE RUSH", "Created by Pavel • PVUL":"Создано Павлом • PVUL", "Original MIT base: saifcs50-cs50":"Исходная основа под MIT-лицензией: saifcs50-cs50", "Climb the hills. Collect coins. Upgrade.":"Преодолевай холмы. Собирай монеты. Улучшай машину.",
 		"Garage":"Гараж", "Stages":"Трассы", "Settings":"Настройки", "DRIVE":"ЕХАТЬ",
-		"Back":"Назад", "Music":"Музыка", "Sound effects":"Звуковые эффекты", "Wobbly pen lines":"Анимация линий",
+		"Back":"Назад", "Privacy policy":"Политика конфиденциальности", "Music":"Музыка", "Sound effects":"Звуковые эффекты", "Wobbly pen lines":"Анимация линий",
 		"Language":"Язык", "English":"Английский", "Deutsch":"Немецкий", "Русский":"Русский",
 		"Erase my progress":"Сбросить прогресс", "Coins, vehicles, stages, upgrades and best distances.":"Монеты, транспорт, трассы, улучшения и рекорды.",
 		"Erase everything? This cannot be undone.":"Удалить весь прогресс? Это действие нельзя отменить.",
