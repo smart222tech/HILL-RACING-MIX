@@ -1,13 +1,22 @@
 # Changelog
 
-## Ridge Rush title correction and gameplay cycle — 2026-12-26
+## RIDGE RUSH 0.3.0 — Build 003 — 2026-12-29
 
-- Set the game title to Ridge Rush (PVUL remains publisher credit only); Android application ID is now `com.pvul.ridgerush`.
+- Set the exact game and Android launcher title to RIDGE RUSH.
+- Expanded the garage from 22 to 29 rides: Cow, Roller Skates, Rubber Duck, Office Chair, Pogo Stick, Wheelbarrow Racer and Fridge on Wheels.
+- Added individual silhouettes and ride-specific physics tuning for the seven new options while keeping the existing suspension solver.
+- Reduced every existing non-free vehicle purchase price by at least 30%; stage and upgrade prices were not changed.
+- Added an optional offline Canyon soundtrack, Mammoth by congusbongus (CC BY 4.0 / OGA-BY 4.0), with procedural music as the fallback.
+- Added German and Russian names for the new rides.
+- Added an Android App Bundle export preset and a unified workflow that tests, exports APK + AAB, stores artifacts and publishes both files to GitHub Releases on the default branch.
+
+## RIDGE RUSH 0.2 — Build 002
+
+- Set the game title to Ridge Rush (PVUL remains publisher credit only); Android application ID is now com.pvul.ridgerush.
 - Added main-menu credits for Pavel / PVUL and explicit attribution to the original MIT base by saifcs50-cs50.
-- Redesigned Runner as Wheelman: a seated rider braces the rear wheel with their legs and holds the front wheel with both hands. The existing two-wheel solver remains in use; the wide, low setup is intended to improve stability and coin collection.
-- Changed Fox Runner to a visible four-legged running silhouette while retaining hidden wheels as a safe ground-contact solver.
-- Added five absurd rides: Turbo Bathtub, UFO, Sofa Racer, Dino Trike and Giant Sneaker. Garage total: 22.
-- Bundled the original MIT license notice in the Android export and retained the root LICENSE file.
+- Redesigned Runner as Wheelman and changed Fox Runner to a visible four-legged silhouette.
+- Added Turbo Bathtub, UFO, Sofa Racer, Dino Trike and Giant Sneaker. Garage total: 22.
+- Bundled the original MIT license notice in the Android export.
 
 ## PVUL gameplay cycle — 2026-12-26
 
