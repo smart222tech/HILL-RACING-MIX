@@ -38,6 +38,7 @@ var _players: Array[AudioStreamPlayer] = []
 var _tweens: Array[Tween] = [null, null]
 var _front := 0
 var _playing_stage := ""
+var _external_canyon_theme: AudioStream
 
 
 ## The shared instance, created on first use under the scene root.
@@ -58,6 +59,10 @@ static func stop_shared() -> void:
 func _ready() -> void:
 	name = "Music"
 	AudioBuses.ensure()
+	if ResourceLoader.exists("res://audio/mammoth.ogg"):
+		_external_canyon_theme = load("res://audio/mammoth.ogg") as AudioStream
+		if _external_canyon_theme is AudioStreamOggVorbis:
+			(_external_canyon_theme as AudioStreamOggVorbis).loop = true
 	for i in 2:
 		var player := AudioStreamPlayer.new()
 		player.bus = AudioBuses.MUSIC
@@ -103,6 +108,10 @@ func is_ready(wanted: String) -> bool:
 	return _streams.has(wanted)
 
 
+func has_external_canyon_theme() -> bool:
+	return _external_canyon_theme != null
+
+
 func _process(_delta: float) -> void:
 	for wanted: String in _tasks.keys():
 		if not WorkerThreadPool.is_task_completed(_tasks[wanted]):
@@ -136,7 +145,7 @@ func _refresh() -> void:
 	_fade_out(_front, FADE_OUT_SECONDS)
 	_front = 1 - _front
 	var player := _players[_front]
-	player.stream = _streams[stage_id]
+	player.stream = _external_canyon_theme if stage_id == "canyon" and _external_canyon_theme != null else _streams[stage_id]
 	player.volume_db = SILENT_DB
 	player.play()
 	_fade_to(_front, PLAY_DB, FADE_IN_SECONDS)
