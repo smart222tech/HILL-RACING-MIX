@@ -56,7 +56,7 @@ The GitHub Actions workflow .github/workflows/release-android.yml runs project t
 - ridge-rush.apk — Android debug APK for installation/testing
 - ridge-rush.aab — Android debug App Bundle for build verification/testing
 
-On pushes to the default main branch, both files are attached automatically to a GitHub Release. Workflow artifacts are also retained for 30 days.
+On every successful push to the default main branch, both files are attached automatically to a GitHub Release. [Open the latest APK and AAB release](https://github.com/smart222tech/RIDGE-RUSH/releases/latest). Build 003 is version 0.3.0, Android version code 1019. Workflow artifacts are also retained for 30 days when GitHub artifact storage is available.
 
 **Signing note:** the automated files are debug-signed CI builds. A production Google Play upload/update requires a permanent release keystore stored as GitHub Actions secrets and configured in the export preset. The CI debug key is temporary and is not a Play signing identity.
 
