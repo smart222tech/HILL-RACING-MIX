@@ -12,7 +12,7 @@ const PALETTE := {
 	"tractor": Color("4f9b52"), "snowmobile": Color("74c6df"),
 	"tank": Color("6f8060"), "cart": Color("d98b42"), "bathtub": Color("70c7d8"), "ufo": Color("8b77dc"),
 	"sofa": Color("c85f83"), "dino": Color("58a65d"), "sneaker": Color("f0a94c"),
-	"rollers": Color("4d9edb"), "duck": Color("f2ce45"), "office_chair": Color("566b9c"), "pogo": Color("ed7048"), "wheelbarrow": Color("719e53"), "fridge": Color("a8c9d8"),
+	"rollers": Color("4d9edb"), "duck": Color("f2ce45"), "office_chair": Color("566b9c"), "pogo": Color("ed7048"), "wheelbarrow": Color("719e53"), "fridge": Color("a8c9d8"), "cow": Color("eee5d2"),
 }
 
 func _init(id: String = "") -> void:
@@ -164,6 +164,16 @@ func _init(id: String = "") -> void:
 			hull = PackedVector2Array([Vector2(-88,16),Vector2(-80,-18),Vector2(-36,-32),Vector2(42,-28),Vector2(88,8),Vector2(74,26),Vector2(-74,26)])
 			dummy_pos = Vector2(-6,-38)
 			head_center = Vector2(-3,-65)
+		"cow":
+			mass = 12.0
+			gyration = 66.0
+			wheel_radius = 27.0
+			drive_torque = 190000.0
+			max_spin = 54.0
+			base_grip = 0.18
+			hull = PackedVector2Array([Vector2(-98,20),Vector2(-90,-12),Vector2(-56,-36),Vector2(36,-36),Vector2(82,-12),Vector2(98,18),Vector2(72,30),Vector2(-72,30)])
+			dummy_pos = Vector2(-8,-28)
+			head_center = Vector2(-5,-55)
 		"rollers":
 			mass = 5.2
 			gyration = 42.0
@@ -264,6 +274,8 @@ func draw_body(body: Node2D, _overlay: Node2D) -> Node2D:
 			_draw_dino(body, tint)
 		"sneaker":
 			_draw_sneaker(body, tint)
+		"cow":
+			_draw_cow(body, tint)
 		"rollers":
 			_draw_rollers(body, tint)
 		"duck":
@@ -459,3 +471,18 @@ func _draw_fridge(body: Node2D, tint: Color) -> void:
 	VehicleArt.stroke(body, PackedVector2Array([Vector2(38,-59),Vector2(38,-38)]), VehicleArt.CHROME, 5)
 	VehicleArt.soft(body, PackedVector2Array([Vector2(-34,-63),Vector2(-13,-63),Vector2(-13,-43),Vector2(-34,-43)]), Color("f6d16a"), 3)
 	VehicleArt.stroke(body, PackedVector2Array([Vector2(-52,22),Vector2(52,22)]), INK, 5)
+
+
+func _draw_cow(body: Node2D, tint: Color) -> void:
+	var torso := PackedVector2Array([Vector2(-88,10),Vector2(-80,-23),Vector2(-50,-37),Vector2(28,-37),Vector2(62,-20),Vector2(82,9),Vector2(68,28),Vector2(-66,28)])
+	_outline(body, torso, tint)
+	VehicleArt.soft(body, PackedVector2Array([Vector2(-60,-18),Vector2(-39,-34),Vector2(-13,-30),Vector2(-20,-8),Vector2(-48,-4)]), Color("30303b"), 6)
+	VehicleArt.soft(body, PackedVector2Array([Vector2(17,-30),Vector2(43,-24),Vector2(54,-5),Vector2(28,-7)]), Color("30303b"), 6)
+	VehicleArt.soft(body, PackedVector2Array([Vector2(48,-29),Vector2(61,-58),Vector2(83,-66),Vector2(94,-45),Vector2(80,-23),Vector2(61,-8)]), tint.lightened(0.1), 5)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(63,-51),Vector2(58,-69),Vector2(71,-59)]), Color("d5bd85"), 6)
+	VehicleArt.stroke(body, PackedVector2Array([Vector2(79,-51),Vector2(91,-67),Vector2(91,-49)]), Color("d5bd85"), 6)
+	VehicleArt.soft(body, PackedVector2Array([Vector2(81,-27),Vector2(108,-21),Vector2(100,-5),Vector2(77,-8)]), Color("e99a9c"), 5)
+	Shapes.poly(body, Shapes.circle(3.0, Vector2(82,-38), 5), INK)
+	for x in [-57.0,-29.0,35.0,58.0]:
+		VehicleArt.stroke(body, PackedVector2Array([Vector2(x,18),Vector2(x-2,31),Vector2(x+2,43)]), tint.lightened(0.1), 9)
+		VehicleArt.stroke(body, PackedVector2Array([Vector2(x-4,43),Vector2(x+6,43)]), INK, 7)
