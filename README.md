@@ -1,4 +1,4 @@
-# Hill Game
+# Ridge Rush
 
 [![test](https://github.com/saifcs50-cs50/hill-game/actions/workflows/test.yml/badge.svg)](https://github.com/saifcs50-cs50/hill-game/actions/workflows/test.yml)
 
