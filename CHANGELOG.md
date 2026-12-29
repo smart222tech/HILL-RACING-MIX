@@ -1,5 +1,14 @@
 # Changelog
 
+## RIDGE RUSH 0.3.1 — Build 004 — 2026-12-29
+
+- Raise the Google Play target SDK to Android 16 / API 36.
+- Generate a permanent RIDGE RUSH upload keystore and document its certificate fingerprint and secure GitHub Actions secret setup.
+- Extend the Android workflow to export an upload-key-signed AAB when the four signing secrets are configured; otherwise label the debug-signed AAB as CI-only.
+- Add a privacy policy and a localized in-game Settings link (EN / DE / RU).
+- Prepare Google Play internal-testing metadata, release notes and checklist.
+
+
 ## RIDGE RUSH 0.3.0 — Build 003 — 2026-12-29
 
 - Set the exact game and Android launcher title to RIDGE RUSH.
