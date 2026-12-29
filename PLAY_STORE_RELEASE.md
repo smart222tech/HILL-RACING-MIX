@@ -99,7 +99,11 @@ Do not commit the keystore, base64 string, or passwords to Git. Keep a secure ba
 
 After adding all four secrets, run the workflow **Build and Release Android** once more. Confirm that the release notes say the AAB is upload-signed, then download ridge-rush.aab from the new GitHub Release. Do not upload any release labelled "debug-signed CI build only".
 
-## 4. First internal test — Play Console
+## Current CI release
+
+Build 004 is available at https://github.com/smart222tech/RIDGE-RUSH/releases/tag/v0.3.1-play-build-36. It contains version 0.3.1 / versionCode 1036, package com.pvul.ridgerush and targets API 36. **This release's AAB is debug-signed because repository signing secrets are not yet configured; do not upload it to Play.** The APK is available for direct device smoke testing.
+
+## 5. First internal test — Play Console
 
 1. Open Google Play Console and select or create the RIDGE RUSH app.
 2. Confirm package name com.pvul.ridgerush. Once the first artifact is uploaded, Play fixes this package name.
@@ -114,7 +118,7 @@ After adding all four secrets, run the workflow **Build and Release Android** on
 
 Internal testing supports up to 100 testers and is the recommended first distribution track. A first-time release can be distributed before the full store listing is complete.
 
-## 5. Before moving to closed testing / production
+## 6. Before moving to closed testing / production
 
 - Complete the store listing and upload final screenshots and a 512 × 512 app icon.
 - Complete content rating, target audience, app access and Data safety declarations.
@@ -122,6 +126,6 @@ Internal testing supports up to 100 testers and is the recommended first distrib
 - Test installation, launch, gameplay, audio, purchases (none), offline behaviour and crash recovery on real devices.
 - For personal developer accounts subject to Google's newer testing rule, complete the required closed test (12 opted-in testers for 14 continuous days) before applying for production access.
 
-## 6. Important build distinction
+## 7. Important build distinction
 
 The current Build 003 AAB is debug-signed and is **not** suitable for Play Console. Build 004 will create a Play-upload-signed AAB only after all four GitHub Actions secrets have been added. The APK remains debug-signed for direct device installation.
