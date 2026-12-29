@@ -69,10 +69,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p game/audio
-          curl -fL --retry 3 --silent --show-error \
-            'https://getassetpack.com/go/oga-mammoth?f=buy&u=https%3A%2F%2Fopengameart.org%2Fcontent%2Fmammoth' \
-            -o game/audio/mammoth.ogg
-          test -s game/audio/mammoth.ogg
+          sudo apt-get update
+          sudo apt-get install -y zstd ffmpeg
+          python tools/fetch_hf_music.py game/audio/mammoth.ogg
           file game/audio/mammoth.ogg | grep -qi 'Ogg data'
 
       - name: Set unique Android version code
