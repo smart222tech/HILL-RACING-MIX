@@ -164,3 +164,17 @@ Wagesreiter (SIL OFL 1.1) and Archivo Black by the Archivo Black Project Authors
 the Godot Engine (MIT licence), which is not bundled.
 
 Released under the [MIT licence](LICENSE).
+
+
+## PVUL asset upgrade — Ridge Rush 0.1.1
+
+The Android build now bundles three offline SFXMint CC0-1.0 samples:
+- Coin pickup: a reward chime with pitch variation for coin chains.
+- Fuel pickup: a short power-up cue.
+- Crash and hard landing: a gravel texture layer.
+
+The original synthesized engine, stage music, landing thuds, audio buses, mute switches and gameplay physics remain in place. If an external sample is unavailable, the original synthesized sound is retained as a fallback.
+
+The GitHub Actions workflow downloads and validates the MP3 files before Godot import. See [AUDIO_CREDITS.md](AUDIO_CREDITS.md). Android version: 0.1.1 / versionCode 2.
+
+Validation: Godot import, all 258 project checks, audio wiring tests, audio synthesis checks and Android APK export passed in [GitHub Actions run #52562655006](https://github.com/smart222tech/HILL-RACING-MIX/actions/runs/52562655006). Download the `hill-Test1-debug-apk` artifact from that run.
