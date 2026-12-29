@@ -85,11 +85,6 @@ jobs:
         run: |
           "$GODOT" --headless --editor --path game --import
 
-      - name: Install Android Gradle build template
-        run: |
-          set -euo pipefail
-          "$GODOT" --headless --path game --install-android-build-template --quit
-
       - name: Run project and audio tests
         run: |
           set -euo pipefail
@@ -106,7 +101,7 @@ jobs:
       - name: Export debug AAB
         run: |
           set -euo pipefail
-          "$GODOT" --headless --path game --export-debug "Android AAB" "$GITHUB_WORKSPACE/build/ridge-rush.aab"
+          "$GODOT" --headless --path game --install-android-build-template --export-debug "Android AAB" "$GITHUB_WORKSPACE/build/ridge-rush.aab"
           test -s build/ridge-rush.aab
 
       - name: Upload APK and AAB build artifacts
